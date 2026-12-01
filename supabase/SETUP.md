@@ -62,6 +62,17 @@ Upload PDFs into the private `guides` bucket. Paths the site requests:
 
 Use the same filenames under `nj/` and `ct/`. A signed-in member gets a link that lasts 120 seconds. If the object is missing, the card stays “Coming soon.” Do not commit those PDFs to this repository. A file in the repo is public, logged-in or not.
 
+### Practice-owner playbooks
+
+Two listings are not state packets. Their `GUIDE_FILES` values have no slash, so the site requests the object name itself, with no `ny/`, `nj/`, or `ct/` folder. Upload these two PDFs to the private `guides` bucket at the bucket root. Do not commit them to this repository.
+
+| Listing key in `STRIPE_LINKS` and `GUIDE_FILES` | Object name in the bucket |
+| --- | --- |
+| `growing-your-dental-practice` | `LoupeUp-Growing-Your-Dental-Practice.pdf` |
+| `starting-a-dental-practice` | `LoupeUp-Starting-a-Dental-Practice.pdf` |
+
+Leave the Stripe values empty until you paste a real `https://buy.stripe.com/...` Payment Link. Until then the button says “Book a consult.” The prices shown on the cards are $7.99 each. Set that amount on the Payment Link in Stripe. The site does not charge the card.
+
 The guide text on the site is general education. It is not a statement of New York, New Jersey, or Connecticut law, and it is not a CDT manual. CDT means Current Dental Terminology, the ADA procedure-code set. Confirm that reading before you publish a PDF that teaches codes.
 
 ## 5. What GitHub Pages cannot do

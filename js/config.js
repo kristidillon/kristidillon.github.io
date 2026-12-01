@@ -21,11 +21,14 @@ var STRIPE_LINKS = {
   "guide-coordinator": "",
   "guide-billing-claim": "",
   "guide-billing-cdt": "",
-  "guide-all-digital": ""
+  "guide-all-digital": "",
+  "growing-your-dental-practice": "",
+  "starting-a-dental-practice": ""
 };
 
-/* Private bucket paths, without the state folder.
-   A member download asks for ny/doctor/clinical-day.pdf and the same shape for nj and ct. */
+/* Private bucket paths. A value with a slash is requested as {state}/{path}
+   (ny/doctor/clinical-day.pdf, and the same shape for nj and ct).
+   A value with no slash is the object name itself, with no state folder. */
 var GUIDE_FILES = {
   "guide-doctor-clinical-day": "doctor/clinical-day.pdf",
   "guide-doctor-digital": "doctor/digital-workflow.pdf",
@@ -36,7 +39,9 @@ var GUIDE_FILES = {
   "guide-coordinator": "treatment-coordinator/presenting-a-plan.pdf",
   "guide-billing-claim": "billing/how-a-claim-moves.pdf",
   "guide-billing-cdt": "billing/cdt-codes.pdf",
-  "guide-all-digital": "shared/going-digital.pdf"
+  "guide-all-digital": "shared/going-digital.pdf",
+  "growing-your-dental-practice": "LoupeUp-Growing-Your-Dental-Practice.pdf",
+  "starting-a-dental-practice": "LoupeUp-Starting-a-Dental-Practice.pdf"
 };
 
 var SUPABASE_URL = "";

@@ -41,8 +41,9 @@
       });
       if (moreNote) moreNote.hidden = state !== "more";
       document.querySelectorAll("[data-download]").forEach(function (btn) {
+        var national = btn.getAttribute("data-national") === "true";
         btn.setAttribute("data-state", state);
-        btn.disabled = state === "more" || !downloadsArmed;
+        btn.disabled = (!national && state === "more") || !downloadsArmed;
       });
     }
 
@@ -60,7 +61,8 @@
         var status = btn.parentElement.querySelector("[data-file-status]");
         var id = btn.getAttribute("data-download");
         var rel = (window.GUIDE_FILES || {})[id];
-        if (chosen === "more") {
+        var national = btn.getAttribute("data-national") === "true" || (rel && rel.indexOf("/") === -1);
+        if (!national && chosen === "more") {
           if (status) status.textContent = "Guides for more states are not available yet.";
           return;
         }
@@ -68,7 +70,7 @@
           if (status) status.textContent = "Coming soon. This PDF isn't in the library yet.";
           return;
         }
-        var path = chosen + "/" + rel;
+        var path = national ? rel : chosen + "/" + rel;
         if (status) status.textContent = "Checking the private library…";
         api.client.storage.from("guides").createSignedUrl(path, 120).then(function (result) {
           if (result.error || !result.data || !result.data.signedUrl) {
