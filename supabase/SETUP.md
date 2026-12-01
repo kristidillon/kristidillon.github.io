@@ -12,7 +12,7 @@ Open `js/config.js`. `CONTACT_EMAIL` is `hello@loupeup.com` until you change it.
 
 1. In the Stripe Dashboard, create a product for each tier or guide you actually sell.
 2. Create a Payment Link (hosted Checkout) for each product. Checkout includes Apple Pay, Google Pay, and Link when those methods are enabled. Link and Apple Pay are on by default for Checkout; confirm they are enabled for this account.
-3. Paste each `https://buy.stripe.com/...` URL into `STRIPE_LINKS` in `js/config.js`, using the key already in that object (`single-session`, `team-workshop`, `practice-partnership`, `self-serve-guides`, `board-review`, and the `guide-...` keys).
+3. Paste each `https://buy.stripe.com/...` URL into `STRIPE_LINKS` in `js/config.js`, using the key already in that object (`single-session`, `team-workshop`, `practice-partnership`, `self-serve-guides`, `board-review`, and the `guide-...` keys). The `board-review` link is for dental hygiene board review only, for hygiene students and new graduates. Do not rename that key.
 4. Leave a value as `""` if you do not have a link yet. The button stays “Book a consult” and opens an email draft.
 5. Confirm the amount on each Payment Link in Stripe. This repository does not list prices. Do not add prices to the site unless you intend to show them, and do not invent them here.
 
