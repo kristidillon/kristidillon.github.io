@@ -26,8 +26,8 @@ var STRIPE_LINKS = {
   "guide-billing-claim": "",
   "guide-billing-cdt": "",
   "guide-all-digital": "",
-  "growing-your-dental-practice": "",
-  "starting-a-dental-practice": ""
+  "growing-your-dental-practice": "https://buy.stripe.com/6oUdR8fsN22AcpW52v5J600",
+  "starting-a-dental-practice": "https://buy.stripe.com/dRm00ieoJ4aIdu01Qj5J601"
 };
 
 /* Private bucket paths. A value with a slash is requested as {state}/{path}
