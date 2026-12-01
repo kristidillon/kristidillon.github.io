@@ -26,9 +26,16 @@
 <!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
 <script src="/js/config.js"></script>
 <script src="/js/gate.js"></script>
+<script src="/js/update-banner.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="update-banner" id="update-banner" role="region" aria-label="Update">
+  <div class="wrap update-banner-inner">
+    <p>Update: New York has signed a law letting certified dental hygienists administer block anesthesia, effective Nov 20, 2027. <a href="/updates/ny-block-anesthesia/">Read more</a></p>
+    <button type="button" class="update-dismiss" data-dismiss-update>Dismiss</button>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="logo" href="/"><img src="/assets/logo.svg" alt="LoupeUp" width="234" height="64"></a>
