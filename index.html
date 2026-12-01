@@ -1,402 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="home">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Kristi L. Dillon — Commercial Account Executive II, Dandy · The Bridge Between Dental Companies and Dental Practices</title>
-<meta name="description" content="Kristi L. Dillon, BS, RDH — Commercial Account Executive II at Dandy, bringing AI-powered digital dentistry to practices. Registered Dental Hygienist with 20+ years in dentistry who helps the dental industry understand how practices buy and adopt, and where their workflows break." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --bg:#F4F7F7; --surface:#FFFFFF; --ink:#11333D; --ink-soft:#4D656C;
-    --brand:#0F4C5C; --accent:#13959E; --line:#D6E2E3; --tint:#E7F1F1; --dark:#0C2A32;
-    --shadow:0 1px 2px rgba(12,42,50,.04),0 8px 24px rgba(12,42,50,.06);
-    --maxw:1080px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Inter",system-ui,-apple-system,sans-serif;
-    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-  .mono{font-family:"IBM Plex Mono",monospace}
-  .eyebrow{
-    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--accent);font-weight:500;
-  }
-  h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em;color:var(--ink)}
-  .skip{position:absolute;left:-999px;top:0}
-  .skip:focus{left:12px;top:12px;background:var(--brand);color:#fff;padding:10px 14px;border-radius:8px;z-index:200}
-
-  /* ---------- nav ---------- */
-  nav{
-    position:sticky;top:0;z-index:100;
-    background:rgba(244,247,247,.82);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brandmark{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk";font-weight:700;letter-spacing:-.01em}
-  .monogram{
-    width:34px;height:34px;border-radius:8px;background:var(--brand);color:#fff;
-    display:grid;place-items:center;font-size:14px;font-family:"Space Grotesk";font-weight:700;letter-spacing:.02em;
-  }
-  .nav-links{display:flex;align-items:center;gap:28px}
-  .nav-links a{font-size:14px;color:var(--ink-soft);font-weight:500;transition:color .2s}
-  .nav-links a:hover{color:var(--brand)}
-  .nav-cta{
-    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;
-    border:1px solid var(--brand);color:var(--brand);padding:8px 14px;border-radius:999px;transition:.2s;
-  }
-  .nav-cta:hover{background:var(--brand);color:#fff}
-  .nav-toggle{display:none}
-
-  /* ---------- hero ---------- */
-  header.hero{position:relative;overflow:hidden;padding:84px 0 64px}
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:repeating-linear-gradient(90deg,var(--brand) 0 1px,transparent 1px 26px);
-    opacity:.035;
-  }
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.55fr 1fr;gap:54px;align-items:center}
-  .hero h1{font-weight:700;font-size:clamp(2.7rem,6.6vw,5rem);line-height:1.02;margin:18px 0 0}
-  .hero h1 .dot{color:var(--accent)}
-  .hero p.lead{margin:22px 0 0;font-size:1.12rem;color:var(--ink-soft);max-width:54ch}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
-    padding:13px 22px;border-radius:11px;transition:.2s;border:1px solid transparent;
-  }
-  .btn-primary{background:var(--brand);color:#fff}
-  .btn-primary:hover{background:#0a3b48;transform:translateY(-1px)}
-  .btn-ghost{border-color:var(--line);background:var(--surface);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .btn svg{width:16px;height:16px}
-  .availability{
-    display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;
-    font-size:12.5px;letter-spacing:.05em;color:var(--ink-soft);
-  }
-  .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(19,149,158,.5);animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(19,149,158,.45)}70%{box-shadow:0 0 0 9px rgba(19,149,158,0)}100%{box-shadow:0 0 0 0 rgba(19,149,158,0)}}
-
-  /* hero portrait card */
-  .id-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow);
-  }
-  .id-card .label{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  .id-card .name{font-family:"Space Grotesk";font-weight:700;font-size:1.5rem;margin-top:6px;line-height:1.1}
-  .id-card .role{color:var(--ink-soft);font-size:.95rem;margin-top:4px}
-  .id-rule{height:1px;background:var(--line);margin:18px 0}
-  .id-row{display:flex;justify-content:space-between;gap:14px;font-size:.9rem;margin:9px 0}
-  .id-row span:first-child{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding-top:2px}
-  .id-row span:last-child{text-align:right;font-weight:500}
-
-  /* ---------- stats readout ---------- */
-  .readout{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
-  .readout-grid{display:grid;grid-template-columns:repeat(5,1fr)}
-  .stat{padding:26px 22px;border-left:1px solid var(--line)}
-  .stat:first-child{border-left:none}
-  .stat .num{font-family:"Space Grotesk";font-weight:700;font-size:1.9rem;color:var(--brand);letter-spacing:-.02em}
-  .stat .cap{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:7px;line-height:1.45}
-
-  /* ---------- section ---------- */
-  section{padding:78px 0}
-  .sec-head{max-width:62ch;margin-bottom:40px}
-  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:600;margin-top:12px;line-height:1.12}
-
-  /* about */
-  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
-  .about-body p{color:var(--ink-soft);margin:0 0 18px}
-  .about-body strong{color:var(--ink);font-weight:600}
-  .cred{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
-  .cred-block{margin-bottom:18px}
-  .cred-block:last-child{margin-bottom:0}
-  .cred-block .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
-  .cred-block .v{font-size:.93rem;color:var(--ink)}
-  .cred-block .v span{color:var(--ink-soft)}
-
-  /* timeline */
-  .tl{position:relative;margin-left:8px;padding-left:34px}
-  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .tl-item{position:relative;padding-bottom:40px}
-  .tl-item:last-child{padding-bottom:0}
-  .tl-item::before{content:"";position:absolute;left:-34px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--brand)}
-  .tl-item.cur::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(19,149,158,.15)}
-  .tl-date{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.04em;color:var(--accent)}
-  .tl-role{font-family:"Space Grotesk";font-weight:600;font-size:1.18rem;margin:5px 0 2px}
-  .tl-co{color:var(--ink-soft);font-size:.95rem;margin-bottom:10px}
-  .tl-desc{color:var(--ink-soft);font-size:.97rem;max-width:60ch}
-  .tl-desc b{color:var(--ink);font-weight:600}
-
-  /* strengths */
-  .alt{background:var(--tint)}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{
-    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;
-    border-left:3px solid var(--line);transition:.22s;
-  }
-  .card:hover{border-left-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
-  .card h3{font-size:1.06rem;font-weight:600;margin-bottom:8px}
-  .card p{margin:0;color:var(--ink-soft);font-size:.93rem}
-  .card .ix{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);letter-spacing:.1em}
-
-  /* contact band */
-  .contact{background:var(--dark);color:#EAF3F3;position:relative;overflow:hidden}
-  .contact::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 26px);opacity:.04}
-  .contact .wrap{position:relative}
-  .contact h2{color:#fff;font-size:clamp(2rem,5vw,3.2rem);font-weight:700}
-  .contact p{color:#A9C6CA;max-width:52ch;margin:16px 0 0}
-  .contact .cta-row{margin-top:30px}
-  .btn-light{background:#fff;color:var(--dark)}
-  .btn-light:hover{background:#DDEDED;transform:translateY(-1px)}
-  .btn-outline{border-color:rgba(255,255,255,.28);color:#fff}
-  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-  .contact-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:34px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#9FBFC3}
-  .contact-meta a:hover{color:#fff}
-  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
-  .cbox{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 22px}
-  .cbox .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7FD3D9}
-  .cbox .t{color:#fff;font-weight:600;margin:6px 0 10px}
-  .cbox a{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#C9DFE2;margin:4px 0}
-  .cbox a:hover{color:#fff}
-
-  footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.08);background:var(--dark)}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:#7FA3A8}
-
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  :focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:4px}
-
-  /* responsive */
-  @media(max-width:880px){
-    .hero-grid{grid-template-columns:1fr;gap:34px}
-    .id-card{order:-1}
-    .about-grid{grid-template-columns:1fr;gap:30px}
-    .grid3{grid-template-columns:1fr 1fr}
-    .readout-grid{grid-template-columns:repeat(2,1fr)}
-    .stat:nth-child(odd){border-left:none}
-    .stat{border-top:1px solid var(--line)}
-    .stat:first-child,.stat:nth-child(2){border-top:none}
-  }
-  @media(max-width:560px){
-    .nav-links{display:none}
-    .grid3{grid-template-columns:1fr}
-    .readout-grid{grid-template-columns:1fr 1fr}
-    section{padding:60px 0}
-    .hero{padding:54px 0 48px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    .pulse{animation:none}
-    html{scroll-behavior:auto}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoupeUp — Training and consulting for dental practices</title>
+<meta name="description" content="LoupeUp offers training and consulting for dentists, office managers, and dental teams: workshops, virtual consulting, digital workflow, guides, and board review.">
+<link rel="canonical" href="https://loupeup.com/">
+<meta name="theme-color" content="#0F3D2E">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:title" content="LoupeUp — Training and consulting for dental practices">
+<meta property="og:description" content="LoupeUp offers training and consulting for dentists, office managers, and dental teams: workshops, virtual consulting, digital workflow, guides, and board review.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loupeup.com/">
+<meta property="og:image" content="https://loupeup.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LoupeUp — Training and consulting for dental practices">
+<meta name="twitter:description" content="LoupeUp offers training and consulting for dentists, office managers, and dental teams: workshops, virtual consulting, digital workflow, guides, and board review.">
+<meta name="twitter:image" content="https://loupeup.com/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/styles.css">
+<!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
+<script src="/js/config.js"></script>
+<script src="/js/gate.js"></script>
 </head>
 <body>
-<a href="#about" class="skip">Skip to content</a>
-
-<nav>
-  <div class="wrap nav-inner">
-    <a href="#top" class="brandmark"><span class="monogram">KD</span>Kristi&nbsp;Dillon</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#bridge">How I help</a>
-      <a href="#experience">Experience</a>
-      <a href="#strengths">What I do</a>
-      <a href="#contact">Contact</a>
-      <a href="Kristi-Dillon-Resume.pdf" class="nav-cta" download>Résumé ↓</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow reveal">Commercial Account Executive II · Dandy · AI-Powered Digital Dentistry</div>
-      <h1 class="reveal" style="transition-delay:.08s">Both sides of the operatory<span class="dot">.</span></h1>
-      <p class="lead reveal" style="transition-delay:.16s">I translate between dental practices and the companies that want to work with them. 20+ years in dentistry, starting at 15 pouring stone models and making trays by hand, then chairside as a Registered Dental Hygienist, then the rep who moved 300+ practices onto digital workflows. Today I'm a Commercial Account Executive II at <strong>Dandy</strong>, replacing analog impressions and old-school lab workflows with AI-powered digital dentistry that gives practices back chair time and money. I know where offices get stuck, who really decides, and what it takes for a new tool to survive a Monday schedule.</p>
-      <div class="cta-row reveal" style="transition-delay:.24s">
-        <a class="btn btn-primary" href="#contact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Email me
-        </a>
-        <a class="btn btn-ghost" href="Kristi-Dillon-Resume.pdf" download>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
-          Download résumé
-        </a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/krisleedill" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0ZM.25 8.25h4.5V24H.25ZM8 8.25h4.31v2.15h.06c.6-1.14 2.07-2.34 4.26-2.34 4.56 0 5.4 3 5.4 6.9V24h-4.5v-6.94c0-1.65-.03-3.78-2.3-3.78-2.3 0-2.66 1.8-2.66 3.66V24H8Z"/></svg>
-          LinkedIn
-        </a>
-      </div>
-      <div class="availability reveal" style="transition-delay:.32s;margin-top:26px">
-        <span class="pulse"></span> Booking consulting &amp; virtual staff training for dental teams
-      </div>
-    </div>
-
-    <aside class="id-card reveal" style="transition-delay:.2s" aria-label="Profile card">
-      <div class="label">Profile</div>
-      <div class="name">Kristi L. Dillon</div>
-      <div class="role">BS, RDH · Brooklyn, NY</div>
-      <div class="id-rule"></div>
-      <div class="id-row"><span>Now</span><span>Commercial AE II · Dandy</span></div>
-      <div class="id-row"><span>Focus</span><span>SMB practices (1–3 locations)</span></div>
-      <div class="id-row"><span>Rank</span><span>Top 10 commercial sales · 112% of quota (2025)</span></div>
-      <div class="id-row"><span>Tenure</span><span>20+ yrs in dentistry</span></div>
-      <div class="id-row"><span>Markets</span><span>Nationwide</span></div>
-      <div class="id-rule"></div>
-      <div class="id-row"><span>Certs</span><span>Google AI · IBM AI</span></div>
-    </aside>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="/"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="19" cy="19" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><circle class="mark-ring" cx="19" cy="19" r="6.6" fill="none" stroke="#C6A15A" stroke-width="1.3"/><g stroke="#C6A15A" stroke-width="1.5" stroke-linecap="round"><path d="M19 4.8v3"/><path d="M19 30.2v3"/><path d="M4.8 19h3"/><path d="M30.2 19h3"/><path d="M8.9 8.9l2.1 2.1"/><path d="M27 27l2.1 2.1"/><path d="M8.9 29.1l2.1-2.1"/><path d="M27 11l2.1-2.1"/></g><path d="M28.4 28.4 42 43" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Loupe<span class="up">Up</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/#services">Services</a>
+        <a href="/#where">Where</a>
+        <a href="/#tiers">Tiers</a>
+        <a href="/guides/">Guides</a>
+        <a href="/board-review/">Board review</a>
+        <a href="/#about">About</a>
+        <a href="/login/" data-nav-auth>Log in</a>
+        <a class="btn btn-primary" href="/#contact">Book a consult</a>
+    </nav>
   </div>
 </header>
+<main id="main">
 
-<div class="readout">
-  <div class="wrap"><div class="readout-grid">
-    <div class="stat reveal"><div class="num">Top&nbsp;10</div><div class="cap">National commercial sales rank</div></div>
-    <div class="stat reveal" style="transition-delay:.06s"><div class="num">20+&nbsp;yrs</div><div class="cap">Clinical dentistry &amp; dental sales</div></div>
-    <div class="stat reveal" style="transition-delay:.12s"><div class="num">300+</div><div class="cap">Practices onboarded to digital workflows</div></div>
-    <div class="stat reveal" style="transition-delay:.18s"><div class="num">5×</div><div class="cap">YoY account growth, key accounts</div></div>
-    <div class="stat reveal" style="transition-delay:.24s"><div class="num">~20%</div><div class="cap">Average over quota (Align, 2022–24)</div></div>
-  </div></div>
-</div>
-
-<section id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-body reveal">
-        <div class="eyebrow">The short version</div>
-        <h2 style="font-family:'Space Grotesk';font-weight:600;font-size:clamp(1.7rem,3.6vw,2.4rem);margin:12px 0 22px;line-height:1.12">I learned the customer from inside the chair.</h2>
-        <p>I've been in dentistry since I was 15, starting with analog hands-on work: pouring stone models from alginate impressions and making bleaching trays and night guards on a heat vac with a hot knife. Then I moved into the operatory. As a Registered Dental Hygienist (since 2014) in high-volume Brooklyn and Staten Island practices, I learned exactly how a dental office runs — <strong>what makes a clinician trust a new tool, and what makes them quietly abandon it.</strong> Clinically, I focus on airway and myofunctional therapy, and I've done dental outreach locally and internationally with NYU.</p>
-        <p>Then I took that fluency into the field. At <strong>Align Technology</strong> I converted 300+ practices to digital scanning workflows and built and edited Invisalign ClinCheck plans for doctors. At <strong>OraPharma (Bausch Health)</strong> I ranked top 10 nationally in commercial sales and hit 112% of quota in 2025, growing my territory roughly 10% a quarter. Now at <strong>Dandy</strong>, I help practices retire the analog workflow for good: digital scans, an AI-supported lab, and fewer hours lost to remakes and reseats.</p>
-        <p>That path gives me a view most people only get from one side. I've been the hygienist told to "just use the new scanner," and the rep asking the practice to change. <strong>Companies bring me in to understand how dental offices actually buy, adopt, and operate</strong>: where the schedule breaks, who holds the real veto, and why good products end up in a closet. What drives me is simple: helping as many dentists and patients as I can.</p>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Dental business education and consulting</p>
+      <h1>The whole practice, taught as <em>one system</em>.</h1>
+      <p class="lede">LoupeUp is training and consulting for dentists, office managers, and dental teams. The clinical day and the business side of the practice belong in the same conversation.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Book a consult</a>
+        <a class="btn btn-ghost" href="#services">See services</a>
       </div>
-      <div class="cred reveal" style="transition-delay:.1s">
-        <div class="cred-block"><div class="k">Clinical</div><div class="v">Registered Dental Hygienist (NY)<br><span>Local Anesthesia &amp; Nitrous Oxide · Diode Laser</span><br><span>Airway &amp; myofunctional therapy</span></div></div>
-        <div class="cred-block"><div class="k">AI &amp; Data</div><div class="v">Google AI Essentials<br>IBM AI Fundamentals</div></div>
-        <div class="cred-block"><div class="k">Tools</div><div class="v">Salesforce &amp; CRM · iTero / 3Shape / Medit<br><span>Customer health scoring &amp; reporting</span></div></div>
-        <div class="cred-block"><div class="k">Education</div><div class="v">A.A.S. Dental Hygiene — NYU, 2014<br><span>B.S. Psychology / Sociology — CSI, 2011</span></div></div>
-        <div class="cred-block"><div class="k">Languages</div><div class="v">English <span>primary</span> · Spanish <span>fluent</span> · French <span>conversational</span> · Russian <span>beginner</span></div></div>
-      </div>
+      <p class="hint hero-note">In person in New York, New Jersey, and Connecticut. Virtual anywhere in the United States.</p>
+    </div>
+    <div>
+      <img class="hero-art" src="/assets/hero-loupe.svg" width="360" height="360" alt="Line drawing of a dental loupe, the LoupeUp mark.">
+      <aside class="glance" aria-label="At a glance">
+        <p class="eyebrow">At a glance</p>
+        <dl class="facts">
+          <div><dt>Who</dt><dd>Dentists, office managers, and the whole team</dd></div>
+          <div><dt>What</dt><dd>Training and consulting for the clinical day and the business</dd></div>
+          <div><dt>Where</dt><dd>In person in NY, NJ, and CT. Virtual across the U.S.</dd></div>
+        </dl>
+      </aside>
     </div>
   </div>
 </section>
-
-<section id="bridge" class="alt">
+<section class="section" id="services">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">How I help companies</div>
-      <h2>Where dental offices get stuck, and how to work with them anyway.</h2>
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2>Work the team already does, taught clearly.</h2>
+      <p>Six kinds of help. None of them is a package you check out on this page. A conversation comes first.</p>
     </div>
-    <div class="grid3">
-      <div class="card reveal"><div class="ix">01</div><h3>Chair time is the currency</h3><p>Every new tool competes with production. If it adds minutes to a seat appointment, it loses, no matter how good the demo was.</p></div>
-      <div class="card reveal" style="transition-delay:.05s"><div class="ix">02</div><h3>The doctor isn't the only buyer</h3><p>Office managers own scheduling, billing, and vendors. Assistants own the scanner. Skip them and a signed deal stalls on day one.</p></div>
-      <div class="card reveal" style="transition-delay:.1s"><div class="ix">03</div><h3>Hidden costs live in the schedule</h3><p>Remakes, adjustments, and reseat visits rarely show up on a P&amp;L. I help teams surface them in the practice's own numbers.</p></div>
-      <div class="card reveal" style="transition-delay:.05s"><div class="ix">04</div><h3>Payer mix shapes every decision</h3><p>What insurance reimburses decides what a practice can afford to change. Pricing and positioning have to start there.</p></div>
-      <div class="card reveal" style="transition-delay:.1s"><div class="ix">05</div><h3>Adoption beats activation</h3><p>Plenty of practices own technology they don't use. Training, workflow fit, and a first quick win decide whether it sticks.</p></div>
-      <div class="card reveal" style="transition-delay:.15s"><div class="ix">06</div><h3>Trust travels by word of mouth</h3><p>Dentists talk. One bad-fit account costs more than one lost deal, so qualifying honestly is a growth strategy.</p></div>
+    <ol class="service-list">
+      <li>
+        <span class="num" aria-hidden="true">01</span>
+        <div>
+          <h3>Team workshops</h3>
+          <p>Live workshops for the whole dental staff: doctors, hygienists, assistants, front desk, treatment coordinators, and billing. In the office in New York, New Jersey, or Connecticut, or virtual. The aim is one shared way of working, so the operatory and the front office are solving the same problems.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">02</span>
+        <div>
+          <h3>Virtual consulting</h3>
+          <p>For practice owners and managers. Workflow, how the practice builds production (the dentistry the office does and bills), the schedule, case acceptance, treatment coordination, billing and collections, and sales and communication training. Virtual, anywhere in the United States.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">03</span>
+        <div>
+          <h3>Analog-to-digital transition</h3>
+          <p>Coaching for practices leaving impressions and paper-heavy steps, plus training on the tools you already own: intraoral scanners, the digital workflow around them, and practice management software. The test is a normal Monday, not a demo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">04</span>
+        <div>
+          <h3>Guides</h3>
+          <p>Short PDFs by role and by state, for someone who wants one topic without booking a workshop. The files are not published yet. When they are, members open them from a private library while signed in. <a href="/guides/">See the guides library</a>.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">05</span>
+        <div>
+          <h3>Board review and tutoring</h3>
+          <p>Dental hygiene boards and general board prep: tutoring, study plans, and walkthroughs of practice questions. For someone preparing for an exam. It is not a promise of a result. <a href="/board-review/">Board review</a> is a member area.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">06</span>
+        <div>
+          <h3>Learning how to run a dental business</h3>
+          <p>For dentists and managers who own a practice, or are about to. Ownership basics, production and overhead, hiring and culture, and systems that do not depend on one person's memory.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="section band-soft" id="where">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where</p>
+      <h2>In the office across three states. Virtual everywhere else in the U.S.</h2>
+      <p>In-person workshops are scheduled with practices in New York State, New Jersey, and Connecticut. This is not a claim that every city already has a date. If the office is somewhere else in the United States, the same work is available virtually.</p>
+    </div>
+    <div class="place-grid">
+      <article class="place"><h3>New York</h3><p>In-person workshops with practices in New York State.</p></article>
+      <article class="place"><h3>New Jersey</h3><p>In-person workshops with practices in New Jersey.</p></article>
+      <article class="place"><h3>Connecticut</h3><p>In-person workshops with practices in Connecticut.</p></article>
+      <article class="place place-wide"><h3>Anywhere in the United States</h3><p>Virtual sessions for owners, managers, and teams. Board review and consulting use the same door.</p></article>
     </div>
   </div>
 </section>
-
-<section id="experience">
+<section class="section" id="tiers">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">Track record</div>
-      <h2>Where I've built, sold, and kept customers.</h2>
+    <div class="section-head">
+      <p class="eyebrow">Tiers</p>
+      <h2>Four ways to work together. No prices on this page.</h2>
+      <p>Fees are agreed in conversation, or they appear on Stripe's own checkout page once a payment link is connected. Until then, each button opens a consult email. Nothing is charged from this site.</p>
     </div>
-    <div class="tl">
-      <div class="tl-item cur reveal">
-        <div class="tl-date">2026 — Present</div>
-        <div class="tl-role">Commercial Account Executive II</div>
-        <div class="tl-co">Dandy · AI Technology &amp; Digital Dentistry · SMB Practices (1–3 Locations), Nationwide</div>
-        <div class="tl-desc">Full-cycle sales to independent and small-group practices (1–3 locations), disrupting the analog model by moving <b>crown, bridge, denture, and implant work</b> from impressions and traditional labs onto Dandy's AI-powered digital lab, <b>giving practices back chair time and money</b>. Discovery maps each office's case flow, lab spend, remakes, and chair time, then turns it into a <b>business case the doctor and office manager both sign</b>.</div>
-      </div>
-      <div class="tl-item reveal" style="transition-delay:.03s">
-        <div class="tl-date">2024 — 2026</div>
-        <div class="tl-role">Territory Manager &amp; Clinical Sales Consultant</div>
-        <div class="tl-co">OraPharma (Bausch Health) · Territory 116 · Brooklyn &amp; Staten Island</div>
-        <div class="tl-desc">Ranked <b>Top 10 nationally in commercial sales</b> and hit <b>112% of quota in 2025</b>, with ~10% quarter-over-quarter growth. Ran full-cycle sales and strategic account management across dental practices and groups — prospecting and closing through onboarding, retention, and expansion.</div>
-      </div>
-      <div class="tl-item cur reveal" style="transition-delay:.06s">
-        <div class="tl-date">2025 — Present</div>
-        <div class="tl-role">Founder</div>
-        <div class="tl-co">Vinci &amp; Loyola LLC · New York, NY</div>
-        <div class="tl-desc">Built <b>GetDented</b>, an external <b>dental savings plan (DSP) membership and rewards platform</b>. Developing a dental appliance, with a <b>provisional patent in development</b>.</div>
-      </div>
-      <div class="tl-item reveal" style="transition-delay:.12s">
-        <div class="tl-date">2022 — 2024</div>
-        <div class="tl-role">Clinical Consultant / Digital Adoption Territory Manager</div>
-        <div class="tl-co">Align Technology · Invisalign / iTero · NYC Metro</div>
-        <div class="tl-desc">Built and managed a <b>300+ practice portfolio</b>; drove <b>5× YoY production growth</b> in key accounts; built and edited <b>Invisalign ClinCheck plans</b> for doctors; and led adoption and change management across dental groups.</div>
-      </div>
-      <div class="tl-item reveal" style="transition-delay:.18s">
-        <div class="tl-date">2014 — 2022</div>
-        <div class="tl-role">Registered Dental Hygienist</div>
-        <div class="tl-co">Bococa Dental · Park Slope Dental Arts · Marine Dental</div>
-        <div class="tl-desc">Full-scope periodontal therapy in high-volume practices; grew practice revenue <b>~30%</b> through structured case presentation. The chairside fluency behind everything since.</div>
-      </div>
+    <div class="tier-grid">
+      <article class="tier">
+        <p class="tier-label">Inquire</p>
+        <h3>Single session</h3>
+        <p>One working meeting for an owner, a manager, or a small group. Bring a real question: a schedule that slips, a handoff that drops, or a scanner or software the team is not really using. Virtual, or in person in New York, New Jersey, or Connecticut.</p>
+        <a class="btn btn-primary" data-stripe="single-session" data-topic="Single session" href="/#contact">Book a consult</a>
+        <p class="pay-note" data-pay-note>A payment link is not connected yet. This button opens a consult email instead.</p>
+        <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
+      </article>
+      <article class="tier">
+        <p class="tier-label">Inquire</p>
+        <h3>Team workshop</h3>
+        <p>A live workshop for the whole team or one part of it. Doctors, hygienists, assistants, front desk, treatment coordinators, and billing can be in the room. In your office or virtual. Shaped around that practice.</p>
+        <a class="btn btn-primary" data-stripe="team-workshop" data-topic="Team workshop" href="/#contact">Book a consult</a>
+        <p class="pay-note" data-pay-note>A payment link is not connected yet. This button opens a consult email instead.</p>
+        <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
+      </article>
+      <article class="tier">
+        <p class="tier-label">Custom</p>
+        <h3>Practice partnership</h3>
+        <p>Ongoing consulting for owners and managers. Workflow, production, scheduling, case acceptance, treatment coordination, billing and collections, and how the team talks with patients. How often we meet is set with you and can change. Scope and fee are part of that agreement.</p>
+        <a class="btn btn-primary" data-stripe="practice-partnership" data-topic="Practice partnership" href="/#contact">Book a consult</a>
+        <p class="pay-note" data-pay-note>A payment link is not connected yet. This button opens a consult email instead.</p>
+        <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
+      </article>
+      <article class="tier">
+        <p class="tier-label">Coming soon</p>
+        <h3>Self-serve guides</h3>
+        <p>PDFs by role and by state, for teams who want something to read between sessions. The files are not uploaded yet. A member account is how the library will open. There is nothing to buy here until a payment link is connected.</p>
+        <a class="btn btn-primary" data-stripe="self-serve-guides" data-topic="Self-serve guides" href="/#contact">Book a consult</a>
+        <p class="pay-note" data-pay-note>A payment link is not connected yet. This button opens a consult email instead.</p>
+        <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
+      </article>
+    </div>
+    <div class="steps">
+      <article class="step"><strong>1. Write</strong><p>Tell us what the practice needs. Leave patient names, charts, radiographs, and any other patient information out.</p></article>
+      <article class="step"><strong>2. Agree</strong><p>We suggest a single session, a workshop, or ongoing work. The fee is part of that conversation, or it is on the Stripe page if a link is connected.</p></article>
+      <article class="step"><strong>3. Meet</strong><p>In the office in New York, New Jersey, or Connecticut, or on a video call anywhere in the U.S.</p></article>
     </div>
   </div>
 </section>
-
-<section id="strengths" class="alt">
+<section class="section band" id="members">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="eyebrow">What I do</div>
-      <h2>The full revenue motion, end to end.</h2>
-    </div>
-    <div class="grid3">
-      <div class="card reveal"><h3>Strategic &amp; Net-New Acquisition</h3><p>Open net-new from a blank territory — prospecting, stakeholder mapping, and full-cycle closing across the dental industry.</p></div>
-      <div class="card reveal" style="transition-delay:.05s"><h3>DSO &amp; Enterprise Account Selling</h3><p>Sell to clinicians, office managers, and C-suite in the same meeting — complex multi-stakeholder deals from first call to signature.</p></div>
-      <div class="card reveal" style="transition-delay:.1s"><h3>Onboarding &amp; Adoption</h3><p>Drive time-to-value from the first order forward, so a new platform becomes daily habit in the operatory.</p></div>
-      <div class="card reveal" style="transition-delay:.05s"><h3>Retention, NRR &amp; Expansion</h3><p>Protect the book and grow it — flag at-risk accounts early, turn renewals into upsell, and grow one practice into many.</p></div>
-      <div class="card reveal" style="transition-delay:.1s"><h3>Dental Market Translation</h3><p>Clinician turned seller. I help product, sales, and marketing teams speak the practice's language and design around how the office really runs.</p></div>
-      <div class="card reveal" style="transition-delay:.15s"><h3>Team Building &amp; GTM Leadership</h3><p>Stand up a function from a blank page, write the playbook, and lead a team to quota and growth targets.</p></div>
+    <p class="eyebrow">Members</p>
+    <h2>Guides and board review open with an account.</h2>
+    <p>The list of planned guides is public. PDF files are not stored on this website. When accounts are connected, a signed-in member gets a short-lived link to a file kept in a private bucket. Until then, the library says member login opens soon, and downloads stay off.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/signup/">Create an account</a>
+      <a class="btn btn-on-dark" href="/login/">Log in</a>
+      <a class="btn btn-on-dark" href="/guides/">Guides library</a>
     </div>
   </div>
 </section>
-
-<section id="contact" class="contact" style="padding:88px 0">
-  <div class="wrap">
-    <div class="eyebrow reveal">Let's talk</div>
-    <h2 class="reveal" style="transition-delay:.06s;margin-top:12px">Looking for someone who already knows the customer.</h2>
-    <p class="reveal" style="transition-delay:.12s">Building for dental, selling into it, or trying to figure out why practices aren't adopting what you built? I'm happy to compare notes. I also offer consulting and virtual training for dental teams.</p>
-    <div class="cta-row reveal" style="transition-delay:.18s">
-      <a class="btn btn-light" href="mailto:kdillonrdh@gmail.com?subject=Consulting%20%2F%20training%20inquiry">Consulting inquiry</a>
-      <a class="btn btn-outline" href="Kristi-Dillon-Resume.pdf" download>Download résumé</a>
+<section class="section" id="about">
+  <div class="wrap split">
+    <div class="prose">
+      <p class="eyebrow">About</p>
+      <h2>Kristi Dillon, BS, RDH</h2>
+      <p>Kristi Dillon has been a dental hygienist since 2014. She started in dentistry at 15 and has about 22 years of hands-on experience.</p>
+      <p>She earned an A.A.S. in Dental Hygiene from New York University and a B.S. in Psychology and Sociology from the College of Staten Island. Her clinical specialty is airway, sleep, TMJ, and myofunctional therapy.</p>
+      <p>She has worked in private practice and with Align Technology on iTero scanning and Invisalign ClinCheck planning. She now works with independent practices on digital workflow: how the team, the software, and the schedule fit together.</p>
+      <p>LoupeUp is her education and consulting practice for dental teams and the business side of the office. It is operated by Vinci Loyola LLC.</p>
+      <p><a href="/Kristi-Dillon-Resume.pdf">Résumé (PDF)</a> · <a href="/resume/">Résumé page</a></p>
     </div>
-    <div class="contact-grid reveal" style="transition-delay:.22s">
-      <div class="cbox"><div class="k">Dandy · Digital Dentistry</div><div class="t">Scanners, lab work &amp; going digital</div>
-        <a href="tel:+18454239166">Call / text 845·423·9166</a>
-        <a href="mailto:kristi.dillon@meetdandy.com">kristi.dillon@meetdandy.com</a></div>
-      <div class="cbox"><div class="k">Consulting &amp; Training</div><div class="t">Practice consulting &amp; virtual staff training</div>
-        <a href="mailto:kdillonrdh@gmail.com">kdillonrdh@gmail.com</a></div>
-    </div>
-    <div class="contact-meta reveal" style="transition-delay:.26s">
-      <a href="https://www.linkedin.com/in/krisleedill" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <span>Brooklyn, NY · Nationwide</span>
-    </div>
+    <aside class="cred" aria-label="Credentials">
+      <p class="eyebrow">Credentials</p>
+      <dl class="facts">
+        <div><dt>Licensure</dt><dd>Registered Dental Hygienist since 2014</dd></div>
+        <div><dt>Experience</dt><dd>In dentistry since age 15, about 22 years</dd></div>
+        <div><dt>Dental hygiene</dt><dd>A.A.S., New York University</dd></div>
+        <div><dt>Undergraduate</dt><dd>B.S. Psychology and Sociology, College of Staten Island</dd></div>
+        <div><dt>Clinical focus</dt><dd>Airway, sleep, TMJ, and myofunctional therapy</dd></div>
+        <div><dt>Also</dt><dd>Private practice; Align Technology, iTero and Invisalign ClinCheck planning; digital workflow with independent practices</dd></div>
+      </dl>
+    </aside>
   </div>
-  <footer>
-    <div class="wrap">
-      <span>© 2026 Kristi L. Dillon, BS, RDH</span>
-      <span>Built in Brooklyn</span>
-    </div>
-  </footer>
+</section>
+<section class="section contact-band" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Book a consult</h2>
+    <p class="lede">This opens a draft in your email app. The message is not stored on this site. There is no contact database here.</p>
+    <p class="notice">Do not include patient names, charts, radiographs, or any patient information.</p>
+    <p>Write to <a data-contact-email data-consult="" href="#contact">the configured address</a>.</p>
+    <form id="consult-form" class="form" action="/#contact" method="post">
+      <label>Topic
+        <select name="topic">
+          <option>Team workshop</option>
+          <option>Virtual consulting</option>
+          <option>Digital workflow training</option>
+          <option>Board review</option>
+          <option>Guides</option>
+          <option>Running the business</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Your name
+        <input name="name" type="text" autocomplete="name" maxlength="200" required>
+      </label>
+      <label>Practice or school
+        <input name="org" type="text" autocomplete="organization" maxlength="200">
+      </label>
+      <label>City and state
+        <input name="place" type="text" autocomplete="address-level2" maxlength="200">
+      </label>
+      <label>What you want to talk about
+        <textarea name="message" required maxlength="4000" aria-describedby="phi-note"></textarea>
+      </label>
+      <p id="phi-note" class="hint">Do not enter patient information.</p>
+      <button class="btn btn-primary" type="submit">Book a consult</button>
+      <p class="form-status" data-form-status role="status"></p>
+    </form>
+    <noscript><p>JavaScript is off, so the email draft cannot be built. The address is CONTACT_EMAIL in js/config.js.</p></noscript>
+  </div>
 </section>
 
-<script>
-  (function(){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.12, rootMargin:"0px 0px -40px 0px"});
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  })();
-</script>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="/"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="19" cy="19" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><circle class="mark-ring" cx="19" cy="19" r="6.6" fill="none" stroke="#C6A15A" stroke-width="1.3"/><g stroke="#C6A15A" stroke-width="1.5" stroke-linecap="round"><path d="M19 4.8v3"/><path d="M19 30.2v3"/><path d="M4.8 19h3"/><path d="M30.2 19h3"/><path d="M8.9 8.9l2.1 2.1"/><path d="M27 27l2.1 2.1"/><path d="M8.9 29.1l2.1-2.1"/><path d="M27 11l2.1-2.1"/></g><path d="M28.4 28.4 42 43" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>Loupe<span class="up">Up</span></span></a>
+      <p class="legal">© 2026 Vinci Loyola LLC. Dental business education and consulting.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/guides/">Guides</a>
+      <a href="/board-review/">Board review</a>
+      <a href="/#about">About</a>
+      <a href="/privacy/">Privacy and terms</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/krisleedill" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="/js/validate.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/auth.js"></script>
+
 </body>
 </html>

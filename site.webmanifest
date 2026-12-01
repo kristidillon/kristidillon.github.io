@@ -1,0 +1,11 @@
+{
+  "name": "LoupeUp",
+  "short_name": "LoupeUp",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F3EFE4",
+  "theme_color": "#0F3D2E",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
