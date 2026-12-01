@@ -253,7 +253,12 @@
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2>Book a consult</h2>
-    <p class="lede">This opens a draft in your email app. The message is not stored on this site. There is no contact database here.</p>
+    <div class="consult-book">
+      <h3>Book a free 30-minute consult</h3>
+      <p>This is a phone call. It opens in a new tab. Nothing about the call is stored on this site.</p>
+      <a class="btn btn-primary" data-calendly href="#contact">Book a consult</a>
+    </div>
+    <p class="lede">Or send a note. This opens a draft in your email app. The message is not stored on this site. There is no contact database here.</p>
     <p class="notice">Do not include patient names, charts, radiographs, or any patient information.</p>
     <p>Write to <a data-contact-email data-consult="" href="#contact">the configured address</a>.</p>
     <form id="consult-form" class="form" action="/#contact" method="post">
@@ -281,7 +286,7 @@
         <textarea name="message" required maxlength="4000" aria-describedby="phi-note"></textarea>
       </label>
       <p id="phi-note" class="hint">Do not enter patient information.</p>
-      <button class="btn btn-primary" type="submit">Book a consult</button>
+      <button class="btn btn-primary" type="submit">Send a note</button>
       <p class="form-status" data-form-status role="status"></p>
     </form>
     <noscript><p>JavaScript is off, so the email draft cannot be built. The address is CONTACT_EMAIL in js/config.js.</p></noscript>

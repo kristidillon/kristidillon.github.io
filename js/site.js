@@ -27,6 +27,29 @@
     return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
+  function calendlyUrl() {
+    var raw = String(window.CALENDLY_URL || "").trim();
+    if (!raw) return "";
+    var parsed;
+    try {
+      parsed = new URL(raw);
+    } catch (err) {
+      return "";
+    }
+    if (parsed.protocol !== "https:" || parsed.hostname !== "calendly.com") return "";
+    if (!parsed.pathname || parsed.pathname === "/") return "";
+    return parsed.origin + parsed.pathname.replace(/\/+$/, "") + parsed.search;
+  }
+
+  function applyCalendlyLink(el) {
+    var url = calendlyUrl();
+    if (!url) return false;
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+    return true;
+  }
+
   function stripeLink(id) {
     var table = window.STRIPE_LINKS || {};
     var url = String(table[id] || "").trim();
@@ -51,7 +74,11 @@
         el.removeAttribute("target");
         el.removeAttribute("rel");
         el.textContent = "Book a consult";
-        if (note) note.textContent = "A payment link is not connected yet. This button opens a consult email instead.";
+        if (note) {
+          note.textContent = calendlyUrl()
+            ? "A payment link is not connected yet. This opens a free 30-minute phone consult."
+            : "A payment link is not connected yet. This button opens a consult email instead.";
+        }
       }
     });
     document.querySelectorAll(".trust").forEach(function (node) {
@@ -66,6 +93,18 @@
     });
     document.querySelectorAll("[data-consult]").forEach(function (el) {
       el.href = consultHref(el.getAttribute("data-consult") || "");
+    });
+  }
+
+  function wireBookButtons() {
+    if (!calendlyUrl()) return;
+    document.querySelectorAll("a").forEach(function (el) {
+      if (el.hasAttribute("data-contact-email")) return;
+      var label = (el.textContent || "").replace(/\s+/g, " ").trim();
+      var book = label === "Book a consult" || el.hasAttribute("data-calendly");
+      if (!book) return;
+      if (label === "Pay securely with Stripe") return;
+      applyCalendlyLink(el);
     });
   }
 
@@ -143,6 +182,7 @@
   bindNav();
   applyConsult();
   applyStripe(document);
+  wireBookButtons();
   bindContactForm();
   hardenBlankTargets();
   window.LoupeSite = { consultHref: consultHref, applyStripe: applyStripe, trust: TRUST };

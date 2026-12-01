@@ -6,6 +6,10 @@
 
 var CONTACT_EMAIL = "hello@loupeup.com";
 
+/* Free 30-minute phone consult. Leave "" to keep Book a consult on the mailto / contact fallback.
+   Only https://calendly.com/ links are used. */
+var CALENDLY_URL = "https://calendly.com/loupeup/free-consult";
+
 var STRIPE_LINKS = {
   "single-session": "",
   "team-workshop": "",
