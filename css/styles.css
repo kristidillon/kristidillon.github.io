@@ -442,6 +442,7 @@ h1 em { font-style: normal; font-weight: 700; color: var(--teal-text); }
   background: var(--teal);
 }
 .cred-card p { color: var(--muted); }
+.cred-card strong { color: var(--ink); font-weight: 700; }
 .prose h2 { font-size: 1.7rem; margin-top: 1.2rem; max-width: none; }
 
 [hidden] { display: none !important; }
