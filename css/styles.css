@@ -1,33 +1,5 @@
-/* LoupeUp — static styles. Deep green and gold, mobile first. */
+/* LoupeUp — navy and teal, mobile first. Outfit only. */
 
-@font-face {
-  font-family: Fraunces;
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/fraunces-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: Fraunces;
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/assets/fonts/fraunces-latin-500-italic.woff2") format("woff2");
-}
-@font-face {
-  font-family: Fraunces;
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/assets/fonts/fraunces-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: Fraunces;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/fraunces-latin-700-normal.woff2") format("woff2");
-}
 @font-face {
   font-family: Outfit;
   font-style: normal;
@@ -49,30 +21,35 @@
   font-display: swap;
   src: url("/assets/fonts/outfit-latin-600-normal.woff2") format("woff2");
 }
+@font-face {
+  font-family: Outfit;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/outfit-latin-700-normal.woff2") format("woff2");
+}
 
-/* Palette and type live in :root. theme-color, site.webmanifest, favicon.svg, and hero-loupe.svg repeat these values because they are not styled by this file. */
+/* Palette and type live here. #12B3A8 is the logo teal. It is about 2.6:1 on white, so small text uses --teal-text (#0A7F78, darkened just enough for WCAG AA). */
 :root {
   color-scheme: light;
-  --paper: #f3efe4;
-  --paper-2: #e7f0ea;
-  --card: #fbf8f1;
-  --ink: #13261c;
-  --muted: #3c4f44;
-  --green: #0f3d2e;
-  --green-deep: #0a2c21;
-  --gold: #6e521c;
-  --gold-line: #c6a15a;
-  --gold-soft: #e6d2a2;
-  --line: #d9d0be;
+  --paper: #ffffff;
+  --paper-2: #f4f8fa;
+  --card: #ffffff;
+  --ink: #0b1f3a;
+  --muted: #3e5368;
+  --navy: #0b1f3a;
+  --teal: #12b3a8;
+  --teal-text: #0a7f78;
+  --line: #dce6ec;
   --danger: #6f2b2b;
-  --on-dark: #f3efe4;
-  --selection: #e7d7a8;
-  --alert-on-dark: #f0d0d0;
-  --hero-glow: rgba(198, 161, 90, 0.2);
-  --shadow: 0 18px 40px rgba(19, 38, 28, 0.08);
-  --shadow-menu: 0 18px 36px rgba(19, 38, 28, 0.08);
+  --on-dark: #ffffff;
+  --selection: #d5f4f1;
+  --alert-on-dark: #f6d0d0;
+  --mist: #d5e4ee;
+  --hero-glow: rgba(18, 179, 168, 0.16);
+  --shadow: 0 18px 40px rgba(11, 31, 58, 0.08);
+  --shadow-menu: 0 18px 36px rgba(11, 31, 58, 0.08);
   --font-sans: Outfit, "Avenir Next", "Segoe UI", sans-serif;
-  --font-serif: Fraunces, "Iowan Old Style", Palatino, Georgia, serif;
   --max: 70rem;
   --header: 4.25rem;
 }
@@ -96,15 +73,15 @@ main { flex: 1; }
 [id] { scroll-margin-top: 6.25rem; }
 img, svg { max-width: 100%; display: block; }
 h1, h2, h3, h4 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   margin: 0;
 }
 p { margin: 0; }
-a { color: var(--green); }
-a:hover { color: var(--green-deep); }
+a { color: var(--teal-text); }
+a:hover { color: var(--navy); }
 button, input, select, textarea { font: inherit; color: inherit; }
 ::selection { background: var(--selection); color: var(--ink); }
 
@@ -113,7 +90,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   left: 0.75rem;
   top: -4rem;
   z-index: 80;
-  background: var(--green);
+  background: var(--navy);
   color: var(--paper);
   padding: 0.6rem 0.9rem;
   border-radius: 0.4rem;
@@ -133,7 +110,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--teal-text);
 }
 
 .site-header {
@@ -147,7 +124,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   content: "";
   display: block;
   height: 4px;
-  background: linear-gradient(90deg, var(--green) 0 78%, var(--gold-line) 78% 100%);
+  background: linear-gradient(90deg, var(--navy) 0 78%, var(--teal) 78% 100%);
 }
 .nav-bar {
   display: flex;
@@ -160,18 +137,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   color: var(--ink);
   text-decoration: none;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.35rem;
-  letter-spacing: -0.03em;
 }
-.logo:hover { color: var(--green); }
-.logo .up { color: var(--gold); }
-.mark { width: 2.1rem; height: 2.1rem; flex: none; }
-.mark-ring { transform-origin: 19px 19px; }
+.logo img { height: 2.35rem; width: auto; }
+.site-footer .logo img { height: 2.1rem; }
 
 .nav-toggle {
   display: inline-flex;
@@ -180,9 +150,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   min-height: 2.75rem;
   min-width: 5.5rem;
   border-radius: 999px;
-  border: 1px solid var(--green);
+  border: 1px solid var(--navy);
   background: transparent;
-  color: var(--green);
+  color: var(--navy);
   font-weight: 600;
   cursor: pointer;
 }
@@ -212,12 +182,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .nav-links a.btn {
   color: var(--on-dark);
-  background: var(--green);
+  background: var(--navy);
   padding: 0.7rem 1.1rem;
   text-align: center;
   justify-content: center;
 }
-.nav-links a[aria-current="page"] { color: var(--gold); }
+.nav-links a[aria-current="page"] { color: var(--teal-text); }
 .nav-links .btn { margin-top: 0.4rem; }
 
 .btn {
@@ -234,19 +204,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   line-height: 1.2;
   cursor: pointer;
 }
-.btn-primary { background: var(--green); color: var(--on-dark); }
-.btn-primary:hover { background: var(--green-deep); color: var(--on-dark); }
-.btn-ghost { background: transparent; color: var(--green); border-color: var(--green); }
-.btn-ghost:hover { background: var(--green); color: var(--on-dark); }
+.btn-primary { background: var(--navy); color: var(--on-dark); }
+.btn-primary:hover { background: var(--teal); color: var(--navy); }
+.btn-ghost { background: transparent; color: var(--navy); border-color: var(--navy); }
+.btn-ghost:hover { background: var(--teal); color: var(--navy); border-color: var(--teal); }
 .btn:disabled, button:disabled { opacity: 0.55; cursor: not-allowed; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .text-link { text-underline-offset: 0.18em; }
 
 :focus-visible {
-  outline: 3px solid var(--green);
+  outline: 3px solid var(--teal-text);
   outline-offset: 3px;
 }
-.btn-primary:focus-visible, .nav-links a:focus-visible { outline-color: var(--gold-line); }
+.btn-primary:focus-visible, .nav-links a:focus-visible { outline-color: var(--teal-text); }
 
 .hero { padding: 2.5rem 0 3rem; background:
   radial-gradient(ellipse at 100% 0%, var(--hero-glow), transparent 46%),
@@ -254,7 +224,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .hero-grid { display: grid; gap: 2rem; }
 h1 { font-size: clamp(2.45rem, 8vw, 4.7rem); }
-h1 em { font-style: italic; font-weight: 500; color: var(--green); }
+h1 em { font-style: normal; font-weight: 700; color: var(--teal-text); }
 .hero .lede { margin-top: 1.1rem; }
 .section { padding: 4.25rem 0; }
 .section h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); max-width: 16em; }
@@ -271,9 +241,10 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
 }
 .service-list li:last-child { border-bottom: 1px solid var(--line); }
 .num {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
+  font-weight: 700;
   font-size: 1.35rem;
-  color: var(--gold);
+  color: var(--teal-text);
   padding-top: 0.15rem;
 }
 .service-list h3 { font-size: 1.45rem; margin-bottom: 0.4rem; }
@@ -299,7 +270,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--teal-text);
 }
 .tier .btn, .guide-card .btn { margin-top: 0.9rem; }
 .pay-note, .trust, .hint, .file-status {
@@ -310,15 +281,17 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
 .trust { margin-top: 0.75rem; }
 .pay-note { margin-top: 0.55rem; }
 .steps { margin-top: 1.5rem; }
-.step strong { display: block; font-family: var(--font-serif); font-size: 1.2rem; color: var(--ink); margin-bottom: 0.3rem; }
+.step strong { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.3rem; }
 
 .band {
-  background: var(--green);
+  background: var(--navy);
   color: var(--on-dark);
 }
-.band .eyebrow, .band h2 { color: var(--gold-soft); }
-.band p { color: var(--on-dark); max-width: 44rem; }
-.band a { color: var(--gold-soft); }
+.band .eyebrow { color: var(--teal); }
+.band h2, .band p { color: var(--on-dark); }
+.band p { max-width: 44rem; }
+.band a { color: var(--teal); }
+.band a.btn-on-dark, .contact-band a.btn-on-dark { color: var(--on-dark); }
 
 .split { align-items: start; }
 .facts { display: grid; gap: 0.85rem; margin: 0; }
@@ -326,11 +299,11 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
 .facts dd { margin: 0; }
 .cred { display: grid; gap: 0.9rem; }
 
-.contact-band { background: var(--green-deep); color: var(--on-dark); }
+.contact-band { background: var(--navy); color: var(--on-dark); }
 .contact-band h2 { color: var(--on-dark); }
-.contact-band .lede, .contact-band .hint, .contact-band .pay-note { color: var(--gold-soft); }
+.contact-band .lede, .contact-band .hint, .contact-band .pay-note { color: var(--mist); }
 .notice {
-  border-left: 3px solid var(--gold-line);
+  border-left: 3px solid var(--teal);
   padding: 0.75rem 0 0.75rem 0.9rem;
   margin: 1rem 0;
   max-width: 42rem;
@@ -379,7 +352,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
   cursor: pointer;
   font-weight: 600;
 }
-.chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--on-dark); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-dark); }
 .select-field { display: grid; gap: 0.35rem; max-width: 18rem; font-weight: 600; }
 .select-field select {
   min-height: 2.75rem;
@@ -395,7 +368,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
 .banner {
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--gold-line);
+  border-left: 4px solid var(--teal);
   border-radius: 0.9rem;
   padding: 1rem 1.1rem;
   margin: 1rem 0 1.5rem;
@@ -411,8 +384,8 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
 .members-locked .member-body { display: none; }
 
 .site-footer {
-  background: var(--green-deep);
-  color: var(--gold-soft);
+  background: var(--navy);
+  color: var(--mist);
   padding: 2rem 0 2.4rem;
 }
 .footer-grid {
@@ -429,13 +402,12 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
 .hero-art { width: min(100%, 20rem); margin-inline: auto; }
 .hero-note { margin-top: 1.25rem; }
 .glance { margin-top: 1rem; }
-.btn-on-dark { background: transparent; color: var(--on-dark); border-color: var(--gold-soft); }
-.btn-on-dark:hover { background: var(--gold-soft); color: var(--green-deep); }
-.band .btn-primary, .contact-band .btn-primary { background: var(--paper); color: var(--green); }
-.band .btn-primary:hover, .contact-band .btn-primary:hover { background: var(--gold-soft); color: var(--green-deep); }
-.contact-band a, .contact-band .eyebrow { color: var(--gold-soft); }
+.btn-on-dark { background: transparent; color: var(--on-dark); border-color: var(--teal); }
+.btn-on-dark:hover { background: var(--teal); color: var(--navy); }
+.band .btn-primary, .contact-band .btn-primary { background: var(--on-dark); color: var(--navy); }
+.band .btn-primary:hover, .contact-band .btn-primary:hover { background: var(--teal); color: var(--navy); }
+.contact-band a, .contact-band .eyebrow { color: var(--teal); }
 .site-footer .logo { color: var(--on-dark); }
-.site-footer .logo:hover { color: var(--gold-soft); }
 .page { padding: 2.5rem 0 4rem; }
 .page h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin-bottom: 0.8rem; }
 .stack { display: grid; gap: 0.9rem; margin-top: 1rem; }
@@ -467,7 +439,7 @@ h1 em { font-style: italic; font-weight: 500; color: var(--green); }
   width: 0.35rem;
   height: 0.35rem;
   border-radius: 50%;
-  background: var(--gold-line);
+  background: var(--teal);
 }
 .cred-card p { color: var(--muted); }
 .prose h2 { font-size: 1.7rem; margin-top: 1.2rem; max-width: none; }
