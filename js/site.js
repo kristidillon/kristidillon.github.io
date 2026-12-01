@@ -68,7 +68,7 @@
         el.target = "_blank";
         el.rel = "noopener noreferrer";
         el.textContent = "Pay securely with Stripe";
-        if (note) note.textContent = "You leave this site for Stripe Checkout. The amount is shown there before you pay.";
+        if (note) note.textContent = "Secure checkout by Stripe. Apple Pay and Google Pay accepted where available. Sales tax added where required.";
       } else {
         el.href = consultHref(topic);
         el.removeAttribute("target");
