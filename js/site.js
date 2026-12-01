@@ -1,0 +1,149 @@
+/* Public page behavior: nav, consult mailto links, Stripe fallbacks. */
+(function () {
+  var TRUST = "Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.";
+
+  function contactEmail() {
+    var email = String(window.CONTACT_EMAIL || "").trim();
+    if (window.LoupeValidate && LoupeValidate.emailProblem(email)) return "";
+    return email;
+  }
+
+  function consultHref(topic) {
+    var email = contactEmail();
+    if (!email) return "#contact";
+    var subject = topic ? "LoupeUp consult: " + topic : "LoupeUp consult";
+    var body = [
+      "Please do not include patient names, charts, radiographs, or any patient information.",
+      "",
+      "Hello Kristi,",
+      "",
+      "I'd like to talk about " + (topic || "working together") + ".",
+      "",
+      "Name:",
+      "Practice or school:",
+      "City and state:",
+      ""
+    ].join("\n");
+    return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function stripeLink(id) {
+    var table = window.STRIPE_LINKS || {};
+    var url = String(table[id] || "").trim();
+    if (!window.LoupeValidate || !LoupeValidate.isStripePaymentLink(url)) return "";
+    return url;
+  }
+
+  function applyStripe(scope) {
+    (scope || document).querySelectorAll("[data-stripe]").forEach(function (el) {
+      var id = el.getAttribute("data-stripe");
+      var topic = el.getAttribute("data-topic") || "a LoupeUp consult";
+      var note = el.parentElement ? el.parentElement.querySelector("[data-pay-note]") : null;
+      var link = stripeLink(id);
+      if (link) {
+        el.href = link;
+        el.target = "_blank";
+        el.rel = "noopener noreferrer";
+        el.textContent = "Pay securely with Stripe";
+        if (note) note.textContent = "You leave this site for Stripe Checkout. The amount is shown there before you pay.";
+      } else {
+        el.href = consultHref(topic);
+        el.removeAttribute("target");
+        el.removeAttribute("rel");
+        el.textContent = "Book a consult";
+        if (note) note.textContent = "A payment link is not connected yet. This button opens a consult email instead.";
+      }
+    });
+    document.querySelectorAll(".trust").forEach(function (node) {
+      if (!node.textContent.trim()) node.textContent = TRUST;
+    });
+  }
+
+  function applyConsult() {
+    var email = contactEmail();
+    document.querySelectorAll("[data-contact-email]").forEach(function (el) {
+      el.textContent = email || "not set";
+    });
+    document.querySelectorAll("[data-consult]").forEach(function (el) {
+      el.href = consultHref(el.getAttribute("data-consult") || "");
+    });
+  }
+
+  function bindNav() {
+    var toggle = document.querySelector(".nav-toggle");
+    var nav = document.getElementById("site-nav");
+    if (!toggle || !nav) return;
+    function close() {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "Menu";
+    }
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.textContent = open ? "Close" : "Menu";
+    });
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", close);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+    });
+  }
+
+  function bindContactForm() {
+    var form = document.getElementById("consult-form");
+    if (!form) return;
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var status = form.querySelector("[data-form-status]");
+      var data = new FormData(form);
+      var topic = String(data.get("topic") || "a consult").trim();
+      var name = String(data.get("name") || "").trim();
+      var org = String(data.get("org") || "").trim();
+      var place = String(data.get("place") || "").trim();
+      var message = String(data.get("message") || "").trim();
+      if (!name || !message) {
+        status.textContent = "Add your name and a short note. Leave out patient information.";
+        return;
+      }
+      if (name.length > 200 || org.length > 200 || place.length > 200 || message.length > 4000) {
+        status.textContent = "One of those fields is too long.";
+        return;
+      }
+      var email = contactEmail();
+      if (!email) {
+        status.textContent = "The contact address is not set to a usable email yet.";
+        return;
+      }
+      var body = [
+        "Please do not include patient names, charts, radiographs, or any patient information.",
+        "",
+        "Name: " + name,
+        "Practice or school: " + (org || "—"),
+        "City and state: " + (place || "—"),
+        "Topic: " + topic,
+        "",
+        message
+      ].join("\n");
+      status.textContent = "Your email app should open with a draft. Nothing was saved on this site.";
+      window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent("LoupeUp consult: " + topic) + "&body=" + encodeURIComponent(body);
+    });
+  }
+
+  function hardenBlankTargets() {
+    document.querySelectorAll('a[target="_blank"]').forEach(function (anchor) {
+      var rel = (anchor.getAttribute("rel") || "").split(/\s+/).filter(Boolean);
+      if (rel.indexOf("noopener") === -1) rel.push("noopener");
+      if (rel.indexOf("noreferrer") === -1) rel.push("noreferrer");
+      anchor.setAttribute("rel", rel.join(" "));
+    });
+  }
+
+  bindNav();
+  applyConsult();
+  applyStripe(document);
+  bindContactForm();
+  hardenBlankTargets();
+  window.LoupeSite = { consultHref: consultHref, applyStripe: applyStripe, trust: TRUST };
+})();

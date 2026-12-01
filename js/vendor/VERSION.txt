@@ -1,0 +1,7 @@
+@supabase/supabase-js 2.120.0
+File: dist/umd/supabase.js
+Source tarball: https://registry.npmjs.org/@supabase/supabase-js/-/supabase-js-2.120.0.tgz
+License: MIT (SUPABASE-JS-LICENSE)
+SRI sha384 (base64): 52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV
+Vendored so the site does not load a third-party script at runtime.
+Global: window.supabase.createClient
