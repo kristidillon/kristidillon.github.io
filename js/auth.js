@@ -4,7 +4,7 @@
   var readyQueue = [];
   var ROLE_LABEL = {
     student: "Student",
-    provider: "Provider",
+    provider: "Dental provider",
     dental_staff: "Dental staff"
   };
 
@@ -188,7 +188,7 @@
       label.textContent = "Office name";
       input.required = true;
       input.placeholder = "Your practice name";
-      if (hint) hint.textContent = "Required for providers and dental staff.";
+      if (hint) hint.textContent = "Required for dental providers and dental staff.";
     } else {
       label.textContent = "Office or school name";
       input.required = false;
@@ -383,7 +383,7 @@
         client.from("profiles").update({ office_name: cleaned || null }).eq("id", session.user.id)
           .then(function (result) {
             status.textContent = result.error
-              ? "That name couldn't be saved. Providers and dental staff need an office name, 200 characters or fewer."
+              ? "That name couldn't be saved. Dental providers and dental staff need an office name, 200 characters or fewer."
               : "Saved.";
           }, function () {
             status.textContent = "We couldn't reach the account service.";
