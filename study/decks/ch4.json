@@ -1,0 +1,296 @@
+{
+ "id": "ch4",
+ "title": "Chapter 4: Microbiology and Immunology",
+ "chapter": 4,
+ "source": "Free NBDHE practice quiz",
+ "cards": [
+  {
+   "id": "ch4-q1",
+   "stem": "Which organism is most strongly associated with initiating coronal caries?",
+   "opts": [
+    [
+     "A",
+     "Lactobacillus acidophilus"
+    ],
+    [
+     "B",
+     "Actinomyces viscosus"
+    ],
+    [
+     "C",
+     "Streptococcus mutans"
+    ],
+    [
+     "D",
+     "Porphyromonas gingivalis"
+    ]
+   ],
+   "ans": "C",
+   "why": "S. mutans adheres through glucans made from sucrose and produces acid. Lactobacilli dominate later, in established lesions."
+  },
+  {
+   "id": "ch4-q2",
+   "stem": "Which organism belongs to the red complex of periodontal pathogens?",
+   "opts": [
+    [
+     "A",
+     "Streptococcus sanguinis"
+    ],
+    [
+     "B",
+     "Porphyromonas gingivalis"
+    ],
+    [
+     "C",
+     "Actinomyces naeslundii"
+    ],
+    [
+     "D",
+     "Streptococcus mitis"
+    ]
+   ],
+   "ans": "B",
+   "why": "The red complex is P. gingivalis, T. forsythia and T. denticola. The other options are early gram-positive colonizers."
+  },
+  {
+   "id": "ch4-q3",
+   "stem": "Which organism bridges early and late colonizers in dental biofilm?",
+   "opts": [
+    [
+     "A",
+     "Fusobacterium nucleatum"
+    ],
+    [
+     "B",
+     "Streptococcus mutans"
+    ],
+    [
+     "C",
+     "Candida albicans"
+    ],
+    [
+     "D",
+     "Treponema denticola"
+    ]
+   ],
+   "ans": "A",
+   "why": "F. nucleatum coaggregates with both early gram-positive species and late gram-negative anaerobes."
+  },
+  {
+   "id": "ch4-q4",
+   "stem": "The predominant immunoglobulin in saliva is",
+   "opts": [
+    [
+     "A",
+     "IgG."
+    ],
+    [
+     "B",
+     "IgM."
+    ],
+    [
+     "C",
+     "IgE."
+    ],
+    [
+     "D",
+     "secretory IgA."
+    ]
+   ],
+   "ans": "D",
+   "why": "Secretory IgA protects mucosal surfaces. IgG predominates in serum and gingival crevicular fluid."
+  },
+  {
+   "id": "ch4-q5",
+   "stem": "Minutes after gloves are donned, a patient develops hives and wheezing. This is which type of hypersensitivity?",
+   "opts": [
+    [
+     "A",
+     "Type I"
+    ],
+    [
+     "B",
+     "Type II"
+    ],
+    [
+     "C",
+     "Type III"
+    ],
+    [
+     "D",
+     "Type IV"
+    ]
+   ],
+   "ans": "A",
+   "why": "Immediate IgE-mediated reactions cause histamine release with urticaria and bronchospasm."
+  },
+  {
+   "id": "ch4-q6",
+   "stem": "A clinician develops a dry, itchy rash on the hands 48 hours after using a new glove brand. This reaction is",
+   "opts": [
+    [
+     "A",
+     "type I."
+    ],
+    [
+     "B",
+     "type II."
+    ],
+    [
+     "C",
+     "type IV."
+    ],
+    [
+     "D",
+     "type III."
+    ]
+   ],
+   "ans": "C",
+   "why": "Delayed, T-cell-mediated contact dermatitis appears one to three days after exposure, usually to glove chemicals."
+  },
+  {
+   "id": "ch4-q7",
+   "stem": "Herpes simplex virus type 1 remains latent in the",
+   "opts": [
+    [
+     "A",
+     "dorsal root ganglia of the spine."
+    ],
+    [
+     "B",
+     "trigeminal ganglion."
+    ],
+    [
+     "C",
+     "parotid gland."
+    ],
+    [
+     "D",
+     "cervical lymph nodes."
+    ]
+   ],
+   "ans": "B",
+   "why": "HSV-1 travels along sensory nerves and lies dormant in the trigeminal ganglion until reactivated."
+  },
+  {
+   "id": "ch4-q8",
+   "stem": "Immunity gained from the hepatitis B vaccine is",
+   "opts": [
+    [
+     "A",
+     "passive natural."
+    ],
+    [
+     "B",
+     "passive artificial."
+    ],
+    [
+     "C",
+     "active natural."
+    ],
+    [
+     "D",
+     "active artificial."
+    ]
+   ],
+   "ans": "D",
+   "why": "A vaccine prompts the body to make its own antibody (active) through a deliberate exposure (artificial)."
+  },
+  {
+   "id": "ch4-q9",
+   "stem": "Which cell arrives first at a site of acute inflammation?",
+   "opts": [
+    [
+     "A",
+     "Lymphocyte"
+    ],
+    [
+     "B",
+     "Neutrophil"
+    ],
+    [
+     "C",
+     "Plasma cell"
+    ],
+    [
+     "D",
+     "Macrophage"
+    ]
+   ],
+   "ans": "B",
+   "why": "Neutrophils are the first responders. Lymphocytes and plasma cells mark chronic inflammation."
+  },
+  {
+   "id": "ch4-q10",
+   "stem": "Which biological indicator is used to monitor a steam autoclave?",
+   "opts": [
+    [
+     "A",
+     "Geobacillus stearothermophilus"
+    ],
+    [
+     "B",
+     "Bacillus atrophaeus"
+    ],
+    [
+     "C",
+     "Mycobacterium tuberculosis"
+    ],
+    [
+     "D",
+     "Staphylococcus aureus"
+    ]
+   ],
+   "ans": "A",
+   "why": "G. stearothermophilus spores test steam and chemical vapor sterilizers. B. atrophaeus tests dry heat and ethylene oxide."
+  },
+  {
+   "id": "ch4-q11",
+   "stem": "Oral hairy leukoplakia on the lateral border of the tongue is associated with",
+   "opts": [
+    [
+     "A",
+     "human papillomavirus."
+    ],
+    [
+     "B",
+     "coxsackievirus."
+    ],
+    [
+     "C",
+     "Epstein-Barr virus."
+    ],
+    [
+     "D",
+     "varicella-zoster virus."
+    ]
+   ],
+   "ans": "C",
+   "why": "Hairy leukoplakia is an EBV lesion seen mainly in immunocompromised patients."
+  },
+  {
+   "id": "ch4-q12",
+   "stem": "White plaques on the buccal mucosa wipe off and leave a red, raw surface. The most likely condition is",
+   "opts": [
+    [
+     "A",
+     "leukoplakia."
+    ],
+    [
+     "B",
+     "lichen planus."
+    ],
+    [
+     "C",
+     "leukoedema."
+    ],
+    [
+     "D",
+     "pseudomembranous candidiasis."
+    ]
+   ],
+   "ans": "D",
+   "why": "Candidal pseudomembranes rub off. Leukoplakia and lichen planus do not."
+  }
+ ]
+}

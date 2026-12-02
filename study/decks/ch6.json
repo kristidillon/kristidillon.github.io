@@ -1,0 +1,296 @@
+{
+ "id": "ch6",
+ "title": "Chapter 6: Pharmacology",
+ "chapter": 6,
+ "source": "Free NBDHE practice quiz",
+ "cards": [
+  {
+   "id": "ch6-q1",
+   "stem": "Amide local anesthetics are metabolized primarily in the",
+   "opts": [
+    [
+     "A",
+     "liver."
+    ],
+    [
+     "B",
+     "plasma."
+    ],
+    [
+     "C",
+     "kidney."
+    ],
+    [
+     "D",
+     "lungs."
+    ]
+   ],
+   "ans": "A",
+   "why": "Amides undergo hepatic biotransformation. Esters are hydrolyzed in plasma by cholinesterase."
+  },
+  {
+   "id": "ch6-q2",
+   "stem": "Which of the following is an ester local anesthetic?",
+   "opts": [
+    [
+     "A",
+     "Lidocaine"
+    ],
+    [
+     "B",
+     "Articaine"
+    ],
+    [
+     "C",
+     "Benzocaine"
+    ],
+    [
+     "D",
+     "Mepivacaine"
+    ]
+   ],
+   "ans": "C",
+   "why": "Benzocaine is an ester used topically. The others are classified as amides (articaine carries an extra ester group but is classed as an amide)."
+  },
+  {
+   "id": "ch6-q3",
+   "stem": "How many milligrams of lidocaine are in one 1.8 mL cartridge of 2% lidocaine?",
+   "opts": [
+    [
+     "A",
+     "18 mg"
+    ],
+    [
+     "B",
+     "36 mg"
+    ],
+    [
+     "C",
+     "54 mg"
+    ],
+    [
+     "D",
+     "72 mg"
+    ]
+   ],
+   "ans": "B",
+   "why": "2% is 20 mg/mL. 20 mg/mL x 1.8 mL = 36 mg."
+  },
+  {
+   "id": "ch6-q4",
+   "stem": "For a patient with significant cardiovascular disease, the epinephrine limit of 0.04 mg equals about how many cartridges of 1:100,000 epinephrine?",
+   "opts": [
+    [
+     "A",
+     "One half"
+    ],
+    [
+     "B",
+     "One"
+    ],
+    [
+     "C",
+     "Four"
+    ],
+    [
+     "D",
+     "Two"
+    ]
+   ],
+   "ans": "D",
+   "why": "Each cartridge of 1:100,000 contains 0.018 mg. 0.04 / 0.018 = 2.2, so two cartridges."
+  },
+  {
+   "id": "ch6-q5",
+   "stem": "Which local anesthetic is most associated with methemoglobinemia?",
+   "opts": [
+    [
+     "A",
+     "Bupivacaine"
+    ],
+    [
+     "B",
+     "Prilocaine"
+    ],
+    [
+     "C",
+     "Mepivacaine"
+    ],
+    [
+     "D",
+     "Lidocaine"
+    ]
+   ],
+   "ans": "B",
+   "why": "Prilocaine's metabolite, orthotoluidine, can oxidize hemoglobin at high doses. Topical benzocaine also carries a risk."
+  },
+  {
+   "id": "ch6-q6",
+   "stem": "Local anesthetics work poorly in infected tissue mainly because",
+   "opts": [
+    [
+     "A",
+     "low tissue pH reduces the uncharged base form of the drug."
+    ],
+    [
+     "B",
+     "bacteria metabolize the anesthetic."
+    ],
+    [
+     "C",
+     "blood flow to the area is reduced."
+    ],
+    [
+     "D",
+     "the nerve membrane becomes thicker."
+    ]
+   ],
+   "ans": "A",
+   "why": "Only the uncharged base diffuses through the nerve membrane, and acidic tissue shifts the drug toward the charged form."
+  },
+  {
+   "id": "ch6-q7",
+   "stem": "Which medication is most likely to cause gingival enlargement?",
+   "opts": [
+    [
+     "A",
+     "Lisinopril"
+    ],
+    [
+     "B",
+     "Metoprolol"
+    ],
+    [
+     "C",
+     "Nifedipine"
+    ],
+    [
+     "D",
+     "Hydrochlorothiazide"
+    ]
+   ],
+   "ans": "C",
+   "why": "Calcium channel blockers, phenytoin and cyclosporine are the three classic causes of drug-influenced gingival enlargement."
+  },
+  {
+   "id": "ch6-q8",
+   "stem": "Under AHA guidance, the standard adult regimen for infective endocarditis prophylaxis is",
+   "opts": [
+    [
+     "A",
+     "clindamycin 600 mg one hour before."
+    ],
+    [
+     "B",
+     "amoxicillin 500 mg three times daily for a week."
+    ],
+    [
+     "C",
+     "penicillin V 2 g after the procedure."
+    ],
+    [
+     "D",
+     "amoxicillin 2 g, 30 to 60 minutes before."
+    ]
+   ],
+   "ans": "D",
+   "why": "A single 2 g dose of amoxicillin before the procedure is first line. Clindamycin was removed in the 2021 update."
+  },
+  {
+   "id": "ch6-q9",
+   "stem": "A patient taking metronidazole should be told to avoid",
+   "opts": [
+    [
+     "A",
+     "alcohol."
+    ],
+    [
+     "B",
+     "dairy products."
+    ],
+    [
+     "C",
+     "sunlight."
+    ],
+    [
+     "D",
+     "grapefruit juice."
+    ]
+   ],
+   "ans": "A",
+   "why": "Metronidazole with alcohol can cause a disulfiram-like reaction with nausea, vomiting and flushing."
+  },
+  {
+   "id": "ch6-q10",
+   "stem": "Which drug reverses an opioid overdose?",
+   "opts": [
+    [
+     "A",
+     "Flumazenil"
+    ],
+    [
+     "B",
+     "Epinephrine"
+    ],
+    [
+     "C",
+     "Naloxone"
+    ],
+    [
+     "D",
+     "Diphenhydramine"
+    ]
+   ],
+   "ans": "C",
+   "why": "Naloxone is an opioid antagonist. Flumazenil reverses benzodiazepines."
+  },
+  {
+   "id": "ch6-q11",
+   "stem": "After nitrous oxide-oxygen sedation, the patient should receive",
+   "opts": [
+    [
+     "A",
+     "room air for 2 minutes."
+    ],
+    [
+     "B",
+     "50% oxygen for 1 minute."
+    ],
+    [
+     "C",
+     "nothing further if alert."
+    ],
+    [
+     "D",
+     "100% oxygen for at least 5 minutes."
+    ]
+   ],
+   "ans": "D",
+   "why": "Postoperative oxygen prevents diffusion hypoxia as nitrous oxide leaves the blood rapidly."
+  },
+  {
+   "id": "ch6-q12",
+   "stem": "Epinephrine given to a patient taking propranolol may cause",
+   "opts": [
+    [
+     "A",
+     "profound hypotension."
+    ],
+    [
+     "B",
+     "hypertension with reflex bradycardia."
+    ],
+    [
+     "C",
+     "bronchodilation only."
+    ],
+    [
+     "D",
+     "prolonged anesthesia with no cardiovascular effect."
+    ]
+   ],
+   "ans": "B",
+   "why": "With beta receptors blocked, epinephrine's alpha vasoconstriction is unopposed, raising blood pressure and slowing the heart reflexively."
+  }
+ ]
+}

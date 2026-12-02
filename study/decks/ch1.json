@@ -1,0 +1,296 @@
+{
+ "id": "ch1",
+ "title": "Chapter 1: Anatomic Sciences",
+ "chapter": 1,
+ "source": "Free NBDHE practice quiz",
+ "cards": [
+  {
+   "id": "ch1-q1",
+   "stem": "Which nerve supplies motor innervation to the muscles of mastication?",
+   "opts": [
+    [
+     "A",
+     "Facial nerve"
+    ],
+    [
+     "B",
+     "Mandibular division of the trigeminal nerve"
+    ],
+    [
+     "C",
+     "Glossopharyngeal nerve"
+    ],
+    [
+     "D",
+     "Hypoglossal nerve"
+    ]
+   ],
+   "ans": "B",
+   "why": "V3 is the only trigeminal division with a motor root. The facial nerve moves the muscles of facial expression."
+  },
+  {
+   "id": "ch1-q2",
+   "stem": "Which muscle is primarily responsible for protruding the mandible?",
+   "opts": [
+    [
+     "A",
+     "Masseter"
+    ],
+    [
+     "B",
+     "Temporalis"
+    ],
+    [
+     "C",
+     "Medial pterygoid"
+    ],
+    [
+     "D",
+     "Lateral pterygoid"
+    ]
+   ],
+   "ans": "D",
+   "why": "Bilateral contraction of the lateral pterygoids pulls the condyles forward. The other three are elevators."
+  },
+  {
+   "id": "ch1-q3",
+   "stem": "The parotid (Stensen) duct opens into the mouth opposite the",
+   "opts": [
+    [
+     "A",
+     "mandibular first molar."
+    ],
+    [
+     "B",
+     "sublingual caruncle."
+    ],
+    [
+     "C",
+     "maxillary second molar."
+    ],
+    [
+     "D",
+     "maxillary canine."
+    ]
+   ],
+   "ans": "C",
+   "why": "The parotid papilla sits on the buccal mucosa opposite the maxillary second molar. The sublingual caruncle is the Wharton duct opening."
+  },
+  {
+   "id": "ch1-q4",
+   "stem": "Lymph from the mandibular incisors drains first to which nodes?",
+   "opts": [
+    [
+     "A",
+     "Submental"
+    ],
+    [
+     "B",
+     "Submandibular"
+    ],
+    [
+     "C",
+     "Superior deep cervical"
+    ],
+    [
+     "D",
+     "Occipital"
+    ]
+   ],
+   "ans": "A",
+   "why": "Mandibular incisors, the tip of the tongue and the lower lip midline drain to submental nodes. Most other teeth drain to submandibular nodes."
+  },
+  {
+   "id": "ch1-q5",
+   "stem": "An oblique ridge is a distinguishing feature of which tooth?",
+   "opts": [
+    [
+     "A",
+     "Mandibular first molar"
+    ],
+    [
+     "B",
+     "Maxillary first molar"
+    ],
+    [
+     "C",
+     "Maxillary first premolar"
+    ],
+    [
+     "D",
+     "Mandibular second premolar"
+    ]
+   ],
+   "ans": "B",
+   "why": "The oblique ridge runs from the mesiolingual cusp to the distobuccal cusp of maxillary molars."
+  },
+  {
+   "id": "ch1-q6",
+   "stem": "Which tooth most often has two roots and a pronounced mesial root concavity?",
+   "opts": [
+    [
+     "A",
+     "Maxillary first premolar"
+    ],
+    [
+     "B",
+     "Maxillary second premolar"
+    ],
+    [
+     "C",
+     "Mandibular first premolar"
+    ],
+    [
+     "D",
+     "Mandibular canine"
+    ]
+   ],
+   "ans": "A",
+   "why": "The maxillary first premolar is usually bifurcated and its mesial concavity is a classic site for residual calculus."
+  },
+  {
+   "id": "ch1-q7",
+   "stem": "On a maxillary first molar, which furcation is entered from the palatal aspect and not from the buccal aspect?",
+   "opts": [
+    [
+     "A",
+     "Buccal"
+    ],
+    [
+     "B",
+     "Distal"
+    ],
+    [
+     "C",
+     "Mesial"
+    ],
+    [
+     "D",
+     "Lingual"
+    ]
+   ],
+   "ans": "C",
+   "why": "The mesial furcation lies toward the palatal third of the tooth, so a furcation probe enters from the mesiopalatal. The distal furcation can be entered from either the buccal or the palatal aspect."
+  },
+  {
+   "id": "ch1-q8",
+   "stem": "Enamel is formed by cells that originate from",
+   "opts": [
+    [
+     "A",
+     "the dental papilla."
+    ],
+    [
+     "B",
+     "the dental sac."
+    ],
+    [
+     "C",
+     "mesoderm."
+    ],
+    [
+     "D",
+     "ectoderm."
+    ]
+   ],
+   "ans": "D",
+   "why": "Ameloblasts differentiate from the inner enamel epithelium of the enamel organ, which is ectodermal."
+  },
+  {
+   "id": "ch1-q9",
+   "stem": "Which structure determines the shape and number of the roots?",
+   "opts": [
+    [
+     "A",
+     "Hertwig epithelial root sheath"
+    ],
+    [
+     "B",
+     "Stellate reticulum"
+    ],
+    [
+     "C",
+     "Dental lamina"
+    ],
+    [
+     "D",
+     "Reduced enamel epithelium"
+    ]
+   ],
+   "ans": "A",
+   "why": "The root sheath grows apically from the cervical loop and maps out root form. Its remnants are the rests of Malassez."
+  },
+  {
+   "id": "ch1-q10",
+   "stem": "A patient has a mandibular incisor with a notched, double-width crown and a single root. The tooth count is normal. This is",
+   "opts": [
+    [
+     "A",
+     "fusion."
+    ],
+    [
+     "B",
+     "concrescence."
+    ],
+    [
+     "C",
+     "gemination."
+    ],
+    [
+     "D",
+     "dilaceration."
+    ]
+   ],
+   "ans": "C",
+   "why": "Gemination is one tooth germ trying to divide, so the count stays normal. Fusion joins two germs and leaves the count one short."
+  },
+  {
+   "id": "ch1-q11",
+   "stem": "Which tissue attaches to the tooth surface by hemidesmosomes?",
+   "opts": [
+    [
+     "A",
+     "Sulcular epithelium"
+    ],
+    [
+     "B",
+     "Junctional epithelium"
+    ],
+    [
+     "C",
+     "Attached gingiva"
+    ],
+    [
+     "D",
+     "Alveolar mucosa"
+    ]
+   ],
+   "ans": "B",
+   "why": "The junctional epithelium forms the epithelial attachment through hemidesmosomes and an internal basal lamina."
+  },
+  {
+   "id": "ch1-q12",
+   "stem": "Taste from the anterior two thirds of the tongue is carried by which nerve?",
+   "opts": [
+    [
+     "A",
+     "Lingual branch of V3"
+    ],
+    [
+     "B",
+     "Glossopharyngeal nerve"
+    ],
+    [
+     "C",
+     "Hypoglossal nerve"
+    ],
+    [
+     "D",
+     "Facial nerve"
+    ]
+   ],
+   "ans": "D",
+   "why": "Taste fibers travel in the chorda tympani of the facial nerve. The lingual nerve carries general sensation from the same area."
+  }
+ ]
+}

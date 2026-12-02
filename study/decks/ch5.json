@@ -1,0 +1,296 @@
+{
+ "id": "ch5",
+ "title": "Chapter 5: Pathology",
+ "chapter": 5,
+ "source": "Free NBDHE practice quiz",
+ "cards": [
+  {
+   "id": "ch5-q1",
+   "stem": "An increase in the number of cells in a tissue is termed",
+   "opts": [
+    [
+     "A",
+     "hypertrophy."
+    ],
+    [
+     "B",
+     "hyperplasia."
+    ],
+    [
+     "C",
+     "metaplasia."
+    ],
+    [
+     "D",
+     "atrophy."
+    ]
+   ],
+   "ans": "B",
+   "why": "Hyperplasia is more cells. Hypertrophy is an increase in cell size."
+  },
+  {
+   "id": "ch5-q2",
+   "stem": "The most common malignancy of the oral cavity is",
+   "opts": [
+    [
+     "A",
+     "basal cell carcinoma."
+    ],
+    [
+     "B",
+     "melanoma."
+    ],
+    [
+     "C",
+     "osteosarcoma."
+    ],
+    [
+     "D",
+     "squamous cell carcinoma."
+    ]
+   ],
+   "ans": "D",
+   "why": "Squamous cell carcinoma accounts for the large majority of oral cancers."
+  },
+  {
+   "id": "ch5-q3",
+   "stem": "Which sites carry the highest risk for oral squamous cell carcinoma?",
+   "opts": [
+    [
+     "A",
+     "Lateral border of the tongue and floor of the mouth"
+    ],
+    [
+     "B",
+     "Hard palate and attached gingiva"
+    ],
+    [
+     "C",
+     "Dorsum of the tongue and buccal mucosa"
+    ],
+    [
+     "D",
+     "Upper lip and labial mucosa"
+    ]
+   ],
+   "ans": "A",
+   "why": "The lateral and ventral tongue and the floor of the mouth are the highest-risk intraoral sites."
+  },
+  {
+   "id": "ch5-q4",
+   "stem": "A diffuse, milky white appearance of the buccal mucosa disappears when the cheek is stretched. This is",
+   "opts": [
+    [
+     "A",
+     "leukoplakia."
+    ],
+    [
+     "B",
+     "lichen planus."
+    ],
+    [
+     "C",
+     "leukoedema."
+    ],
+    [
+     "D",
+     "candidiasis."
+    ]
+   ],
+   "ans": "C",
+   "why": "Leukoedema is a variant of normal that fades on stretching. The others persist."
+  },
+  {
+   "id": "ch5-q5",
+   "stem": "Recurrent, painful ulcers appear on the labial mucosa with no preceding vesicles. The most likely condition is",
+   "opts": [
+    [
+     "A",
+     "recurrent herpes simplex."
+    ],
+    [
+     "B",
+     "herpangina."
+    ],
+    [
+     "C",
+     "erythema multiforme."
+    ],
+    [
+     "D",
+     "aphthous ulcers."
+    ]
+   ],
+   "ans": "D",
+   "why": "Aphthous ulcers occur on nonkeratinized mucosa without a vesicle stage. Recurrent herpes forms vesicles on keratinized tissue."
+  },
+  {
+   "id": "ch5-q6",
+   "stem": "Lacy white lines on the buccal mucosa bilaterally are characteristic of",
+   "opts": [
+    [
+     "A",
+     "nicotine stomatitis."
+    ],
+    [
+     "B",
+     "lichen planus."
+    ],
+    [
+     "C",
+     "linea alba."
+    ],
+    [
+     "D",
+     "leukoedema."
+    ]
+   ],
+   "ans": "B",
+   "why": "Wickham striae are the hallmark of reticular lichen planus."
+  },
+  {
+   "id": "ch5-q7",
+   "stem": "A radiolucency surrounds the crown of an unerupted mandibular third molar. The most likely lesion is a",
+   "opts": [
+    [
+     "A",
+     "dentigerous cyst."
+    ],
+    [
+     "B",
+     "radicular cyst."
+    ],
+    [
+     "C",
+     "residual cyst."
+    ],
+    [
+     "D",
+     "nasopalatine duct cyst."
+    ]
+   ],
+   "ans": "A",
+   "why": "A dentigerous cyst attaches at the cementoenamel junction of an unerupted tooth. A radicular cyst forms at the apex of a nonvital tooth."
+  },
+  {
+   "id": "ch5-q8",
+   "stem": "Opalescent teeth with bulbous crowns, short roots and obliterated pulp chambers describe",
+   "opts": [
+    [
+     "A",
+     "amelogenesis imperfecta."
+    ],
+    [
+     "B",
+     "enamel fluorosis."
+    ],
+    [
+     "C",
+     "dentinogenesis imperfecta."
+    ],
+    [
+     "D",
+     "taurodontism."
+    ]
+   ],
+   "ans": "C",
+   "why": "Dentinogenesis imperfecta affects dentin. Enamel chips away from the poorly supported dentinoenamel junction."
+  },
+  {
+   "id": "ch5-q9",
+   "stem": "A wedge-shaped cervical lesion attributed to flexure from occlusal loading is",
+   "opts": [
+    [
+     "A",
+     "attrition."
+    ],
+    [
+     "B",
+     "abrasion."
+    ],
+    [
+     "C",
+     "erosion."
+    ],
+    [
+     "D",
+     "abfraction."
+    ]
+   ],
+   "ans": "D",
+   "why": "Abfraction is cervical tooth loss linked to tensile stress from occlusal forces."
+  },
+  {
+   "id": "ch5-q10",
+   "stem": "Cotton-wool radiopacities and hypercementosis in an older adult whose denture no longer fits suggest",
+   "opts": [
+    [
+     "A",
+     "Paget disease."
+    ],
+    [
+     "B",
+     "fibrous dysplasia."
+    ],
+    [
+     "C",
+     "hyperparathyroidism."
+    ],
+    [
+     "D",
+     "multiple myeloma."
+    ]
+   ],
+   "ans": "A",
+   "why": "Paget disease enlarges the maxilla and produces cotton-wool bone and hypercementosis."
+  },
+  {
+   "id": "ch5-q11",
+   "stem": "Epithelium that slides off with gentle pressure and an intraepithelial split on biopsy indicate",
+   "opts": [
+    [
+     "A",
+     "mucous membrane pemphigoid."
+    ],
+    [
+     "B",
+     "pemphigus vulgaris."
+    ],
+    [
+     "C",
+     "lichen planus."
+    ],
+    [
+     "D",
+     "lupus erythematosus."
+    ]
+   ],
+   "ans": "B",
+   "why": "Pemphigus vulgaris shows a positive Nikolsky sign and separation within the epithelium. Pemphigoid splits beneath it."
+  },
+  {
+   "id": "ch5-q12",
+   "stem": "A flat, circumscribed area of color change that is not raised is a",
+   "opts": [
+    [
+     "A",
+     "papule."
+    ],
+    [
+     "B",
+     "vesicle."
+    ],
+    [
+     "C",
+     "macule."
+    ],
+    [
+     "D",
+     "nodule."
+    ]
+   ],
+   "ans": "C",
+   "why": "A macule is flat. Papules and nodules are raised and solid, and a vesicle contains fluid."
+  }
+ ]
+}

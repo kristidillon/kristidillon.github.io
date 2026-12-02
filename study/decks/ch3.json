@@ -1,0 +1,296 @@
+{
+ "id": "ch3",
+ "title": "Chapter 3: Biochemistry and Nutrition",
+ "chapter": 3,
+ "source": "Free NBDHE practice quiz",
+ "cards": [
+  {
+   "id": "ch3-q1",
+   "stem": "How many kilocalories does one gram of fat provide?",
+   "opts": [
+    [
+     "A",
+     "4"
+    ],
+    [
+     "B",
+     "5"
+    ],
+    [
+     "C",
+     "7"
+    ],
+    [
+     "D",
+     "9"
+    ]
+   ],
+   "ans": "D",
+   "why": "Fat yields 9 kcal/g. Carbohydrate and protein yield 4 and alcohol yields 7."
+  },
+  {
+   "id": "ch3-q2",
+   "stem": "Sucrose is composed of",
+   "opts": [
+    [
+     "A",
+     "glucose and fructose."
+    ],
+    [
+     "B",
+     "glucose and galactose."
+    ],
+    [
+     "C",
+     "glucose and glucose."
+    ],
+    [
+     "D",
+     "fructose and galactose."
+    ]
+   ],
+   "ans": "A",
+   "why": "Sucrose is glucose plus fructose. Glucose plus galactose is lactose, and two glucose units form maltose."
+  },
+  {
+   "id": "ch3-q3",
+   "stem": "A patient has spontaneous gingival bleeding, delayed wound healing and a diet with no fruits or vegetables. Which vitamin is most likely deficient?",
+   "opts": [
+    [
+     "A",
+     "Vitamin A"
+    ],
+    [
+     "B",
+     "Vitamin C"
+    ],
+    [
+     "C",
+     "Vitamin D"
+    ],
+    [
+     "D",
+     "Niacin"
+    ]
+   ],
+   "ans": "B",
+   "why": "Vitamin C is needed for collagen synthesis. Deficiency (scurvy) weakens connective tissue and capillaries."
+  },
+  {
+   "id": "ch3-q4",
+   "stem": "Which group lists only fat-soluble vitamins?",
+   "opts": [
+    [
+     "A",
+     "A, B12, C, D"
+    ],
+    [
+     "B",
+     "B1, B2, C, K"
+    ],
+    [
+     "C",
+     "A, D, E, K"
+    ],
+    [
+     "D",
+     "C, D, E, folate"
+    ]
+   ],
+   "ans": "C",
+   "why": "A, D, E and K are absorbed with dietary fat and stored in the body."
+  },
+  {
+   "id": "ch3-q5",
+   "stem": "Glossitis, pallor and numbness of the feet in a patient who lacks intrinsic factor points to a deficiency of",
+   "opts": [
+    [
+     "A",
+     "vitamin B12."
+    ],
+    [
+     "B",
+     "iron."
+    ],
+    [
+     "C",
+     "riboflavin."
+    ],
+    [
+     "D",
+     "vitamin K."
+    ]
+   ],
+   "ans": "A",
+   "why": "B12 absorption depends on intrinsic factor. Deficiency causes pernicious anemia with neurologic changes."
+  },
+  {
+   "id": "ch3-q6",
+   "stem": "Pellagra results from a deficiency of",
+   "opts": [
+    [
+     "A",
+     "thiamin."
+    ],
+    [
+     "B",
+     "riboflavin."
+    ],
+    [
+     "C",
+     "folate."
+    ],
+    [
+     "D",
+     "niacin."
+    ]
+   ],
+   "ans": "D",
+   "why": "Niacin deficiency produces dermatitis, diarrhea and dementia."
+  },
+  {
+   "id": "ch3-q7",
+   "stem": "Which dietary factor has the greatest influence on caries risk?",
+   "opts": [
+    [
+     "A",
+     "Total grams of sugar eaten per day"
+    ],
+    [
+     "B",
+     "Frequency of fermentable carbohydrate exposure"
+    ],
+    [
+     "C",
+     "Total daily calories"
+    ],
+    [
+     "D",
+     "Amount of protein in the diet"
+    ]
+   ],
+   "ans": "B",
+   "why": "Each exposure triggers a new acid attack, so frequency and oral retention matter more than total quantity."
+  },
+  {
+   "id": "ch3-q8",
+   "stem": "Xylitol helps reduce caries risk mainly because it",
+   "opts": [
+    [
+     "A",
+     "raises salivary calcium."
+    ],
+    [
+     "B",
+     "kills all oral bacteria."
+    ],
+    [
+     "C",
+     "is not fermented to acid by cariogenic bacteria."
+    ],
+    [
+     "D",
+     "hardens enamel directly."
+    ]
+   ],
+   "ans": "C",
+   "why": "Streptococcus mutans cannot metabolize xylitol into acid, and chewing it also stimulates saliva."
+  },
+  {
+   "id": "ch3-q9",
+   "stem": "The Krebs cycle takes place in the",
+   "opts": [
+    [
+     "A",
+     "cytoplasm."
+    ],
+    [
+     "B",
+     "nucleus."
+    ],
+    [
+     "C",
+     "ribosome."
+    ],
+    [
+     "D",
+     "mitochondria."
+    ]
+   ],
+   "ans": "D",
+   "why": "Glycolysis occurs in the cytoplasm. The Krebs cycle and electron transport chain occur in the mitochondria."
+  },
+  {
+   "id": "ch3-q10",
+   "stem": "Adequate folate intake before and during early pregnancy reduces the risk of",
+   "opts": [
+    [
+     "A",
+     "dental caries."
+    ],
+    [
+     "B",
+     "neural tube defects."
+    ],
+    [
+     "C",
+     "enamel fluorosis."
+    ],
+    [
+     "D",
+     "rickets."
+    ]
+   ],
+   "ans": "B",
+   "why": "Folate is needed for DNA synthesis during neural tube closure in the first weeks of pregnancy."
+  },
+  {
+   "id": "ch3-q11",
+   "stem": "A deficiency of vitamin K would most likely cause",
+   "opts": [
+    [
+     "A",
+     "prolonged bleeding."
+    ],
+    [
+     "B",
+     "night blindness."
+    ],
+    [
+     "C",
+     "angular cheilitis."
+    ],
+    [
+     "D",
+     "goiter."
+    ]
+   ],
+   "ans": "A",
+   "why": "Vitamin K is required to make clotting factors II, VII, IX and X."
+  },
+  {
+   "id": "ch3-q12",
+   "stem": "Which tool gives the most representative picture of a patient's eating pattern for caries counseling?",
+   "opts": [
+    [
+     "A",
+     "24-hour recall"
+    ],
+    [
+     "B",
+     "Body mass index"
+    ],
+    [
+     "C",
+     "3 to 7 day food diary"
+    ],
+    [
+     "D",
+     "Blood glucose reading"
+    ]
+   ],
+   "ans": "C",
+   "why": "A multi-day diary captures weekday and weekend patterns and snack frequency that a single recall can miss."
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "id": "ch2",
+ "title": "Chapter 2: Physiology",
+ "chapter": 2,
+ "source": "Free NBDHE practice quiz",
+ "cards": [
+  {
+   "id": "ch2-q1",
+   "stem": "Which structure is the normal pacemaker of the heart?",
+   "opts": [
+    [
+     "A",
+     "Sinoatrial node"
+    ],
+    [
+     "B",
+     "Atrioventricular node"
+    ],
+    [
+     "C",
+     "Bundle of His"
+    ],
+    [
+     "D",
+     "Purkinje fibers"
+    ]
+   ],
+   "ans": "A",
+   "why": "The SA node depolarizes fastest and sets the rhythm. The impulse then passes to the AV node."
+  },
+  {
+   "id": "ch2-q2",
+   "stem": "A patient's blood pressure is 134/84 mm Hg on two readings. This is classified as",
+   "opts": [
+    [
+     "A",
+     "normal."
+    ],
+    [
+     "B",
+     "elevated."
+    ],
+    [
+     "C",
+     "stage 1 hypertension."
+    ],
+    [
+     "D",
+     "stage 2 hypertension."
+    ]
+   ],
+   "ans": "C",
+   "why": "Stage 1 is 130 to 139 systolic or 80 to 89 diastolic under the ACC/AHA categories (the 2025 guideline kept the 2017 cutoffs)."
+  },
+  {
+   "id": "ch2-q3",
+   "stem": "Parasympathetic stimulation of the salivary glands produces",
+   "opts": [
+    [
+     "A",
+     "scant, thick saliva."
+    ],
+    [
+     "B",
+     "copious, watery saliva."
+    ],
+    [
+     "C",
+     "no change in flow."
+    ],
+    [
+     "D",
+     "complete cessation of flow."
+    ]
+   ],
+   "ans": "B",
+   "why": "Parasympathetic input drives high-volume serous flow. Sympathetic input gives a small, viscous secretion."
+  },
+  {
+   "id": "ch2-q4",
+   "stem": "Which hormone raises blood calcium by stimulating bone resorption?",
+   "opts": [
+    [
+     "A",
+     "Calcitonin"
+    ],
+    [
+     "B",
+     "Insulin"
+    ],
+    [
+     "C",
+     "Aldosterone"
+    ],
+    [
+     "D",
+     "Parathyroid hormone"
+    ]
+   ],
+   "ans": "D",
+   "why": "PTH activates osteoclastic resorption and increases renal calcium reabsorption. Calcitonin opposes it."
+  },
+  {
+   "id": "ch2-q5",
+   "stem": "Local anesthetics stop nerve conduction by blocking the influx of which ion?",
+   "opts": [
+    [
+     "A",
+     "Potassium"
+    ],
+    [
+     "B",
+     "Calcium"
+    ],
+    [
+     "C",
+     "Sodium"
+    ],
+    [
+     "D",
+     "Chloride"
+    ]
+   ],
+   "ans": "C",
+   "why": "Depolarization needs sodium entry through voltage-gated channels. Blocking them prevents the action potential."
+  },
+  {
+   "id": "ch2-q6",
+   "stem": "An anxious patient is breathing rapidly and reports tingling fingers. The underlying change is",
+   "opts": [
+    [
+     "A",
+     "decreased carbon dioxide and respiratory alkalosis."
+    ],
+    [
+     "B",
+     "increased carbon dioxide and respiratory acidosis."
+    ],
+    [
+     "C",
+     "decreased oxygen and metabolic acidosis."
+    ],
+    [
+     "D",
+     "increased bicarbonate and metabolic alkalosis."
+    ]
+   ],
+   "ans": "A",
+   "why": "Hyperventilation removes carbon dioxide faster than it is produced, raising blood pH."
+  },
+  {
+   "id": "ch2-q7",
+   "stem": "Which laboratory value is used to monitor a patient taking warfarin?",
+   "opts": [
+    [
+     "A",
+     "Partial thromboplastin time"
+    ],
+    [
+     "B",
+     "Bleeding time"
+    ],
+    [
+     "C",
+     "Platelet count"
+    ],
+    [
+     "D",
+     "INR"
+    ]
+   ],
+   "ans": "D",
+   "why": "Warfarin reduces vitamin K-dependent factors, measured by PT and reported as INR."
+  },
+  {
+   "id": "ch2-q8",
+   "stem": "Which A1C value meets the diagnostic threshold for diabetes?",
+   "opts": [
+    [
+     "A",
+     "5.4%"
+    ],
+    [
+     "B",
+     "6.6%"
+    ],
+    [
+     "C",
+     "5.9%"
+    ],
+    [
+     "D",
+     "6.2%"
+    ]
+   ],
+   "ans": "B",
+   "why": "An A1C of 6.5% or higher is diagnostic. Values from 5.7 to 6.4% indicate prediabetes."
+  },
+  {
+   "id": "ch2-q9",
+   "stem": "Intrinsic factor is required for absorption of",
+   "opts": [
+    [
+     "A",
+     "iron."
+    ],
+    [
+     "B",
+     "folate."
+    ],
+    [
+     "C",
+     "vitamin B12."
+    ],
+    [
+     "D",
+     "vitamin K."
+    ]
+   ],
+   "ans": "C",
+   "why": "Parietal cells secrete intrinsic factor. Without it B12 is not absorbed and pernicious anemia results."
+  },
+  {
+   "id": "ch2-q10",
+   "stem": "Enamel begins to demineralize when plaque pH falls below approximately",
+   "opts": [
+    [
+     "A",
+     "5.5."
+    ],
+    [
+     "B",
+     "6.7."
+    ],
+    [
+     "C",
+     "7.0."
+    ],
+    [
+     "D",
+     "4.0."
+    ]
+   ],
+   "ans": "A",
+   "why": "The critical pH for enamel is about 5.5. Cementum and dentin begin to dissolve at a higher pH."
+  },
+  {
+   "id": "ch2-q11",
+   "stem": "Which neurotransmitter is released at most sympathetic postganglionic nerve endings?",
+   "opts": [
+    [
+     "A",
+     "Acetylcholine"
+    ],
+    [
+     "B",
+     "Dopamine"
+    ],
+    [
+     "C",
+     "Serotonin"
+    ],
+    [
+     "D",
+     "Norepinephrine"
+    ]
+   ],
+   "ans": "D",
+   "why": "Sympathetic postganglionic fibers are adrenergic, with sweat glands the main exception."
+  },
+  {
+   "id": "ch2-q12",
+   "stem": "Cardiac output is calculated as",
+   "opts": [
+    [
+     "A",
+     "stroke volume x peripheral resistance."
+    ],
+    [
+     "B",
+     "heart rate x stroke volume."
+    ],
+    [
+     "C",
+     "heart rate x blood pressure."
+    ],
+    [
+     "D",
+     "blood pressure x peripheral resistance."
+    ]
+   ],
+   "ans": "B",
+   "why": "Cardiac output is the volume pumped per minute: beats per minute times volume per beat."
+  }
+ ]
+}

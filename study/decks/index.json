@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "decks": [
+  {
+   "id": "ch1",
+   "title": "Chapter 1: Anatomic Sciences",
+   "count": 12,
+   "file": "/study/decks/ch1.json"
+  },
+  {
+   "id": "ch2",
+   "title": "Chapter 2: Physiology",
+   "count": 12,
+   "file": "/study/decks/ch2.json"
+  },
+  {
+   "id": "ch3",
+   "title": "Chapter 3: Biochemistry and Nutrition",
+   "count": 12,
+   "file": "/study/decks/ch3.json"
+  },
+  {
+   "id": "ch4",
+   "title": "Chapter 4: Microbiology and Immunology",
+   "count": 12,
+   "file": "/study/decks/ch4.json"
+  },
+  {
+   "id": "ch5",
+   "title": "Chapter 5: Pathology",
+   "count": 12,
+   "file": "/study/decks/ch5.json"
+  },
+  {
+   "id": "ch6",
+   "title": "Chapter 6: Pharmacology",
+   "count": 12,
+   "file": "/study/decks/ch6.json"
+  }
+ ],
+ "disclaimer": "Independent study aid, not affiliated with or endorsed by the JCNDE or ADA.",
+ "locked": [
+  {
+   "id": "dat",
+   "title": "DAT Quick Deck",
+   "note": "Locked. Not available yet. It will load from the DAT Study Guide when it is added.",
+   "href": "/guides/#dat-study-guide",
+   "cta": "See the DAT Study Guide"
+  },
+  {
+   "id": "nbdhe",
+   "title": "NBDHE Quick Deck",
+   "note": "Locked. Not available yet. It will load from the NBDHE Study Guide when it is added.",
+   "href": "/guides/#nbdhe-study-guide",
+   "cta": "See the NBDHE Study Guide"
+  }
+ ]
+}

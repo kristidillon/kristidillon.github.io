@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-page="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free NBDHE flashcards and quiz — LoupeUp Study</title>
+<meta name="description" content="Free NBDHE study decks from LoupeUp: flip through 72 original practice questions by chapter, then take a scored quiz. Progress stays on your device.">
+<link rel="canonical" href="https://loupeup.com/study/">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta property="og:title" content="Free NBDHE flashcards and quiz — LoupeUp Study">
+<meta property="og:description" content="Free NBDHE study decks from LoupeUp: flip through 72 original practice questions by chapter, then take a scored quiz. Progress stays on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://loupeup.com/study/">
+<meta property="og:image" content="https://loupeup.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free NBDHE flashcards and quiz — LoupeUp Study">
+<meta name="twitter:description" content="Free NBDHE study decks from LoupeUp: flip through 72 original practice questions by chapter, then take a scored quiz. Progress stays on your device.">
+<meta name="twitter:image" content="https://loupeup.com/assets/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<script src="/js/boot.js"></script>
+<link rel="stylesheet" href="/css/styles.css">
+<!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
+<script src="/js/config.js"></script>
+<script src="/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/#services">Services</a>
+        <a href="/#tiers">Tiers</a>
+        <a href="/#workshops">Workshops</a>
+        <a href="/guides/">Guides</a>
+        <a href="/study/" aria-current="page">Study</a>
+        <a href="/board-review/">Dental hygiene board review</a>
+        <a href="/#about">About</a>
+        <a href="/login/" data-nav-auth>Log in</a>
+        <a class="btn btn-primary" href="/#contact">Book a consult</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page study-page">
+  <div class="wrap">
+    <p class="eyebrow">Study</p>
+    <h1>Quick decks</h1>
+    <p class="lede">Flip through free NBDHE practice questions one chapter at a time, then take a scored quiz. Your progress stays on this device only.</p>
+    <p class="study-disclaimer">Independent study aid, not affiliated with or endorsed by the JCNDE or ADA. The questions are original practice items, not actual exam questions. Practice scores are not a promise of an exam result. NBDHE is a registered trademark of its owner. For exam preparation only; not clinical advice.</p>
+    <div id="study-app" class="study-app" data-decks="/study/decks/index.json">
+      <p class="study-status" id="study-loading" role="status">Loading decks&hellip;</p>
+      <noscript><p class="notice">The decks need JavaScript. The same questions are in the free NBDHE practice quiz PDFs.</p></noscript>
+      <section id="study-picker" class="study-picker" aria-labelledby="free-decks" hidden>
+        <h2 id="free-decks">Free decks</h2>
+        <ul class="deck-grid" id="deck-grid"></ul>
+        <h2 id="locked-decks">With the study guides</h2>
+        <ul class="deck-grid deck-grid-locked" id="locked-grid"></ul>
+        <p class="study-reset-row"><button class="link-btn" type="button" id="reset-all">Clear all saved progress on this device</button></p>
+      </section>
+      <section id="study-session" class="study-session" aria-labelledby="session-title" hidden>
+        <div class="session-bar">
+          <button class="btn btn-ghost" type="button" id="back-to-decks">All decks</button>
+          <h2 id="session-title"></h2>
+          <div class="mode-switch" role="group" aria-label="Study mode">
+            <button class="choice-light" type="button" data-mode="cards" aria-pressed="true">Flashcards</button>
+            <button class="choice-light" type="button" data-mode="quiz" aria-pressed="false">Quiz</button>
+          </div>
+        </div>
+        <div id="session-body"></div>
+        <p class="sr-only" id="session-live" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <p class="study-links">Prefer paper? The same questions are in the free practice quiz PDFs. The full <a href="/guides/">NBDHE Study Guide</a> is on the guides page.</p>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+      <p class="legal">© 2026 Vinci Loyola LLC. Dental business education and consulting.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/guides/">Guides</a>
+      <a href="/study/">Study</a>
+      <a href="/board-review/">Dental hygiene board review</a>
+      <a href="/#about">About</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/krisleedill" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="/js/validate.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/auth.js"></script>
+
+<script src="/js/study.js"></script>
+<script src="/js/interactions.js"></script>
+</body>
+</html>
