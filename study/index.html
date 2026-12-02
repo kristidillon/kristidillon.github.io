@@ -22,7 +22,13 @@
 <meta name="twitter:image" content="https://loupeup.com/assets/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LoupeUp">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
+<script src="/js/app.js" defer></script>
 <link rel="stylesheet" href="/css/styles.css">
 <!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
 <script src="/js/config.js"></script>
@@ -55,6 +61,7 @@
     <h1>Quick decks</h1>
     <p class="lede">Flip through free NBDHE practice questions one chapter at a time, then take a scored quiz. Your progress stays on this device only.</p>
     <p class="study-disclaimer">Independent study aid, not affiliated with or endorsed by the JCNDE or ADA. The questions are original practice items, not actual exam questions. Practice scores are not a promise of an exam result. NBDHE is a registered trademark of its owner. For exam preparation only; not clinical advice.</p>
+    <p class="install-row" data-install-row hidden>Use these decks like an app: <button class="btn btn-ghost" type="button" data-install>Install app</button></p>
     <div id="study-app" class="study-app" data-decks="/study/decks/index.json">
       <p class="study-status" id="study-loading" role="status">Loading decks&hellip;</p>
       <noscript><p class="notice">The decks need JavaScript. The same questions are in the free NBDHE practice quiz PDFs.</p></noscript>

@@ -723,3 +723,52 @@ button, a.btn, .chip, .choice { touch-action: manipulation; }
 .progress-fill.pct-90 { width: 90%; }
 .progress-fill.pct-95 { width: 95%; }
 .progress-fill.pct-100 { width: 100%; }
+
+/* ---------- App: install button, iOS hint ---------- */
+.footer-install { min-height: 2.75rem; display: inline-flex; align-items: center; justify-self: start; background: none; border: 0; padding: 0; color: var(--on-dark); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; cursor: pointer; }
+.footer-install:hover { color: var(--red-bright); }
+.footer-install[hidden], .install-row[hidden] { display: none; }
+.install-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1.5rem; font-weight: 600; }
+.install-hint { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; padding: 1rem; background: rgba(7, 7, 7, 0.72); }
+.install-hint[hidden] { display: none; }
+.install-box { width: 100%; max-width: 26rem; padding: 1.5rem; background: var(--paper); color: var(--ink); border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--red); margin-bottom: env(safe-area-inset-bottom); }
+.install-box h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.6rem; }
+.install-steps { margin: 0 0 1.4rem; padding-left: 1.3rem; display: grid; gap: .6rem; font-size: 1.05rem; }
+html.hint-open { overflow: hidden; }
+
+/* ---------- App: installed window only (html.is-app). The regular browser site is unchanged. ---------- */
+.app-tabs { display: none; }
+html.is-app { overscroll-behavior-y: none; }
+html.is-app body { -webkit-tap-highlight-color: transparent; }
+html.is-app a, html.is-app button { touch-action: manipulation; }
+html.is-app .footer-install, html.is-app [data-install-row] { display: none; }
+
+/* Phones and small windows: bottom tab bar */
+@media (max-width: 959px) {
+  html.is-app .site-header { padding-top: env(safe-area-inset-top); }
+  html.is-app body { padding-bottom: calc(4.1rem + env(safe-area-inset-bottom)); }
+  html.is-app .app-tabs { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--black-deep); border-top: 3px solid var(--red); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .app-tabs a { position: relative; flex: 1 1 0; min-width: 0; min-height: 3.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; padding: .4rem .1rem; color: var(--on-dark); text-decoration: none; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .app-tabs a:hover { color: var(--red-bright); }
+  .app-tabs a[aria-current="page"] { color: var(--red-bright); }
+  .app-tabs a[aria-current="page"]::before { content: ""; position: absolute; left: 22%; right: 22%; top: 0; height: 3px; background: var(--red-bright); }
+  .app-tabs :focus-visible { outline: 3px solid var(--red-bright); outline-offset: -4px; }
+  html.is-app .to-top { bottom: calc(4.9rem + env(safe-area-inset-bottom)); }
+  html.is-app .site-footer { padding-bottom: 0; }
+}
+
+/* Wide windows: left navigation rail */
+@media (min-width: 960px) {
+  html.is-app { --rail: 15.5rem; }
+  html.is-app body { padding-left: var(--rail); }
+  html.is-app .site-header, html.is-app .site-header.is-condensed { position: fixed; top: 0; bottom: 0; left: 0; width: var(--rail); overflow-y: auto; border-bottom: 0; border-right: 3px solid var(--red); }
+  html.is-app .nav-bar, html.is-app .site-header.is-condensed .nav-bar { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 1.2rem; width: auto; max-width: none; margin: 0; min-height: 0; padding: 1.5rem 1.25rem 1.5rem; }
+  html.is-app .site-header .logo img, html.is-app .site-header.is-condensed .logo img { height: auto; width: 100%; max-width: 11rem; }
+  html.is-app .nav-toggle { display: none; }
+  html.is-app .nav-links { display: flex; position: static; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; background: transparent; }
+  html.is-app .nav-links a, html.is-app .nav-logout { min-height: 2.75rem; padding: .55rem 0; border-bottom: 1px solid var(--line-dark); font-size: .98rem; }
+  html.is-app .nav-links a.btn { margin: 1.2rem 0 0; padding: .8rem 1rem; font-size: .8rem; border-bottom: 2px solid var(--red); }
+  html.is-app .nav-links a:not(.btn)::after { display: none; }
+  html.is-app .nav-links a[aria-current="page"], html.is-app .nav-links a.is-active { color: var(--red-bright); box-shadow: inset 4px 0 0 var(--red-bright); padding-left: .8rem; }
+  html.is-app .site-header { scrollbar-width: thin; }
+}

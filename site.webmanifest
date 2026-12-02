@@ -1,11 +1,32 @@
 {
+  "id": "/",
   "name": "LoupeUp",
   "short_name": "LoupeUp",
+  "description": "Dental business education, study guides, and free NBDHE practice flashcards from Kristi Dillon, BS, RDH.",
+  "lang": "en-US",
+  "dir": "ltr",
   "start_url": "/",
-  "display": "browser",
-  "background_color": "#FFFFFF",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0A0A0A",
   "theme_color": "#0A0A0A",
+  "categories": ["education", "business"],
   "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Study decks", "short_name": "Study", "description": "Free NBDHE flashcards and quiz", "url": "/study/", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Guides", "short_name": "Guides", "description": "Study guides and downloads", "url": "/guides/", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Dental hygiene board review", "short_name": "Board review", "url": "/board-review/", "icons": [{ "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "/assets/app/shot-wide-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "LoupeUp home page" },
+    { "src": "/assets/app/shot-wide-study.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Study flashcards" },
+    { "src": "/assets/app/shot-narrow-home.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "LoupeUp home page on a phone" },
+    { "src": "/assets/app/shot-narrow-study.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Study flashcards on a phone" }
   ]
 }
