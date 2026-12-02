@@ -1,0 +1,52 @@
+/* Free CDT links by state. Extends styles.css; uses the same tokens. */
+.cdt-page h1 { max-width: 16em; }
+.cdt-page .lede { max-width: 44rem; }
+
+.cdt-official { margin: 2rem 0 2.5rem; padding: 1.5rem 1.4rem 1.6rem; background: var(--black); color: var(--on-dark); border-top: 8px solid var(--red); display: grid; gap: 0.9rem; }
+.cdt-official h2 { margin: 0; padding: 0; border: 0; color: var(--on-dark); font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+.cdt-official p { color: var(--ash); max-width: 44rem; }
+.cdt-official .btn-primary { background: var(--red); border-color: var(--red); color: var(--on-dark); }
+.cdt-official .btn-primary:hover { background: var(--red); color: var(--on-dark); box-shadow: 3px 3px 0 var(--on-dark); }
+.cdt-official .cdt-fine { font-size: 0.92rem; }
+
+.cdt-find-h { margin-bottom: 1rem; }
+.cdt-tools { display: grid; gap: 0.6rem; margin-bottom: 1rem; }
+.cdt-search { max-width: 28rem; }
+.cdt-search input { min-height: 3.1rem; border: 2px solid var(--black); border-radius: 0; background: var(--paper); padding: 0.4rem 0.8rem; font-weight: 500; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
+.cdt-search input:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.cdt-count { color: var(--muted); font-weight: 600; min-height: 1.6em; }
+.cdt-alpha { margin: 0.5rem 0 1.5rem; }
+.cdt-letter-link { min-width: 2.75rem; padding: 0.4rem 0.7rem; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }
+.cdt-letter-link:hover { color: var(--ink); }
+.cdt-letter-link[aria-disabled="true"] { opacity: 0.35; pointer-events: none; }
+.cdt-empty { padding: 1rem 1.2rem; background: var(--grey); border-left: 6px solid var(--red); font-weight: 600; }
+
+.cdt-groups { display: grid; gap: 1.5rem; }
+.cdt-group { display: grid; gap: 0.6rem; }
+.cdt-page .cdt-letter { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; letter-spacing: 0.01em; margin: 0; padding-top: 0.5rem; border-top: 3px solid var(--black); color: var(--red-text); }
+.cdt-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.cdt-state { background: var(--grey); border-top: 6px solid var(--red); padding: 1.1rem 1.2rem 1.2rem; scroll-margin-top: 6rem; }
+.cdt-state:target { outline: 3px solid var(--black); outline-offset: 2px; }
+.cdt-state h4 { font-size: 1.35rem; display: flex; gap: 0.6rem; align-items: baseline; letter-spacing: -0.01em; }
+.cdt-abbr { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--red-text); letter-spacing: 0.04em; min-width: 2.2rem; }
+.cdt-links { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.4rem; }
+.cdt-links a { display: grid; gap: 0.1rem; min-height: 2.75rem; align-content: center; font-weight: 700; }
+.cdt-host { font-weight: 500; font-size: 0.85rem; color: var(--muted); word-break: break-all; }
+
+.cdt-notes { margin-top: 3rem; max-width: 48rem; }
+.page .cdt-notes-h { margin: 0 0 0.6rem; padding: 0; border: 0; font-size: clamp(1.5rem, 3.5vw, 2rem); }
+.cdt-notes ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+.cdt-notes li::marker { color: var(--red-text); font-weight: 700; }
+
+.cdt-next .wrap { display: grid; gap: 1.1rem; }
+.cdt-next p { max-width: 42rem; }
+.cdt-offers { list-style: none; margin: 0.4rem 0; padding: 0; display: grid; gap: 0; max-width: 34rem; border-top: 2px solid var(--line-dark); }
+.cdt-offers li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line-dark); color: var(--on-dark); }
+.cdt-offers span { font-family: var(--font-display); font-size: 1.4rem; color: var(--red-bright); }
+
+@media (min-width: 720px) {
+  .cdt-list { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1040px) {
+  .cdt-list { grid-template-columns: repeat(3, 1fr); }
+}
