@@ -28,7 +28,8 @@ var STRIPE_LINKS = {
   "guide-all-digital": "",
   "growing-your-dental-practice": "https://buy.stripe.com/dRm4gy4O9ePmfC80Mf5J602",
   "starting-a-dental-practice": "https://buy.stripe.com/5kQ3cucgBaz6ahOamP5J603",
-  "nbdhe-study-guide": "https://buy.stripe.com/eVq28qa8tePm4Xudz15J604"
+  "nbdhe-study-guide": "https://buy.stripe.com/eVq28qa8tePm4Xudz15J604",
+  "dat-study-guide": "https://buy.stripe.com/dRm3cu6WhfTqahObqT5J605"
 };
 
 /* Private bucket paths. A value with a slash is requested as {state}/{path}
@@ -47,7 +48,8 @@ var GUIDE_FILES = {
   "guide-all-digital": "shared/going-digital.pdf",
   "growing-your-dental-practice": "LoupeUp-Growing-Your-Dental-Practice.pdf",
   "starting-a-dental-practice": "LoupeUp-Starting-a-Dental-Practice.pdf",
-  "nbdhe-study-guide": "LoupeUp-NBDHE-Study-Guide.pdf"
+  "nbdhe-study-guide": "LoupeUp-NBDHE-Study-Guide.pdf",
+  "dat-study-guide": "LoupeUp-DAT-Study-Guide.pdf"
 };
 
 var SUPABASE_URL = "";
