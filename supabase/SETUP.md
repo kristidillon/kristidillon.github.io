@@ -70,8 +70,9 @@ Two listings are not state packets. Their `GUIDE_FILES` values have no slash, so
 | --- | --- |
 | `growing-your-dental-practice` | `LoupeUp-Growing-Your-Dental-Practice.pdf` |
 | `starting-a-dental-practice` | `LoupeUp-Starting-a-Dental-Practice.pdf` |
+| `nbdhe-study-guide` | `LoupeUp-NBDHE-Study-Guide.pdf` |
 
-Leave the Stripe values empty until you paste a real `https://buy.stripe.com/...` Payment Link. Until then the button says “Book a consult.” The prices shown on the cards are $14.99 each. Set that amount on the Payment Link in Stripe. The site does not charge the card.
+Leave the Stripe values empty until you paste a real `https://buy.stripe.com/...` Payment Link. Until then the button says “Book a consult.” The prices shown on the cards are $14.99 for each playbook and $4.99 for the NBDHE study guide. Set that amount on the Payment Link in Stripe. The site does not charge the card.
 
 The guide text on the site is general education. It is not a statement of New York, New Jersey, or Connecticut law, and it is not a CDT manual. CDT means Current Dental Terminology, the ADA procedure-code set. Confirm that reading before you publish a PDF that teaches codes.
 
