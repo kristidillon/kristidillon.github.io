@@ -602,3 +602,16 @@ a.path:hover { color: inherit; }
   .tier:hover, .spine:hover, .choice:hover { transform: none; }
 }
 button, a.btn, .chip, .choice { touch-action: manipulation; }
+
+/* ---------- Interactions: guides ---------- */
+.results-count { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.guide-card.is-entering { animation: card-in 0.35s ease both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: none; } }
+.inside { margin-top: 0.9rem; border-top: 1px solid var(--line); }
+.inside h4 { font-size: 1rem; }
+.inside-trigger { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; min-height: 2.9rem; }
+.inside-list { margin: 0; padding: 0 0 0.9rem 1.1rem; display: grid; gap: 0.35rem; color: var(--muted); }
+.inside-list li::marker { color: var(--red-text); }
+.guide-card.is-feature:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--black); }
+.guide-card.is-feature:focus-within { box-shadow: 8px 8px 0 var(--red); }
+@media (prefers-reduced-motion: reduce) { .guide-card.is-entering { animation: none; } .guide-card.is-feature:hover { transform: none; } }

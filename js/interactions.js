@@ -400,7 +400,44 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }
 
-  /* @@GUIDES@@ */
+  /* ---------- Guides library: result count, animated entry, empty shelves ---------- */
+  function initGuideFilters() {
+    var cards = $$(".guide-card");
+    var filters = $(".filters");
+    if (!cards.length || !filters || !("MutationObserver" in window)) return;
+    var status = document.createElement("p");
+    status.className = "results-count";
+    status.setAttribute("role", "status");
+    var chips = $(".chip-row", filters);
+    if (chips) chips.insertAdjacentElement("afterend", status);
+    function refresh() {
+      var shown = cards.filter(function (c) { return !c.hidden; }).length;
+      status.textContent = "Showing " + shown + " of " + cards.length + " guides";
+      $$(".guide-grid").forEach(function (grid) {
+        var any = $$(".guide-card", grid).some(function (c) { return !c.hidden; });
+        var title = grid.previousElementSibling;
+        if (title && title.classList.contains("shelf-title")) title.hidden = !any;
+        grid.hidden = !any;
+      });
+    }
+    var observer = new MutationObserver(function (records) {
+      records.forEach(function (r) {
+        var card = r.target;
+        if (!card.hidden && r.oldValue !== null && !reduced()) {
+          card.classList.remove("is-entering");
+          void card.offsetWidth;
+          card.classList.add("is-entering");
+        }
+      });
+      refresh();
+    });
+    cards.forEach(function (c) {
+      observer.observe(c, { attributes: true, attributeFilter: ["hidden"], attributeOldValue: true });
+      c.addEventListener("animationend", function () { c.classList.remove("is-entering"); });
+    });
+    refresh();
+  }
+
 
   ready(function () {
     initAnchors();
@@ -413,6 +450,7 @@
     initChooser();
     initServices();
     initTiers();
+    initGuideFilters();
     /* @@INIT@@ */
   });
 })();
