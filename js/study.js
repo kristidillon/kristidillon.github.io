@@ -420,10 +420,12 @@
 
   fetchJson(root.getAttribute("data-decks")).then(function (data) {
     index = data;
+    root.classList.add("is-ready");
     el.loading.hidden = true;
     el.picker.hidden = false;
     renderPicker();
   }, function () {
+    root.classList.add("is-ready");
     el.loading.textContent = "The decks could not be loaded. Check your connection and reload this page.";
   });
 })();

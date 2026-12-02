@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /account/
+Disallow: /reset-password/
+Disallow: /offline/
+Disallow: /resume/resume.html
+
+Sitemap: https://loupeup.com/sitemap.xml

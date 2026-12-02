@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guides library — LoupeUp</title>
-<meta name="description" content="LoupeUp guides by role and state, plus two practice-owner playbooks listed at $14.99. PDFs are not stored on this website.">
+<title>Dental study guides and practice playbooks | LoupeUp</title>
+<meta name="description" content="NBDHE and DAT study guides plus two dental practice-owner playbooks, with secure Stripe checkout. Unofficial study aids by Kristi Dillon, BS, RDH.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://loupeup.com/guides/">
-<meta name="theme-color" content="#0A0A0A">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
-<meta property="og:title" content="Guides library — LoupeUp">
-<meta property="og:description" content="LoupeUp guides by role and state, plus two practice-owner playbooks listed at $14.99. PDFs are not stored on this website.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://loupeup.com/guides/">
+<meta property="og:site_name" content="LoupeUp">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dental study guides and practice playbooks | LoupeUp">
+<meta property="og:description" content="NBDHE and DAT study guides plus two dental practice-owner playbooks, with secure Stripe checkout. Unofficial study aids by Kristi Dillon, BS, RDH.">
 <meta property="og:image" content="https://loupeup.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Guides library — LoupeUp">
-<meta name="twitter:description" content="LoupeUp guides by role and state, plus two practice-owner playbooks listed at $14.99. PDFs are not stored on this website.">
+<meta name="twitter:title" content="Dental study guides and practice playbooks | LoupeUp">
+<meta name="twitter:description" content="NBDHE and DAT study guides plus two dental practice-owner playbooks, with secure Stripe checkout. Unofficial study aids by Kristi Dillon, BS, RDH.">
 <meta name="twitter:image" content="https://loupeup.com/assets/og.png">
+<meta name="twitter:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -29,10 +34,122 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
 <script src="/js/app.js" defer></script>
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
 <!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
 <script src="/js/config.js"></script>
 <script src="/js/gate.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Product",
+   "name": "NBDHE Study Guide 2026–2027",
+   "description": "An unofficial 97-page study aid for the National Board Dental Hygiene Examination, with an 8 to 12 week plan, rapid-review sheets, and 161 original board-style practice questions with rationales. Not affiliated with or endorsed by the JCNDE or the ADA.",
+   "url": "https://loupeup.com/guides/#nbdhe-study-guide",
+   "image": "https://loupeup.com/assets/og.png",
+   "brand": {
+    "@type": "Brand",
+    "name": "LoupeUp"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "4.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/eVq28qa8tePm4Xudz15J604",
+    "seller": {
+     "@id": "https://loupeup.com/#organization"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "DAT Study Guide 2026–2027",
+   "description": "An unofficial 87-page study aid for the Dental Admission Test, with a 12 to 16 week plan, an 8-week plan, content review, and 270 original practice questions with rationales. Not affiliated with or endorsed by the ADA.",
+   "url": "https://loupeup.com/guides/#dat-study-guide",
+   "image": "https://loupeup.com/assets/og.png",
+   "brand": {
+    "@type": "Brand",
+    "name": "LoupeUp"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "19.70",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/dRm3cu6WhfTqahObqT5J605",
+    "seller": {
+     "@id": "https://loupeup.com/#organization"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Growing Your Dental Practice",
+   "description": "A 23-page playbook for practice owners on growing a young practice. It includes checklists.",
+   "url": "https://loupeup.com/guides/#growing-your-dental-practice",
+   "image": "https://loupeup.com/assets/og.png",
+   "brand": {
+    "@type": "Brand",
+    "name": "LoupeUp"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "14.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/dRm4gy4O9ePmfC80Mf5J602",
+    "seller": {
+     "@id": "https://loupeup.com/#organization"
+    }
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Starting a Dental Practice",
+   "description": "A 37-page playbook for new practice owners, from planning and financing through opening. It includes checklists.",
+   "url": "https://loupeup.com/guides/#starting-a-dental-practice",
+   "image": "https://loupeup.com/assets/og.png",
+   "brand": {
+    "@type": "Brand",
+    "name": "LoupeUp"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "14.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://buy.stripe.com/5kQ3cucgBaz6ahOamP5J603",
+    "seller": {
+     "@id": "https://loupeup.com/#organization"
+    }
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://loupeup.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://loupeup.com/guides/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,6 +183,7 @@
       </div>
       <div class="prose">
         <p>These are the guides LoupeUp plans to publish. Role-and-state files are marked coming soon. Two playbooks for practice owners are listed at $14.99 each, an NBDHE study guide for hygiene students at $4.99, and a DAT study guide for pre-dental students at $19.70. Nothing in this list is a PDF stored on the website. A signed-in member, once accounts are on, can request a short-lived link to a private file.</p>
+        <p>Want to try the NBDHE material first? The <a href="/study/">free NBDHE flashcards and practice quiz</a> use original practice questions and keep your progress on your device.</p>
         <p>Choosing New York, New Jersey, or Connecticut only labels the packet planned for that state. The descriptions are general. They are not a statement of that state's dental regulations. CDT means Current Dental Terminology, the procedure codes used on dental records and claims. A guide can explain that system. It is not the ADA manual and not a payer policy.</p>
       </div>
       <div class="filters">
@@ -142,7 +260,7 @@
         </div>
       </div>
       </article>
-      <article class="guide-card is-feature" data-role="shared">
+      <article id="growing-your-dental-practice" class="guide-card is-feature" data-role="shared">
         <div class="guide-cover" aria-hidden="true">
           <span class="guide-cover-kicker">Playbook</span>
           <span class="guide-cover-title">Growing Your Dental Practice</span>
@@ -167,7 +285,7 @@
         </div>
       </div>
       </article>
-      <article class="guide-card is-feature" data-role="shared">
+      <article id="starting-a-dental-practice" class="guide-card is-feature" data-role="shared">
         <div class="guide-cover" aria-hidden="true">
           <span class="guide-cover-kicker">Playbook</span>
           <span class="guide-cover-title">Starting a Dental Practice</span>

@@ -620,6 +620,7 @@ button, a.btn, .chip, .choice { touch-action: manipulation; }
 .study-page .lede { max-width: 38em; }
 .study-disclaimer { max-width: 44em; margin: 0 0 2rem; padding: .9rem 1.1rem; border-left: 6px solid var(--red); background: var(--grey); font-size: .95rem; color: var(--ink); }
 .study-app { margin-bottom: 2rem; }
+.study-app:not(.is-ready) { min-height: 46rem; }
 .study-status { font-weight: 600; }
 .study-links { max-width: 44em; margin-top: 2.5rem; }
 .deck-grid { list-style: none; margin: 1.2rem 0 2rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
@@ -628,7 +629,7 @@ button, a.btn, .chip, .choice { touch-action: manipulation; }
 .deck-kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--red-text); }
 .deck-title { font-family: var(--font-display, "Anton", Impact, sans-serif); font-size: 1.55rem; line-height: 1.05; text-transform: uppercase; letter-spacing: .01em; }
 .deck-meta { font-size: .95rem; color: var(--muted); }
-.deck-progress { margin-top: auto; font-size: .9rem; font-weight: 600; }
+.deck-progress { margin-top: auto; font-size: .9rem; font-weight: 600; min-height: 1.4em; }
 .deck-tile.has-progress { background: var(--grey); }
 .deck-locked { background: var(--grey); border-style: dashed; cursor: pointer; }
 .deck-locked .deck-kicker { color: var(--ink); }

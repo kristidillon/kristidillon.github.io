@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LoupeUp — Training and consulting for dental practices</title>
-<meta name="description" content="LoupeUp offers training, workshops, and guidance for dental teams, providers, and students.">
+<title>LoupeUp | Dental team training, consulting and study guides</title>
+<meta name="description" content="Workshops and virtual consulting for dental practices, plus NBDHE and DAT study guides, from Kristi Dillon, BS, RDH. In person in NY, NJ and CT.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://loupeup.com/">
-<meta name="theme-color" content="#0A0A0A">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
-<meta property="og:title" content="LoupeUp — Training and consulting for dental practices">
-<meta property="og:description" content="LoupeUp offers training, workshops, and guidance for dental teams, providers, and students.">
-<meta property="og:type" content="website">
 <meta property="og:url" content="https://loupeup.com/">
+<meta property="og:site_name" content="LoupeUp">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LoupeUp | Dental team training, consulting and study guides">
+<meta property="og:description" content="Workshops and virtual consulting for dental practices, plus NBDHE and DAT study guides, from Kristi Dillon, BS, RDH. In person in NY, NJ and CT.">
 <meta property="og:image" content="https://loupeup.com/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LoupeUp — Training and consulting for dental practices">
-<meta name="twitter:description" content="LoupeUp offers training, workshops, and guidance for dental teams, providers, and students.">
+<meta name="twitter:title" content="LoupeUp | Dental team training, consulting and study guides">
+<meta name="twitter:description" content="Workshops and virtual consulting for dental practices, plus NBDHE and DAT study guides, from Kristi Dillon, BS, RDH. In person in NY, NJ and CT.">
 <meta name="twitter:image" content="https://loupeup.com/assets/og.png">
+<meta name="twitter:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -29,17 +34,90 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
 <script src="/js/app.js" defer></script>
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
 <!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
 <script src="/js/config.js"></script>
 <script src="/js/gate.js"></script>
 <script src="/js/update-banner.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "Organization",
+    "ProfessionalService"
+   ],
+   "@id": "https://loupeup.com/#organization",
+   "name": "LoupeUp",
+   "legalName": "Vinci Loyola LLC",
+   "url": "https://loupeup.com/",
+   "logo": "https://loupeup.com/assets/icons/icon-512.png",
+   "image": "https://loupeup.com/assets/og.png",
+   "email": "hello@loupeup.com",
+   "description": "Dental business education and consulting: team workshops, virtual consulting and digital workflow training for dental practices, plus study guides and board review for hygiene and pre-dental students.",
+   "founder": {
+    "@id": "https://loupeup.com/#kristi"
+   },
+   "areaServed": [
+    {
+     "@type": "State",
+     "name": "New York"
+    },
+    {
+     "@type": "State",
+     "name": "New Jersey"
+    },
+    {
+     "@type": "State",
+     "name": "Connecticut"
+    },
+    {
+     "@type": "Country",
+     "name": "United States"
+    }
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/krisleedill"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://loupeup.com/#kristi",
+   "name": "Kristi Dillon",
+   "honorificSuffix": "BS, RDH",
+   "jobTitle": "Registered Dental Hygienist and dental business educator",
+   "url": "https://loupeup.com/#about",
+   "worksFor": {
+    "@id": "https://loupeup.com/#organization"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/krisleedill"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://loupeup.com/#website",
+   "url": "https://loupeup.com/",
+   "name": "LoupeUp",
+   "publisher": {
+    "@id": "https://loupeup.com/#organization"
+   },
+   "inLanguage": "en-US"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="update-banner" id="update-banner" role="region" aria-label="Update">
   <div class="wrap update-banner-inner">
-    <p>Update: New York has signed a law letting certified dental hygienists administer block anesthesia, effective Nov 20, 2027. <a href="/updates/ny-block-anesthesia/">Read more</a></p>
+    <p>Update: New York has signed a law letting certified dental hygienists administer block anesthesia, effective Nov 20, 2027. <a href="/updates/ny-block-anesthesia/">Read about the New York block anesthesia law</a></p>
     <button type="button" class="update-dismiss" data-dismiss-update>Dismiss</button>
   </div>
 </div>
@@ -197,6 +275,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="/guides/">See the study guides</a>
         <a class="btn btn-on-dark" href="/board-review/">Board review</a>
+        <a class="btn btn-on-dark" href="/study/">Free NBDHE flashcards</a>
       </div>
     </div>
     <div class="shelf">
