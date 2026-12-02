@@ -448,10 +448,10 @@ a.path:hover { color: inherit; }
   .is-index > h3, .is-index > p, .is-index .index-actions { grid-column: 2; }
 }
 @media (min-width: 960px) {
-  .hero-body { padding: 5.5rem 0 5.5rem; min-height: 40rem; align-content: center; }
+  .hero-body { padding: 3.5rem 0 4rem; align-content: center; }
   .hero-slab { display: block; position: absolute; z-index: 1; top: 0; bottom: 0; right: 0; width: 41%; background: var(--red); clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%); }
   .hero-slab img { position: absolute; width: 92%; max-width: none; right: -2%; bottom: -3%; }
-  .hero h1 { font-size: min(7rem, 7.6vw); max-width: 7.6em; }
+  .hero h1 { font-size: min(6.3rem, 6.9vw); max-width: 7.6em; }
   .hero .lede, .hero-note { max-width: 35rem; }
   .section { padding: 7rem 0; }
   .services-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5rem; }
@@ -536,3 +536,69 @@ a.path:hover { color: inherit; }
   .site-header .nav-bar, .site-header .logo img, .to-top, .nav-links a:not(.btn)::after, .copy-code { transition: none; }
   .to-top, .to-top:hover { transform: none; }
 }
+
+/* ---------- Interactions: hero chooser ---------- */
+.chooser { margin-top: 1.6rem; max-width: 36rem; }
+.chooser-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red-bright); margin-bottom: 0.7rem; }
+.chooser-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.choice { min-height: 3rem; padding: 0.7rem 1.2rem; border: 2px solid var(--on-dark); border-radius: 0; background: transparent; color: var(--on-dark); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease; }
+.choice:hover { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--red); }
+.choice[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: var(--on-dark); }
+.choice[aria-pressed="true"]:hover { box-shadow: 3px 3px 0 var(--on-dark); }
+.next-steps { list-style: none; margin: 1.1rem 0 0; padding: 0; border-top: 1px solid var(--line-dark); }
+.next-steps li { border-bottom: 1px solid var(--line-dark); }
+.next-steps a { display: flex; align-items: center; gap: 1rem; min-height: 3rem; padding: 0.55rem 0.2rem; color: var(--on-dark); text-decoration: none; font-weight: 600; transition: padding 0.15s ease, background-color 0.15s ease; }
+.next-steps a::after { content: "\2192"; margin-left: auto; color: var(--red-bright); transition: transform 0.15s ease; }
+.next-steps a:hover { background: rgba(255, 255, 255, 0.07); padding-left: 0.7rem; color: var(--on-dark); }
+.next-steps a:hover::after { transform: translateX(4px); }
+.step-no { font-family: var(--font-display); font-size: 1.35rem; color: var(--red-bright); min-width: 1.8rem; }
+.js .chooser-panel:not(.is-active) { display: none; }
+.js .chooser-panel.is-active { animation: panel-in 0.28s ease both; }
+.chooser-panel + .chooser-panel { margin-top: 1rem; }
+.js .chooser-panel + .chooser-panel { margin-top: 0; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Interactions: accordions ---------- */
+.js .disclosure { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s; }
+.js .disclosure.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.3s ease, visibility 0s; }
+.disclosure-inner { overflow: hidden; min-height: 0; }
+.acc-trigger { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3rem; padding: 0.3rem 3rem 0.3rem 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; letter-spacing: -0.02em; cursor: pointer; touch-action: manipulation; }
+.acc-trigger::before, .acc-trigger::after { content: ""; position: absolute; right: 0.35rem; top: 50%; width: 1.1rem; height: 3px; background: var(--red-text); transition: transform 0.2s ease; }
+.acc-trigger::after { transform: rotate(90deg); }
+.acc-trigger[aria-expanded="true"]::after { transform: rotate(0); }
+.acc-trigger:hover { color: var(--red-text); }
+.acc-trigger:focus-visible { outline: 3px solid var(--red-text); outline-offset: 4px; }
+.service-list h3 .acc-trigger { font-size: clamp(1.5rem, 3.4vw, 2rem); line-height: 1.15; }
+.service-list .disclosure-inner > p:first-child { margin-top: 0.5rem; }
+.service-list li { transition: background-color 0.15s ease; }
+.service-list li:hover .num { transform: translateX(4px); }
+.num { display: inline-block; transition: transform 0.15s ease; }
+
+.faq-grid { display: grid; gap: 2rem; }
+.faq { border-top: 3px solid var(--black); }
+.faq-item { border-bottom: 1px solid var(--line); padding: 0.4rem 0; }
+.faq-item h3 { font-size: 1.25rem; }
+.faq-answer p { padding: 0.4rem 3rem 1rem 0; color: var(--muted); max-width: 38rem; }
+
+/* Tier read more */
+.js .tier-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.js .tier-desc.is-expanded { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+.more-toggle { align-self: flex-start; margin-top: 0.5rem; min-height: 2.75rem; padding: 0.2rem 0; border: 0; border-bottom: 3px solid currentColor; background: none; color: inherit; font: inherit; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; touch-action: manipulation; }
+.more-toggle[hidden] { display: none; }
+.tier-feature .more-toggle { color: var(--red-bright); }
+.tier-red .more-toggle { color: var(--on-dark); }
+
+/* Hover and focus: hard offset shadows on blocks */
+.tier, .spine, .path, .guide-card.is-feature { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.tier:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--black); }
+.tier-feature:hover { transform: translate(-4px, calc(-1.25rem - 4px)); box-shadow: 6px 6px 0 var(--red); }
+.spine:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--red); }
+.board li { transition: background-color 0.15s ease, padding 0.15s ease; }
+.board li:hover { background: var(--grey); padding-left: 0.8rem; }
+@media (min-width: 960px) { .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 5rem; } .faq-grid .section-head { position: sticky; top: 7rem; align-self: start; margin-bottom: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .disclosure, .js .disclosure.is-open, .acc-trigger::before, .acc-trigger::after, .choice, .next-steps a, .next-steps a::after, .tier, .spine, .path, .board li, .num { transition: none; }
+  .js .chooser-panel.is-active { animation: none; }
+  .tier:hover, .spine:hover, .choice:hover { transform: none; }
+}
+button, a.btn, .chip, .choice { touch-action: manipulation; }

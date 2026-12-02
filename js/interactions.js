@@ -268,7 +268,138 @@
     });
   }
 
-  /* @@HOME@@ */
+  /* ---------- Disclosures (accordions) ---------- */
+  function setDisclosure(trigger, panel, open) {
+    trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.classList.toggle("is-open", open);
+    if ("inert" in panel) panel.inert = !open;
+  }
+  function bindDisclosure(trigger, panel, group) {
+    setDisclosure(trigger, panel, trigger.getAttribute("aria-expanded") === "true");
+    trigger.addEventListener("click", function () {
+      var open = trigger.getAttribute("aria-expanded") !== "true";
+      if (open && group) {
+        $$("[data-disclose]", group).forEach(function (other) {
+          if (other === trigger) return;
+          var p = document.getElementById(other.getAttribute("aria-controls"));
+          if (p) setDisclosure(other, p, false);
+        });
+      }
+      setDisclosure(trigger, panel, open);
+    });
+  }
+  function initDisclosures() {
+    $$("[data-disclose]").forEach(function (trigger) {
+      var panel = document.getElementById(trigger.getAttribute("aria-controls"));
+      if (!panel) return;
+      bindDisclosure(trigger, panel, trigger.closest("[data-accordion]"));
+    });
+  }
+
+  /* ---------- Hero chooser: practice or student ---------- */
+  function initChooser() {
+    var root = $(".chooser");
+    if (!root) return;
+    var buttons = $$("[data-choice]", root);
+    var panels = $$("[data-panel]", root);
+    function choose(name) {
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-choice") === name ? "true" : "false"); });
+      panels.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-panel") === name); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { choose(b.getAttribute("data-choice")); });
+      b.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        var i = buttons.indexOf(b);
+        var next = buttons[(i + (event.key === "ArrowRight" ? 1 : buttons.length - 1)) % buttons.length];
+        event.preventDefault();
+        next.focus();
+        choose(next.getAttribute("data-choice"));
+      });
+    });
+    /* The "For students" path card on the page should open the student steps too. */
+    $$('.path-b[href="#students"]').forEach(function (a) {
+      a.addEventListener("click", function () { choose("student"); });
+    });
+    $$('.path-a[href="#services"]').forEach(function (a) {
+      a.addEventListener("click", function () { choose("practice"); });
+    });
+  }
+
+  /* ---------- Services list becomes an accordion ---------- */
+  function initServices() {
+    var items = $$(".service-list > li");
+    if (!items.length) return;
+    var list = $(".service-list");
+    list.setAttribute("data-accordion", "");
+    items.forEach(function (li, i) {
+      var box = li.querySelector("div");
+      var h3 = box && box.querySelector("h3");
+      if (!h3) return;
+      var body = $$("p", box);
+      var title = h3.textContent;
+      var id = "service-panel-" + (i + 1);
+      var trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "acc-trigger";
+      trigger.setAttribute("data-disclose", "");
+      trigger.setAttribute("aria-controls", id);
+      trigger.setAttribute("aria-expanded", i === 0 ? "true" : "false");
+      trigger.textContent = title;
+      h3.textContent = "";
+      h3.appendChild(trigger);
+      var panel = document.createElement("div");
+      panel.className = "disclosure";
+      panel.id = id;
+      var inner = document.createElement("div");
+      inner.className = "disclosure-inner";
+      body.forEach(function (p) { inner.appendChild(p); });
+      panel.appendChild(inner);
+      box.appendChild(panel);
+      bindDisclosure(trigger, panel, list);
+    });
+  }
+
+  /* ---------- Tier descriptions: clamp, with a Read more toggle when they overflow ---------- */
+  function initTiers() {
+    var cards = $$(".tier");
+    if (!cards.length) return;
+    var entries = [];
+    cards.forEach(function (card, i) {
+      var desc = null;
+      $$(":scope > p", card).forEach(function (p) {
+        if (!desc && !p.classList.contains("tier-label") && !p.classList.contains("pay-note") && !p.classList.contains("trust")) desc = p;
+      });
+      if (!desc) return;
+      desc.classList.add("tier-desc");
+      desc.id = desc.id || "tier-desc-" + (i + 1);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "more-toggle";
+      btn.setAttribute("aria-controls", desc.id);
+      btn.setAttribute("aria-expanded", "false");
+      btn.textContent = "Read more";
+      btn.hidden = true;
+      desc.insertAdjacentElement("afterend", btn);
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        desc.classList.toggle("is-expanded", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Read less" : "Read more";
+      });
+      entries.push({ desc: desc, btn: btn });
+    });
+    function measure() {
+      entries.forEach(function (e) {
+        if (e.desc.classList.contains("is-expanded")) { e.btn.hidden = false; return; }
+        e.btn.hidden = !(e.desc.scrollHeight > e.desc.clientHeight + 2);
+      });
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  }
+
   /* @@GUIDES@@ */
 
   ready(function () {
@@ -278,6 +409,10 @@
     initBackToTop();
     initCountUp();
     initCopyCode();
+    initDisclosures();
+    initChooser();
+    initServices();
+    initTiers();
     /* @@INIT@@ */
   });
 })();

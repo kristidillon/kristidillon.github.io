@@ -61,9 +61,31 @@
     <p class="eyebrow">Dental education and consulting</p>
     <h1>Get the whole practice pulling <em>the same way.</em></h1>
     <p class="lede">I'm Kristi Dillon, RDH. I teach dental teams and hygiene students how the clinical day and the business side of a practice fit together. The chair and the front desk belong in the same conversation.</p>
+    <div class="chooser" role="group" aria-labelledby="chooser-label">
+      <p class="chooser-label" id="chooser-label">Start here. I am&hellip;</p>
+      <div class="chooser-buttons">
+        <button class="choice" type="button" data-choice="practice" aria-pressed="true">I run a practice</button>
+        <button class="choice" type="button" data-choice="student" aria-pressed="false">I&rsquo;m a student</button>
+      </div>
+      <div class="chooser-panels" aria-live="polite">
+        <div class="chooser-panel is-active" data-panel="practice">
+          <ol class="next-steps">
+            <li><a href="#services"><span class="step-no" aria-hidden="true">01</span>See the five kinds of help</a></li>
+            <li><a href="#tiers"><span class="step-no" aria-hidden="true">02</span>Four ways to work together</a></li>
+            <li><a href="#workshops"><span class="step-no" aria-hidden="true">03</span>In-person workshops by state</a></li>
+          </ol>
+        </div>
+        <div class="chooser-panel" data-panel="student">
+          <ol class="next-steps">
+            <li><a href="/guides/"><span class="step-no" aria-hidden="true">01</span>Study guides for the NBDHE and the DAT</a></li>
+            <li><a href="/board-review/"><span class="step-no" aria-hidden="true">02</span>Dental hygiene board review</a></li>
+            <li><a href="#students"><span class="step-no" aria-hidden="true">03</span>See what is on the student shelf</a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
     <div class="cta-row">
       <a class="btn btn-primary" href="#contact">Book a consult</a>
-      <a class="btn btn-on-dark" href="#services">See services</a>
     </div>
     <p class="hero-note">In person in New York, New Jersey, and Connecticut. Virtual anywhere in the United States.</p>
   </div>
@@ -244,6 +266,42 @@
       <li><h3 class="board-place">Anywhere in the U.S.</h3><div><span class="board-tag board-tag-red">Virtual</span><p class="board-note">Virtual sessions for owners, managers, and teams. Dental hygiene board review and consulting use the same door.</p></div></li>
     </ul>
     <p class="board-fine">In-person workshops are scheduled with practices in New York State, New Jersey, and Connecticut. This is not a claim that every city already has a date. If the office is somewhere else in the United States, the same work is available virtually.</p>
+  </div>
+</section>
+
+<section class="section band-soft" id="faq">
+  <div class="wrap faq-grid">
+    <div class="section-head">
+      <p class="eyebrow">Questions</p>
+      <h2>Straight answers.</h2>
+      <p>Everything here is already said somewhere on this site. This is the short version.</p>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-1" data-disclose>Where do you work?</button></h3>
+        <div class="disclosure" id="faq-1"><div class="disclosure-inner faq-answer"><p>In person in New York, New Jersey, and Connecticut. Virtual anywhere in the United States. In-person workshops are scheduled with practices. This is not a claim that every city already has a date.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-2" data-disclose>What does it cost?</button></h3>
+        <div class="disclosure" id="faq-2"><div class="disclosure-inner faq-answer"><p>Fees are agreed in conversation, or they appear on Stripe's own checkout page once a payment link is connected. Nothing is charged from this site. The study guides and playbooks list their prices on the <a href="/guides/">guides page</a>.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-3" data-disclose>Is board review a promise that I will pass?</button></h3>
+        <div class="disclosure" id="faq-3"><div class="disclosure-inner faq-answer"><p>No. Board review is tutoring, study plans, and practice-question walkthroughs. It is not a promise of a result, and it is not a replacement for your program or the testing agency's own materials.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-4" data-disclose>Are the study guides official?</button></h3>
+        <div class="disclosure" id="faq-4"><div class="disclosure-inner faq-answer"><p>No. They are unofficial study aids. They are not affiliated with or endorsed by the JCNDE or the ADA.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-5" data-disclose>Can I send patient information?</button></h3>
+        <div class="disclosure" id="faq-5"><div class="disclosure-inner faq-answer"><p>No. Leave patient names, charts, radiographs, and any other patient information out of every note and form.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq-6" data-disclose>Is there a discount code?</button></h3>
+        <div class="disclosure" id="faq-6"><div class="disclosure-inner faq-answer"><p>Know a colleague who would find a guide useful? Share code COLLEAGUE10 for 10% off.</p></div></div>
+      </div>
+    </div>
   </div>
 </section>
 
