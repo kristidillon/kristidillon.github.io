@@ -43,16 +43,16 @@
   {
    "id": "dat",
    "title": "DAT Quick Deck",
-   "note": "Locked. Not available yet. It will load from the DAT Study Guide when it is added.",
-   "href": "/guides/#dat-study-guide",
-   "cta": "See the DAT Study Guide"
+   "note": "Locked. The DAT Quick Deck comes with the DAT Study Guide and opens in your member library after you buy.",
+   "href": "/library/",
+   "cta": "Open my library"
   },
   {
    "id": "nbdhe",
    "title": "NBDHE Quick Deck",
-   "note": "Locked. Not available yet. It will load from the NBDHE Study Guide when it is added.",
-   "href": "/guides/#nbdhe-study-guide",
-   "cta": "See the NBDHE Study Guide"
+   "note": "Locked. The NBDHE Quick Deck comes with the NBDHE Study Guide and opens in your member library after you buy.",
+   "href": "/library/",
+   "cta": "Open my library"
   }
  ]
 }

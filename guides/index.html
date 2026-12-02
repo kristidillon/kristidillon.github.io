@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://loupeup-downloads.loupeup.workers.dev; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -39,7 +39,7 @@
 <link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
-<!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
+<!-- Contact address, Stripe Payment Links, and the accounts API address live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
 <script src="/js/config.js"></script>
 <script src="/js/gate.js"></script>
 <script type="application/ld+json">
@@ -162,6 +162,7 @@
         <a href="/#tiers">Tiers</a>
         <a href="/#workshops">Workshops</a>
         <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/library/">Library</a>
         <a href="/study/">Study</a>
         <a href="/board-review/">Dental hygiene board review</a>
         <a href="/#about">About</a>
@@ -178,11 +179,8 @@
     <div class="member-body" id="library">
       <p class="eyebrow">Library</p>
       <h1>Guides by role and state</h1>
-      <div class="banner" data-auth-soon>
-        <p><strong>Member login is not active yet.</strong> You can read the list. PDF downloads stay off until accounts are turned on and a file is in the private library.</p>
-      </div>
       <div class="prose">
-        <p>These are the guides LoupeUp plans to publish. Role-and-state files are marked coming soon. Two playbooks for practice owners are listed at $14.99 each, an NBDHE study guide for hygiene students at $4.99, and a DAT study guide for pre-dental students at $19.70. Nothing in this list is a PDF stored on the website. A signed-in member, once accounts are on, can request a short-lived link to a private file.</p>
+        <p>These are the guides LoupeUp plans to publish. Role-and-state files are marked coming soon. Two playbooks for practice owners are listed at $14.99 each, an NBDHE study guide for hygiene students at $4.99, and a DAT study guide for pre-dental students at $19.70. Nothing in this list is a PDF stored on the public website. After you buy a guide, sign in to your <a href="/library/">member library</a> with the same email to download it with a short-lived link.</p>
         <p>Want to try the NBDHE material first? The <a href="/study/">free NBDHE flashcards and practice quiz</a> use original practice questions and keep your progress on your device.</p>
         <p>Choosing New York, New Jersey, or Connecticut only labels the packet planned for that state. The descriptions are general. They are not a statement of that state's dental regulations. CDT means Current Dental Terminology, the procedure codes used on dental records and claims. A guide can explain that system. It is not the ADA manual and not a payer policy.</p>
       </div>
@@ -206,7 +204,7 @@
           </select>
         </label>
         <p id="more-states" class="banner" hidden>Guides for states beyond New York, New Jersey, and Connecticut are not available yet.</p>
-        <p id="download-hint" class="hint">Downloads stay off until you are signed in and the PDF is in the private library.</p>
+        <p id="download-hint" class="hint">Role-and-state guides are coming soon.</p>
       </div>
       <h2 class="shelf-title">On the shelf now</h2>
       <div class="guide-grid guide-shelf">
@@ -230,8 +228,8 @@
         <p class="pay-note">Know a colleague who'd find this useful? Share code COLLEAGUE10 for 10% off.</p>
         <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
         <div class="member-download">
-        <p class="file-status" data-file-status aria-live="polite">Coming soon</p>
-          <button class="btn btn-ghost" type="button" data-download="nbdhe-study-guide" data-national="true" disabled aria-describedby="download-hint">Download PDF</button>
+          <a class="btn btn-ghost" href="/library/">Already bought? Open my library</a>
+          <p class="file-status">Sign in with the email you used at checkout to download.</p>
         </div>
       </div>
       </article>
@@ -255,8 +253,8 @@
         <p class="pay-note">Know a classmate who'd find this useful? Share code COLLEAGUE10 for 10% off.</p>
         <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
         <div class="member-download">
-        <p class="file-status" data-file-status aria-live="polite">Coming soon</p>
-          <button class="btn btn-ghost" type="button" data-download="dat-study-guide" data-national="true" disabled aria-describedby="download-hint">Download PDF</button>
+          <a class="btn btn-ghost" href="/library/">Already bought? Open my library</a>
+          <p class="file-status">Sign in with the email you used at checkout to download.</p>
         </div>
       </div>
       </article>
@@ -280,8 +278,8 @@
         <p class="pay-note">Know a colleague who'd find this useful? Share code COLLEAGUE10 for 10% off.</p>
         <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
         <div class="member-download">
-        <p class="file-status" data-file-status aria-live="polite">Coming soon</p>
-          <button class="btn btn-ghost" type="button" data-download="growing-your-dental-practice" data-national="true" disabled aria-describedby="download-hint">Download PDF</button>
+          <a class="btn btn-ghost" href="/library/">Already bought? Open my library</a>
+          <p class="file-status">Sign in with the email you used at checkout to download.</p>
         </div>
       </div>
       </article>
@@ -305,8 +303,8 @@
         <p class="pay-note">Know a colleague who'd find this useful? Share code COLLEAGUE10 for 10% off.</p>
         <p class="trust">Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.</p>
         <div class="member-download">
-        <p class="file-status" data-file-status aria-live="polite">Coming soon</p>
-          <button class="btn btn-ghost" type="button" data-download="starting-a-dental-practice" data-national="true" disabled aria-describedby="download-hint">Download PDF</button>
+          <a class="btn btn-ghost" href="/library/">Already bought? Open my library</a>
+          <p class="file-status">Sign in with the email you used at checkout to download.</p>
         </div>
       </div>
       </article>
@@ -458,6 +456,7 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="/#services">Services</a>
       <a href="/guides/">Guides</a>
+      <a href="/library/">Library</a>
       <a href="/study/">Study</a>
       <a href="/board-review/">Dental hygiene board review</a>
       <a href="/#about">About</a>

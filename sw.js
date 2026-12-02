@@ -1,12 +1,12 @@
 /* LoupeUp service worker.
    - Caches the public pages, styles, scripts, fonts, icons and study decks so they open offline.
-   - Never touches non-GET requests, other origins (Stripe, Calendly, Supabase), or the sign-in and member pages.
+   - Never touches non-GET requests, other origins (Stripe, Calendly, the accounts API), or the sign-in and member pages.
    Bump VERSION when the precache list changes. */
-var VERSION = "v1";
+var VERSION = "v2";
 var CACHE = "loupeup-" + VERSION;
 var PRECACHE = [
   "/", "/guides/", "/study/", "/offline/",
-  "/css/styles.css", "/js/boot.js", "/js/config.js", "/js/site.js", "/js/validate.js", "/js/interactions.js", "/js/guides.js", "/js/app.js", "/js/study.js",
+  "/css/styles.css", "/js/boot.js", "/js/config.js", "/js/site.js", "/js/validate.js", "/js/interactions.js", "/js/guides.js", "/js/app.js", "/js/study.js", "/js/studylog.js", "/css/library.css",
   "/study/decks/index.json", "/study/decks/all.json",
   "/study/decks/ch1.json", "/study/decks/ch2.json", "/study/decks/ch3.json", "/study/decks/ch4.json", "/study/decks/ch5.json", "/study/decks/ch6.json",
   "/assets/fonts/outfit-latin-400-normal.woff2", "/assets/fonts/outfit-latin-500-normal.woff2", "/assets/fonts/outfit-latin-600-normal.woff2", "/assets/fonts/outfit-latin-700-normal.woff2",
@@ -14,7 +14,7 @@ var PRECACHE = [
   "/assets/logo-on-dark.svg", "/assets/logo.svg", "/favicon.svg", "/assets/icons/icon-192.png", "/site.webmanifest"
 ];
 /* Paths the worker leaves completely alone (always straight to the network). */
-var BYPASS = /^\/(login|signup|account|forgot-password|reset-password|board-review|supabase)(\/|$)|^\/js\/(auth|gate)\.js$|^\/js\/vendor\//;
+var BYPASS = /^\/(login|signup|account|forgot-password|reset-password|board-review|library)(\/|$)|^\/js\/(auth|gate|library)\.js$/;
 
 self.addEventListener("install", function (event) {
   event.waitUntil(

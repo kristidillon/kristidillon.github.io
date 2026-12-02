@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /account/
+Disallow: /library/
 Disallow: /reset-password/
 Disallow: /offline/
 Disallow: /resume/resume.html

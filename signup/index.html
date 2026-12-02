@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://loupeup-downloads.loupeup.workers.dev; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
@@ -39,7 +39,7 @@
 <link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css">
-<!-- Contact address, Stripe Payment Links, and the Supabase anon key live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
+<!-- Contact address, Stripe Payment Links, and the accounts API address live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
 <script src="/js/config.js"></script>
 <script src="/js/gate.js"></script>
 </head>
@@ -54,6 +54,7 @@
         <a href="/#tiers">Tiers</a>
         <a href="/#workshops">Workshops</a>
         <a href="/guides/">Guides</a>
+        <a href="/library/">Library</a>
         <a href="/study/">Study</a>
         <a href="/board-review/">Dental hygiene board review</a>
         <a href="/#about">About</a>
@@ -75,6 +76,7 @@
     <p data-auth-alert role="alert"></p>
     <form id="signup-form" class="form" action="/signup/" method="post" hidden>
       <p class="notice">Do not enter patient information.</p>
+      <p class="notice trial-note">Students: free <span data-trial-days>7</span>-day trial with your college email</p>
       <label>Role
         <select id="role" name="role" required>
           <option value="">Choose one</option>
@@ -128,6 +130,7 @@
     <nav class="footer-links" aria-label="Footer">
       <a href="/#services">Services</a>
       <a href="/guides/">Guides</a>
+      <a href="/library/">Library</a>
       <a href="/study/">Study</a>
       <a href="/board-review/">Dental hygiene board review</a>
       <a href="/#about">About</a>

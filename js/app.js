@@ -53,8 +53,8 @@
     var tabs = [
       { href: "/", label: "Home", match: /^\/$/, d: ["M3 11 12 3l9 8", "M5 10v11h14V10", "M10 21v-6h4v6"] },
       { href: "/study/", label: "Study", match: /^\/study\//, d: ["M4 5h16v11H4z", "M8 20h8", "M12 16v4"] },
+      { href: "/library/", label: "Library", match: /^\/library\//, d: ["M4 4h4v16H4z", "M10 4h4v16h-4z", "M16 5l4 1-3 14-4-1z"] },
       { href: "/guides/", label: "Guides", match: /^\/guides\//, d: ["M5 3h14v18H5z", "M9 8h6", "M9 12h6"] },
-      { href: "/board-review/", label: "Board", match: /^\/board-review\//, d: ["M4 4h16v16H4z", "M8 12l3 3 5-6"] },
       { href: "/account/", label: "Account", match: /^\/(account|login|signup|forgot-password|reset-password)\//, d: ["M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M4 21c0-4 3.5-7 8-7s8 3 8 7"] }
     ];
     var nav = el("nav", { class: "app-tabs", "aria-label": "App" });

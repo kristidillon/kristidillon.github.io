@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-page="library">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Member library — LoupeUp</title>
+<meta name="description" content="Your LoupeUp member library: download the guides you bought and open the DAT and NBDHE quick decks. Students get a free trial with a college email.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://loupeup.com/library/">
+<meta property="og:url" content="https://loupeup.com/library/">
+<meta property="og:site_name" content="LoupeUp">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Member library — LoupeUp">
+<meta property="og:description" content="Your LoupeUp member library: download the guides you bought and open the DAT and NBDHE quick decks. Students get a free trial with a college email.">
+<meta property="og:image" content="https://loupeup.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Member library — LoupeUp">
+<meta name="twitter:description" content="Your LoupeUp member library: download the guides you bought and open the DAT and NBDHE quick decks. Students get a free trial with a college email.">
+<meta name="twitter:image" content="https://loupeup.com/assets/og.png">
+<meta name="twitter:image:alt" content="LoupeUp: dental education and consulting by Kristi Dillon, BS, RDH">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://loupeup-downloads.loupeup.workers.dev; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LoupeUp">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="/js/boot.js"></script>
+<script src="/js/app.js" defer></script>
+<link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/library.css">
+<!-- Contact address, Stripe Payment Links, and the accounts API address live only in /js/config.js. TODO(owner): confirm CONTACT_EMAIL. -->
+<script src="/js/config.js"></script>
+<script src="/js/gate.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav-links" aria-label="Primary">
+        <a href="/#services">Services</a>
+        <a href="/#tiers">Tiers</a>
+        <a href="/#workshops">Workshops</a>
+        <a href="/guides/">Guides</a>
+        <a href="/library/" aria-current="page">Library</a>
+        <a href="/study/">Study</a>
+        <a href="/board-review/">Dental hygiene board review</a>
+        <a href="/#about">About</a>
+        <a href="/login/" data-nav-auth>Log in</a>
+        <a class="btn btn-primary" href="/#contact">Book a consult</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page lib-page">
+  <div class="wrap">
+    <p class="eyebrow">Members</p>
+    <h1>Your library</h1>
+    <p class="lede" id="lib-lede">Your guides and quick decks, in one place.</p>
+    <p class="lib-alert" id="lib-alert" role="alert" hidden></p>
+    <noscript><p class="notice">The library needs JavaScript to sign you in and show what you own.</p></noscript>
+
+    <section id="lib-loading" class="lib-loading" role="status" aria-live="polite">Checking your session&hellip;</section>
+
+    <section id="lib-gate" class="lib-gate" hidden aria-labelledby="gate-title">
+      <h2 id="gate-title">Sign in to open your library</h2>
+      <p>Use the same email you used at checkout, and your purchases appear here. New here? Create an account first, then confirm your email.</p>
+      <p class="lib-gate-actions"><a class="btn btn-primary" href="/login/?next=/library/">Log in</a> <a class="btn btn-ghost" href="/signup/">Create an account</a></p>
+      <p class="lib-trial-note">Students: free <span data-trial-days>7</span>-day trial with your college email. <a href="/signup/">Create an account</a> with your .edu address.</p>
+      <p class="lib-small">Free NBDHE flashcards and practice quizzes are open to everyone on the <a href="/study/">Study page</a>.</p>
+    </section>
+
+    <div id="lib-body" hidden>
+      <div class="lib-status" id="lib-status"></div>
+      <section id="lib-trial" class="lib-trial" hidden aria-labelledby="trial-title"></section>
+      <p class="lib-empty" id="lib-empty" hidden></p>
+
+      <section aria-labelledby="guides-title">
+        <h2 id="guides-title">Study guides and playbooks</h2>
+        <ul class="lib-grid" id="lib-guides"></ul>
+      </section>
+
+      <section aria-labelledby="decks-title">
+        <h2 id="decks-title">Quick decks</h2>
+        <p class="lib-small">Short flashcards built from the paid guides. Tap a card to flip it. Progress stays on this device.</p>
+        <ul class="lib-grid" id="lib-decks"></ul>
+        <p class="lib-small">Free decks and quizzes: <a href="/study/">open the Study page</a>.</p>
+      </section>
+
+      <section id="lib-sample" class="lib-sample" hidden aria-labelledby="sample-title"></section>
+
+      <section class="lib-claim" aria-labelledby="claim-title">
+        <h2 id="claim-title">Bought with a different email?</h2>
+        <p>Paste the link you were sent to after paying (it contains <code>session_id=</code>), or the session ID itself, to add that purchase to this account. Each purchase can be added to one account.</p>
+        <form id="claim-form" class="form lib-claim-form" novalidate>
+          <label for="claim-id">Download link or session ID</label>
+          <input id="claim-id" name="claim" type="text" autocomplete="off" spellcheck="false" maxlength="600" placeholder="cs_live_…">
+          <button class="btn btn-primary" type="submit">Add to my library</button>
+          <p class="form-status" id="claim-status" role="status"></p>
+        </form>
+      </section>
+      <p class="lib-small"><a href="/account/">Account</a> · <button class="link-btn" type="button" id="lib-logout">Log out</button></p>
+    </div>
+
+    <section id="lib-viewer" class="lib-viewer" hidden aria-labelledby="viewer-title">
+      <div class="lib-viewer-bar">
+        <button class="btn btn-ghost" type="button" id="viewer-back">All decks</button>
+        <h2 id="viewer-title" tabindex="-1"></h2>
+      </div>
+      <div class="lib-viewer-controls">
+        <label>Topic <select id="viewer-group"></select></label>
+        <label class="lib-check"><input type="checkbox" id="viewer-learn"> Hide cards I know</label>
+        <label class="lib-check"><input type="checkbox" id="viewer-shuffle"> Shuffle</label>
+        <p class="lib-count" id="viewer-count" aria-live="polite"></p>
+      </div>
+      <button class="lib-card" type="button" id="viewer-card" aria-live="polite" aria-label="Flashcard. Press to flip.">
+        <span class="lib-card-side" id="card-side"></span>
+        <span class="lib-card-section" id="card-section"></span>
+        <span class="lib-card-text" id="card-text"></span>
+        <span class="lib-card-hint" id="card-hint"></span>
+      </button>
+      <div class="lib-viewer-actions">
+        <button class="btn btn-ghost" type="button" id="viewer-prev">Previous</button>
+        <button class="btn btn-ghost" type="button" id="viewer-again">Review again</button>
+        <button class="btn btn-primary" type="button" id="viewer-got">Got it</button>
+        <button class="btn btn-ghost" type="button" id="viewer-next">Next</button>
+      </div>
+      <p class="lib-small" id="viewer-progress"></p>
+      <p class="study-disclaimer" id="viewer-disclaimer"></p>
+      <p class="lib-small"><button class="link-btn" type="button" id="viewer-reset">Clear saved progress for this deck on this device</button></p>
+    </section>
+  </div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+      <p class="legal">© 2026 Vinci Loyola LLC. Dental business education and consulting.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/#services">Services</a>
+      <a href="/guides/">Guides</a>
+      <a href="/library/">Library</a>
+      <a href="/study/">Study</a>
+      <a href="/board-review/">Dental hygiene board review</a>
+      <a href="/#about">About</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/resume/">Résumé</a>
+      <a href="/#contact">Contact</a>
+      <a href="https://www.linkedin.com/in/krisleedill" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+<script src="/js/validate.js"></script>
+<script src="/js/site.js"></script>
+<script src="/js/auth.js"></script>
+
+<script src="/js/library.js"></script>
+<script src="/js/interactions.js"></script>
+</body>
+</html>
