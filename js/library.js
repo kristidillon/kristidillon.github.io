@@ -14,6 +14,14 @@
     { id: "dat", title: "DAT Quick Deck", needs: "dat", buy: "dat-study-guide", note: "Flashcards from the DAT Study Guide" },
     { id: "nbdhe", title: "NBDHE Quick Deck", needs: "nbdhe", buy: "nbdhe-study-guide", note: "Flashcards from the NBDHE Study Guide" }
   ];
+  var PLAN_META = [
+    { id: "student_practice", name: "Student Practice", price: "$10 / month", note: "Quick decks and guided practice, view only. No downloads." },
+    { id: "student_plus", name: "Study + Tutoring", price: "$199 / month", note: "Everything in Student Practice, NBDHE and DAT guide downloads, and 3 live tutoring sessions each billing month." },
+    { id: "provider", name: "Provider", price: "$49 / month", note: "Every guide and playbook as a download, plus the quick decks." }
+  ];
+  var PLAN_NAME = { student_practice: "Student Practice", student_plus: "Study + Tutoring", provider: "Provider" };
+  var INCLUDED_WITH = { nbdhe: "Included with Study + Tutoring and Provider", dat: "Included with Study + Tutoring and Provider", growing: "Included with Provider", starting: "Included with Provider" };
+  var PICK = "loupeup-plan-choice";
   var $ = function (id) { return document.getElementById(id); };
   function h(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -72,12 +80,14 @@
     else alertMsg("");
 
     renderTrial();
+    renderPlan();
+    renderTutoring();
 
     var gl = $("lib-guides"); clear(gl);
     GUIDE_META.forEach(function (m) {
       var g = owned[m.id];
       var li = h("li", { class: "lib-tile" + (g ? " is-owned" : " is-locked") });
-      li.appendChild(h("span", { class: "lib-kicker", text: g ? (g.via === "claim" ? "Yours (claimed)" : "Yours") : "Locked" }));
+      li.appendChild(h("span", { class: "lib-kicker", text: g ? (g.via === "claim" ? "Yours (claimed)" : g.via === "membership" ? "Included in your plan" : "Yours") : "Locked" }));
       li.appendChild(h("span", { class: "lib-title", text: m.title }));
       li.appendChild(h("span", { class: "lib-meta", text: m.note }));
       if (g) {
@@ -86,6 +96,7 @@
         b.addEventListener("click", function () { download(m.id, b, st); });
         li.appendChild(b); li.appendChild(st);
       } else {
+        li.appendChild(h("span", { class: "lib-meta", text: INCLUDED_WITH[m.id] || "" }));
         li.appendChild(h("a", { class: "btn btn-ghost", href: buyLink(m.buy), target: buyLink(m.buy).charAt(0) === "h" ? "_blank" : "_self", rel: "noopener noreferrer", text: "Buy for " + m.price }));
       }
       gl.appendChild(li);
@@ -95,7 +106,7 @@
     DECK_META.forEach(function (m) {
       var d = deckAccess[m.id];
       var li = h("li", { class: "lib-tile" + (d ? " is-owned" : " is-locked") });
-      li.appendChild(h("span", { class: "lib-kicker", text: d ? (d.access === "trial" ? "Free trial" : "Yours") : "Locked" }));
+      li.appendChild(h("span", { class: "lib-kicker", text: d ? (d.access === "trial" ? "Free trial" : d.access === "membership" ? "Included in your plan" : "Yours") : "Locked" }));
       li.appendChild(h("span", { class: "lib-title", text: m.title }));
       li.appendChild(h("span", { class: "lib-meta", text: d ? (d.count + " cards") : m.note }));
       if (d) {
@@ -103,7 +114,7 @@
         b.addEventListener("click", function () { openDeck(m.id, b); });
         li.appendChild(b);
       } else {
-        li.appendChild(h("a", { class: "btn btn-ghost", href: buyLink(m.buy), target: "_blank", rel: "noopener noreferrer", text: "Unlock with the guide" }));
+        li.appendChild(h("a", { class: "btn btn-ghost", href: "#lib-plan", text: "Unlock with any plan" }));
       }
       dl.appendChild(li);
     });
@@ -123,9 +134,9 @@
     var nothing = !lib.guides.length && !lib.decks.length;
     empty.hidden = !nothing;
     if (nothing) {
-      empty.textContent = "Nothing in your library yet. Purchases show up here when you sign in with the same email you used at checkout (" + lib.email + "). Bought with a different email? Add the purchase below.";
+      empty.textContent = "Nothing in your library yet. Choose a plan above, or buy a single guide. Purchases show up here when you sign in with the same email you used at checkout (" + lib.email + "). Bought with a different email? Add the purchase below.";
     }
-    $("lib-lede").textContent = "Your guides and quick decks, in one place.";
+    $("lib-lede").textContent = "Your plan, guides, quick decks, and tutoring sessions, in one place.";
     show("lib-body");
   }
 
@@ -134,9 +145,10 @@
     var t = lib.trial || {};
     var days = t.trialDays || 7;
     var bits = null;
+    if (lib.membership && lib.membership.plan) { box.hidden = true; return; }
     if (t.status === "eligible") {
       bits = [h("h2", { id: "trial-title", text: "Student free trial" }),
-        h("p", { text: "Your college email qualifies. Start a free " + days + "-day trial of the member library: the DAT and NBDHE quick decks and a sample chapter. No card needed. The full paid guides are not part of the trial." })];
+        h("p", { text: "Your college email qualifies. Start a free " + days + "-day trial of Student Practice: the DAT and NBDHE quick decks with guided practice, view only. No card needed. Downloads and tutoring are not part of the trial." })];
       var go = h("button", { class: "btn btn-primary", type: "button", text: "Start my free " + days + "-day trial" });
       go.addEventListener("click", function () {
         go.disabled = true;
@@ -148,18 +160,142 @@
       bits.push(go);
     } else if (t.status === "active") {
       bits = [h("h2", { id: "trial-title", text: "Free trial: " + t.daysLeft + (t.daysLeft === 1 ? " day" : " days") + " left" }),
-        h("p", { text: "Your trial ends " + new Date(t.endsAt).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ". It includes the quick decks and a sample chapter. The full guides are separate." }),
-        h("a", { class: "btn btn-ghost", href: "/guides/", text: "See the full guides" })];
+        h("p", { text: "Your Student Practice trial ends " + new Date(t.endsAt).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ". It includes the quick decks, view only. Keep going after the trial with any plan below." }),
+        h("a", { class: "btn btn-ghost", href: "#lib-plan", text: "See the plans" })];
     } else if (t.status === "expired") {
       bits = [h("h2", { id: "trial-title", text: "Your free trial has ended" }),
-        h("p", { text: "The quick decks come with the DAT and NBDHE study guides. Buy a guide and its deck unlocks here, along with the download." }),
-        h("a", { class: "btn btn-primary", href: "/guides/", text: "See the guides" })];
+        h("p", { text: "Keep practicing with Student Practice for $10 a month, month to month. Or buy a single study guide, and its deck unlocks here with the download." }),
+        h("a", { class: "btn btn-primary", href: "#lib-plan", text: "Choose a plan" })];
     } else if (t.status === "not_eligible" && user && user.role === "student") {
       bits = [h("h2", { id: "trial-title", text: "Student free trial" }),
         h("p", { text: "Students get a free " + days + "-day trial with a college email address ending in .edu. Create an account with that address to use it." })];
     }
     box.hidden = !bits;
     (bits || []).forEach(function (n) { box.appendChild(n); });
+  }
+
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); } catch (err) { return ""; } }
+  function picked() {
+    var m = /[?&]plan=(student_practice|student_plus|provider)\b/.exec(location.search);
+    if (m) { try { sessionStorage.setItem(PICK, m[1]); } catch (err) {} return m[1]; }
+    try { return sessionStorage.getItem(PICK) || ""; } catch (err) { return ""; }
+  }
+  function safeStripe(url, host) {
+    try { var u = new URL(url); return u.protocol === "https:" && u.hostname === host ? u.toString() : ""; } catch (err) { return ""; }
+  }
+  function renderPlan() {
+    var box = $("lib-plan"); clear(box);
+    var m = lib.membership;
+    if (!m) { box.hidden = true; return; }
+    box.hidden = false;
+    box.classList.toggle("has-plan", !!m.plan);
+    var portal = m.portal ? safeStripe(m.portal, "billing.stripe.com") : "";
+    if (m.plan) {
+      var cur = (m.plans || [])[0] || {};
+      box.appendChild(h("p", { class: "lib-kicker", text: "Your plan" }));
+      box.appendChild(h("h2", { id: "plan-title", text: PLAN_NAME[m.plan] || m.planName || "Member" }));
+      var line = cur.status === "past_due" ? "Your last payment didn't go through. Update your card in Manage billing to keep access."
+        : cur.cancelAtPeriodEnd && cur.periodEnd ? "Canceled. You keep access until " + fmtDate(cur.periodEnd) + "."
+        : cur.periodEnd ? "Renews " + fmtDate(cur.periodEnd) + ". Month to month." : "Active. Month to month.";
+      box.appendChild(h("p", { text: line }));
+      var acts = h("p", { class: "lib-plan-actions" });
+      if (portal) acts.appendChild(h("a", { class: "btn btn-primary", href: portal, rel: "noopener noreferrer", text: "Manage billing" }));
+      if (m.plan === "student_practice" && portal) acts.appendChild(h("a", { class: "btn btn-ghost", href: portal, rel: "noopener noreferrer", text: "Upgrade to Study + Tutoring" }));
+      acts.appendChild(h("a", { class: "btn btn-ghost", href: "/membership/", text: "Compare plans" }));
+      box.appendChild(acts);
+      box.appendChild(h("p", { class: "lib-small", text: "Manage billing opens Stripe. Sign in there with " + lib.email + " to switch plans, update your card, see invoices, or cancel. Upgrades start right away; downgrades start on your next billing date." }));
+      try { sessionStorage.removeItem(PICK); } catch (err) {}
+      return;
+    }
+    var choice = picked();
+    box.appendChild(h("p", { class: "lib-kicker", text: "Membership" }));
+    box.appendChild(h("h2", { id: "plan-title", text: "Choose a plan" }));
+    box.appendChild(h("p", { text: "Month to month, no contract. Cancel anytime. You pay on Stripe's secure checkout with " + lib.email + ", and this library unlocks when payment goes through." }));
+    var ul = h("ul", { class: "lib-plan-grid" });
+    PLAN_META.forEach(function (p) {
+      var url = m.checkout ? safeStripe(m.checkout[p.id], "buy.stripe.com") : "";
+      var li = h("li", { class: p.id === choice ? "is-picked" : "" }, [
+        h("span", { class: "lib-title", text: p.name }),
+        h("strong", { text: p.price }),
+        h("span", { class: "lib-meta", text: p.note })
+      ]);
+      if (url) li.appendChild(h("a", { class: "btn " + (p.id === choice ? "btn-primary" : "btn-ghost"), href: url, rel: "noopener noreferrer", "data-plan": p.id, text: "Continue to checkout" }));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var foot = h("p", { class: "lib-small" }, [h("a", { href: "/membership/", text: "What each plan includes" })]);
+    if (portal) { foot.appendChild(document.createTextNode(" · ")); foot.appendChild(h("a", { href: portal, rel: "noopener noreferrer", text: "Past invoices" })); }
+    box.appendChild(foot);
+  }
+  function renderTutoring() {
+    var box = $("lib-tutoring"); clear(box);
+    var m = lib.membership;
+    var t = m && m.tutoring;
+    if (!t || (!m.plan && !t.total)) { box.hidden = true; return; }
+    box.hidden = false;
+    box.appendChild(h("h2", { id: "tutor-title", text: "Tutoring sessions" }));
+    box.appendChild(h("p", { class: "lib-credits", text: t.total + (t.total === 1 ? " session" : " sessions") + " ready" }));
+    var parts = [];
+    if (t.planIncluded) parts.push(t.planRemaining + " of " + t.planIncluded + " included this billing month (they don't carry over)");
+    if (t.addonRemaining) parts.push(t.addonRemaining + " extra " + (t.addonRemaining === 1 ? "session" : "sessions"));
+    if (!parts.length) parts.push(m.plan === "student_plus" ? "All included sessions for this billing month are used." : "Your plan doesn't include tutoring. Add a session anytime for $75.");
+    box.appendChild(h("p", { text: parts.join(" · ") + "." }));
+    var acts = h("p", { class: "lib-plan-actions" });
+    var st = h("p", { class: "form-status", role: "status" });
+    if (t.total > 0) {
+      var go = h("button", { class: "btn btn-primary", type: "button", text: "Request a session" });
+      go.addEventListener("click", function () { requestSession(go, st); });
+      acts.appendChild(go);
+    }
+    var extra = m.checkout ? safeStripe(m.checkout.session, "buy.stripe.com") : "";
+    if (extra) acts.appendChild(h("a", { class: "btn btn-ghost", href: extra, rel: "noopener noreferrer", text: "Buy an extra session ($75)" }));
+    box.appendChild(acts); box.appendChild(st);
+    box.appendChild(h("p", { class: "lib-small", text: "Requesting uses one session. Your email app opens with the request filled in; send it and we reply to set a time. If a session can't be scheduled, email hello@loupeup.com." }));
+  }
+  function requestSession(btn, st) {
+    btn.disabled = true; st.textContent = "Saving your request…";
+    api.request("/library/tutoring/request", { method: "POST", body: {} }).then(function (res) {
+      if (res.status === 401) { api.clearSession(); location.reload(); return; }
+      if (!res.ok) { btn.disabled = false; st.textContent = res.status === 409 ? "No sessions left on your account. You can buy an extra session." : res.status === 429 ? "Too many requests. Try again later." : "The request couldn't be saved. Try again."; return; }
+      var b = res.data.booking || {};
+      var id = res.data.request && res.data.request.id;
+      lib.membership.tutoring = Object.assign({}, lib.membership.tutoring, res.data.tutoring || {});
+      renderTutoring();
+      var st2 = $("lib-tutoring").querySelector("[role=status]");
+      if (b.kind === "calendly" && safeStripe(b.url, "calendly.com")) {
+        st2.textContent = "Request " + id + " saved. Pick a time on the booking page that just opened.";
+        window.open(b.url, "_blank", "noopener");
+      } else if (/^mailto:hello@loupeup\.com\?/.test(b.url || "")) {
+        st2.textContent = "Request " + id + " saved. Your email app should open. If it didn't, email hello@loupeup.com and include " + id + ".";
+        window.location.href = b.url;
+      } else {
+        st2.textContent = "Request " + id + " saved. Email hello@loupeup.com and include " + id + " to set a time.";
+      }
+    }, function () { btn.disabled = false; st.textContent = NET; });
+  }
+  function checkoutReturn() {
+    var m = /[?&]checkout=(membership|session)\b/.exec(location.search);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname);
+    var kind = m[1];
+    var note = h("div", { class: "lib-return", id: "lib-checkout-return" }, [
+      h("h2", { text: kind === "session" ? "Thanks! Your session is paid" : "Thanks! Your membership is starting" }),
+      h("p", { text: kind === "session" ? "Your session credit appears here in a moment." : "Your plan usually appears here within a minute. This page checks for you." })
+    ]);
+    $("lib-status").parentNode.insertBefore(note, $("lib-status").nextSibling);
+    var tries = 0;
+    function poll() {
+      tries++;
+      fetchLibrary().then(function (data) {
+        if (!data) return;
+        var ready = data.membership && (kind === "session" ? data.membership.tutoring && data.membership.tutoring.addonRemaining > ((lib && lib.membership && lib.membership.tutoring && lib.membership.tutoring.addonRemaining) || 0) : data.membership.plan);
+        lib = data; render();
+        if (ready) { note.querySelector("p").textContent = "All set. Your library is updated."; return; }
+        if (tries < 8) window.setTimeout(poll, 5000);
+        else note.querySelector("p").textContent = "It's taking longer than usual. Refresh in a few minutes, and make sure you paid with " + data.email + ". Still missing? Email hello@loupeup.com.";
+      }, function () { if (tries < 8) window.setTimeout(poll, 5000); });
+    }
+    window.setTimeout(poll, 3000);
   }
 
   function download(id, btn, st) {
@@ -290,7 +426,7 @@
   /* ---------- boot ---------- */
   function boot() {
     show("lib-loading");
-    if (!api || !api.readSession()) { show("lib-gate"); fillTrialDays(); return; }
+    if (!api || !api.readSession()) { picked(); show("lib-gate"); fillTrialDays(); return; }
     fetchLibrary().then(function (data) {
       if (!data) { show("lib-gate"); fillTrialDays(); return; }
       lib = data;
@@ -308,6 +444,7 @@
     api = ctx.api; user = ctx.session ? ctx.session.user : null;
     if (ctx.offline) { show("lib-gate"); alertMsg(NET); return; }
     purchaseReturn();
+    checkoutReturn();
     boot();
   }
   if (typeof window.loupeWhenReady === "function") window.loupeWhenReady(start); else start(null);

@@ -72,3 +72,40 @@
 .lib-viewer, .lib-tile { min-width: 0; }
 .lib-viewer-controls > label:not(.lib-check) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; max-width: 100%; min-width: 0; }
 .lib-viewer-controls select { min-width: 0; max-width: 100%; width: min(100%, 24rem); text-overflow: ellipsis; }
+
+/* Membership page and the plan / tutoring panels in the library */
+.mem-page { padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 7vw, 5rem); }
+.mem-page h1 { max-width: 22ch; }
+.mem-trial-band { border-left: 6px solid var(--red); background: var(--grey); padding: 0.9rem 1.1rem; max-width: 52rem; margin: 1.2rem 0 2rem; font-weight: 500; }
+.mem-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: stretch; }
+.mem-plan { position: relative; display: flex; flex-direction: column; padding: 1.5rem 1.4rem 1.6rem; background: var(--paper); border: 3px solid var(--black); }
+.mem-plan.is-feature { background: var(--black); color: var(--on-dark); box-shadow: 8px 8px 0 var(--red); }
+.mem-label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red-text); margin: 0; }
+.is-feature .mem-label { color: var(--red-bright); }
+.mem-name { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2rem, 4.4vw, 2.8rem); line-height: 0.98; margin: 0.5rem 0 0.4rem; }
+.is-feature .mem-name, .is-feature .mem-price { color: var(--on-dark); }
+.mem-price { margin: 0 0 0.8rem; font-weight: 700; }
+.mem-amt { font-family: var(--font-display); font-weight: 400; font-size: 2.6rem; line-height: 1; margin-right: 0.2rem; }
+.mem-list { margin: 0 0 1.2rem; padding-left: 1.1rem; display: grid; gap: 0.45rem; color: var(--muted); }
+.is-feature .mem-list { color: var(--ash); }
+.is-feature .mem-list a { color: var(--on-dark); }
+.mem-plan .btn { margin-top: auto; align-self: flex-start; }
+.is-feature .btn-primary { background: var(--red); border-color: var(--red); color: var(--on-dark); }
+.is-feature .btn-primary:hover { box-shadow: 3px 3px 0 var(--on-dark); }
+.mem-section { margin-top: clamp(2rem, 5vw, 3rem); max-width: 52rem; }
+.mem-section h2 { margin-bottom: 0.6rem; }
+.mem-steps { padding-left: 1.3rem; display: grid; gap: 0.5rem; }
+.mem-guest { border: 3px dashed var(--black); padding: clamp(1.1rem, 3vw, 1.8rem); }
+.mem-guest h2 { margin-top: 0; }
+.mem-fine li { color: var(--muted); }
+.footer-standard a { color: inherit; }
+
+.lib-plan, .lib-tutoring { border: 3px solid var(--black); padding: clamp(1.2rem, 3vw, 2rem); margin-top: 1.6rem; max-width: 52rem; background: var(--paper); }
+.lib-plan h2, .lib-tutoring h2 { margin-top: 0; }
+.lib-plan.has-plan { box-shadow: 6px 6px 0 var(--red); }
+.lib-plan-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
+.lib-plan-grid { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
+.lib-plan-grid li { border: 2px solid var(--black); padding: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.lib-plan-grid li.is-picked { border-color: var(--red); box-shadow: 5px 5px 0 var(--red); }
+.lib-plan-grid .btn { margin-top: auto; align-self: flex-start; }
+.lib-credits { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; margin: 0.2rem 0 0.6rem; }

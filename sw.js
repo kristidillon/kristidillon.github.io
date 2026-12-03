@@ -2,11 +2,11 @@
    - Caches the public pages, styles, scripts, fonts, icons and study decks so they open offline.
    - Never touches non-GET requests, other origins (Stripe, Calendly, the accounts API), or the sign-in and member pages.
    Bump VERSION when the precache list changes. */
-var VERSION = "v2";
+var VERSION = "v3";
 var CACHE = "loupeup-" + VERSION;
 var PRECACHE = [
-  "/", "/guides/", "/study/", "/offline/",
-  "/css/styles.css", "/js/boot.js", "/js/config.js", "/js/site.js", "/js/validate.js", "/js/interactions.js", "/js/guides.js", "/js/app.js", "/js/study.js", "/js/studylog.js", "/css/library.css",
+  "/", "/guides/", "/study/", "/offline/", "/membership/", "/cdt-by-state/",
+  "/css/styles.css", "/js/boot.js", "/js/config.js", "/js/site.js", "/js/validate.js", "/js/interactions.js", "/js/guides.js", "/js/app.js", "/js/study.js", "/js/studylog.js", "/css/library.css", "/js/membership.js", "/css/cdt-by-state.css", "/js/cdt-by-state.js",
   "/study/decks/index.json", "/study/decks/all.json",
   "/study/decks/ch1.json", "/study/decks/ch2.json", "/study/decks/ch3.json", "/study/decks/ch4.json", "/study/decks/ch5.json", "/study/decks/ch6.json",
   "/assets/fonts/outfit-latin-400-normal.woff2", "/assets/fonts/outfit-latin-500-normal.woff2", "/assets/fonts/outfit-latin-600-normal.woff2", "/assets/fonts/outfit-latin-700-normal.woff2",
