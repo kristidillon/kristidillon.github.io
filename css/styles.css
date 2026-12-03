@@ -477,7 +477,7 @@ a.path:hover { color: inherit; }
   .guide-shelf { gap: 1.75rem; }
   .guide-shelf .is-feature:nth-child(even) { margin-top: 2.5rem; }
 }
-@media (min-width: 1180px) {
+@media (min-width: 1400px) {
   .nav-toggle { display: none; }
   .nav-links { display: flex; position: static; flex-direction: row; align-items: center; gap: 0 1.5rem; padding: 0; border: 0; background: transparent; }
   .nav-links a, .nav-logout { min-height: 2.75rem; padding: 0.35rem 0; border-bottom: 0; font-size: 0.95rem; }
@@ -773,3 +773,30 @@ html.is-app .footer-install, html.is-app [data-install-row] { display: none; }
   html.is-app .nav-links a[aria-current="page"], html.is-app .nav-links a.is-active { color: var(--red-bright); box-shadow: inset 4px 0 0 var(--red-bright); padding-left: .8rem; }
   html.is-app .site-header { scrollbar-width: thin; }
 }
+
+/* Language toggle (EN | ES). Markup sits in the header on every page; /js/i18n.js drives it. */
+.lang-switch { display: inline-flex; align-items: center; margin-left: auto; color: var(--on-dark); }
+.lang-btn { min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.5rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--on-dark); font: inherit; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.12em; cursor: pointer; opacity: 0.75; }
+.lang-btn:hover { opacity: 1; color: var(--red-bright); }
+.lang-btn[aria-pressed="true"] { opacity: 1; font-weight: 700; border-bottom-color: var(--red-bright); }
+.lang-sep { opacity: 0.45; }
+.site-header .lang-btn:focus-visible { outline: 3px solid var(--red-bright); outline-offset: 2px; }
+@media (min-width: 1400px) {
+  .lang-switch { order: 3; margin-left: 0.5rem; }
+}
+html.is-app .lang-switch { margin-left: 0; order: 0; }
+/* Spanish is on: hide the page until the text is swapped, so English never flashes first. */
+html.i18n-pending body { visibility: hidden; }
+@media print { html.i18n-pending body { visibility: visible; } }
+html[lang="es"] .update-banner p::before { content: "Novedad"; }
+@media (min-width: 1400px) {
+  .nav-links a, .nav-links .btn { white-space: nowrap; }
+  .site-header .nav-bar.wrap { width: min(90rem, calc(100% - 2.5rem)); }
+  .nav-links { gap: 0 1.1rem; }
+  html[lang="es"] .nav-links a:not(.btn) { font-size: 0.9rem; }
+  html[lang="es"] .nav-links a.btn { margin-left: 0.2rem; padding-inline: 0.9rem; letter-spacing: 0.08em; }
+}
+
+/* Notes that only show in Spanish (for example, "study material is in English") */
+.es-only{display:none}
+html[lang="es"] .es-only{display:block;margin:.6rem 0 0;font-size:.95rem;color:var(--muted,#555)}

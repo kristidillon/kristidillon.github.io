@@ -2,6 +2,9 @@
 (function () {
   var TRUST = "Payments are processed by Stripe over encrypted connections; card details never touch this site; Apple Pay and Link accepted.";
 
+  /* Spanish text for a draft email when Spanish is on (see /js/i18n.js); the string itself otherwise. */
+  function t(text) { return window.LoupeI18n ? window.LoupeI18n.t(text) : text; }
+
   function contactEmail() {
     var email = String(window.CONTACT_EMAIL || "").trim();
     if (window.LoupeValidate && LoupeValidate.emailProblem(email)) return "";
@@ -11,17 +14,17 @@
   function consultHref(topic) {
     var email = contactEmail();
     if (!email) return "#contact";
-    var subject = topic ? "LoupeUp consult: " + topic : "LoupeUp consult";
+    var subject = topic ? t("LoupeUp consult") + ": " + t(topic) : t("LoupeUp consult");
     var body = [
-      "Please do not include patient names, charts, radiographs, or any patient information.",
+      t("Please do not include patient names, charts, radiographs, or any patient information."),
       "",
-      "Hello Kristi,",
+      t("Hello Kristi,"),
       "",
-      "I'd like to talk about " + (topic || "working together") + ".",
+      t("I'd like to talk about") + " " + t(topic || "working together") + ".",
       "",
-      "Name:",
-      "Practice or school:",
-      "City and state:",
+      t("Name") + ":",
+      t("Practice or school") + ":",
+      t("City and state") + ":",
       ""
     ].join("\n");
     return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -101,9 +104,9 @@
     document.querySelectorAll("a").forEach(function (el) {
       if (el.hasAttribute("data-contact-email")) return;
       var label = (el.textContent || "").replace(/\s+/g, " ").trim();
-      var book = label === "Book a consult" || el.hasAttribute("data-calendly");
+      var book = label === "Book a consult" || label === t("Book a consult") || el.hasAttribute("data-calendly");
       if (!book) return;
-      if (label === "Pay securely with Stripe") return;
+      if (label === "Pay securely with Stripe" || label === t("Pay securely with Stripe")) return;
       applyCalendlyLink(el);
     });
   }
@@ -156,17 +159,17 @@
         return;
       }
       var body = [
-        "Please do not include patient names, charts, radiographs, or any patient information.",
+        t("Please do not include patient names, charts, radiographs, or any patient information."),
         "",
-        "Name: " + name,
-        "Practice or school: " + (org || "—"),
-        "City and state: " + (place || "—"),
-        "Topic: " + topic,
+        t("Name") + ": " + name,
+        t("Practice or school") + ": " + (org || "—"),
+        t("City and state") + ": " + (place || "—"),
+        t("Topic") + ": " + t(topic),
         "",
         message
       ].join("\n");
       status.textContent = "Your email app should open with a draft. Nothing was saved on this site.";
-      window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent("LoupeUp consult: " + topic) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(t("LoupeUp consult") + ": " + t(topic)) + "&body=" + encodeURIComponent(body);
     });
   }
 
@@ -185,5 +188,7 @@
   wireBookButtons();
   bindContactForm();
   hardenBlankTargets();
+  /* Draft emails are written in the chosen language, so refresh the links when the language changes. */
+  document.addEventListener("loupeup:langchange", function () { applyConsult(); applyStripe(document); wireBookButtons(); });
   window.LoupeSite = { consultHref: consultHref, applyStripe: applyStripe, trust: TRUST };
 })();

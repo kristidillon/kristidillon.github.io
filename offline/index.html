@@ -31,6 +31,7 @@
 <meta name="apple-mobile-web-app-title" content="LoupeUp">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
+<script src="/js/i18n.js"></script>
 <script src="/js/app.js" defer></script>
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,6 +47,11 @@
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-no-i18n data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-no-i18n data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav-links" aria-label="Primary">
         <a href="/#services">Services</a>

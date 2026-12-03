@@ -203,15 +203,15 @@
     var fc = h("button", { type: "button", class: "fc" + (S.flipped ? " is-flipped" : ""), "aria-label": "Flashcard. Press to flip.", "aria-describedby": "fc-hint" }, []);
     var front = h("span", { class: "fc-face fc-front", "aria-hidden": S.flipped ? "true" : "false" }, [
       h("span", { class: "fc-label", text: "Question" }),
-      h("span", { class: "fc-text", text: card.stem })
+      h("span", { class: "fc-text", lang: "en", text: card.stem })
     ]);
     var list = h("span", { class: "fc-opts" }, []);
-    card.opts.forEach(function (o) { list.appendChild(h("span", { class: "fc-opt", text: o[0] + ". " + o[1] })); });
+    card.opts.forEach(function (o) { list.appendChild(h("span", { class: "fc-opt", lang: "en", text: o[0] + ". " + o[1] })); });
     front.appendChild(list);
     var back = h("span", { class: "fc-face fc-back", "aria-hidden": S.flipped ? "false" : "true" }, [
       h("span", { class: "fc-label", text: "Answer" }),
-      h("span", { class: "fc-text fc-answer", text: card.ans + ". " + optionText(card, card.ans) }),
-      h("span", { class: "fc-why", text: card.why })
+      h("span", { class: "fc-text fc-answer", lang: "en", text: card.ans + ". " + optionText(card, card.ans) }),
+      h("span", { class: "fc-why", lang: "en", text: card.why })
     ]);
     fc.appendChild(front); fc.appendChild(back);
     stage.appendChild(fc);
@@ -324,7 +324,7 @@
     if (Q.pos >= Q.questions.length) { renderResult(); return; }
     var card = Q.questions[Q.pos];
     el.body.appendChild(h("p", { class: "fc-count", text: "Question " + (Q.pos + 1) + " of " + Q.questions.length + ". Score so far: " + Q.score + "." }));
-    var fs = h("fieldset", { class: "quiz-q" }, [h("legend", { class: "quiz-stem", text: card.stem })]);
+    var fs = h("fieldset", { class: "quiz-q" }, [h("legend", { class: "quiz-stem", lang: "en", text: card.stem })]);
     var feedback = h("div", { class: "quiz-feedback", "aria-live": "polite" }, []);
     var nextBtn = h("button", { type: "button", class: "btn btn-primary", text: Q.pos + 1 === Q.questions.length ? "See my score" : "Next question" });
     nextBtn.hidden = true;
@@ -332,7 +332,7 @@
     var opts = card.opts.map(function (o) {
       var b = h("button", { type: "button", class: "quiz-opt", "data-letter": o[0] }, [
         h("span", { class: "quiz-letter", text: o[0] }),
-        h("span", { class: "quiz-text", text: o[1] }),
+        h("span", { class: "quiz-text", lang: "en", text: o[1] }),
         h("span", { class: "quiz-flag", text: "" })
       ]);
       b.addEventListener("click", function () {
@@ -350,7 +350,7 @@
         });
         feedback.textContent = "";
         feedback.appendChild(h("strong", { text: right ? "Correct. " : "Not this time. The answer is " + card.ans + ". " }));
-        feedback.appendChild(document.createTextNode(card.why));
+        feedback.appendChild(h("span", { lang: "en", text: card.why }));
         nextBtn.hidden = false;
         nextBtn.focus();
         Q.answered = true;
@@ -381,7 +381,7 @@
       var list = h("ul", { class: "missed-list" }, []);
       missed.forEach(function (a) {
         var c = S.deck.cards.filter(function (x) { return x.id === a.id; })[0];
-        list.appendChild(h("li", {}, [h("strong", { text: c.stem }), h("br"), document.createTextNode("Answer " + c.ans + ". " + optionText(c, c.ans) + " " + c.why)]));
+        list.appendChild(h("li", {}, [h("strong", { lang: "en", text: c.stem }), h("br"), h("span", { text: "Answer " + c.ans + "." }), document.createTextNode(" "), h("span", { lang: "en", text: optionText(c, c.ans) + " " + c.why })]));
       });
       box.appendChild(h("h4", { text: "To review" }));
       box.appendChild(list);

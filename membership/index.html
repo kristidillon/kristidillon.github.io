@@ -33,6 +33,7 @@
 <meta name="apple-mobile-web-app-title" content="LoupeUp">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
+<script src="/js/i18n.js"></script>
 <script src="/js/app.js" defer></script>
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,6 +74,11 @@
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-no-i18n data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-no-i18n data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav-links" aria-label="Primary">
         <a href="/#services">Services</a>
@@ -96,12 +102,13 @@
     <p class="eyebrow">Membership</p>
     <h1>Pick the plan that fits where you are.</h1>
     <p class="lede">Practice for hygiene and pre-dental students, study guides with live tutoring, and the full guide library for dental providers. Every plan is month to month. No contract. Cancel anytime from your library.</p>
+    <p class="es-only" lang="es" data-no-i18n>Las guías en PDF, los mazos y las tarjetas de estudio están en inglés. El sitio, tu cuenta y la facturación están disponibles en español.</p>
     <p class="mem-trial-band"><strong>Students:</strong> free <span data-trial-days>7</span>-day trial of Student Practice with your college (.edu) email. No card needed. <a href="/signup/">Create your account</a></p>
 
     <div class="mem-grid">
       <article class="mem-plan" id="student-practice">
         <p class="mem-label">Package 1 · Students</p>
-        <h2 class="mem-name">Student Practice</h2>
+        <h2 class="mem-name" translate="no">Student Practice</h2>
         <p class="mem-price"><span class="mem-amt">$10</span> / month</p>
         <ul class="mem-list">
           <li>DAT and NBDHE quick decks in your library: practice questions with answers</li>
@@ -113,7 +120,7 @@
       </article>
       <article class="mem-plan is-feature" id="student-plus">
         <p class="mem-label">Package 2 · Students</p>
-        <h2 class="mem-name">Study + Tutoring</h2>
+        <h2 class="mem-name" translate="no">Study + Tutoring</h2>
         <p class="mem-price"><span class="mem-amt">$199</span> / month</p>
         <ul class="mem-list">
           <li>Everything in Student Practice</li>
@@ -125,7 +132,7 @@
       </article>
       <article class="mem-plan" id="provider">
         <p class="mem-label">Dental providers and teams</p>
-        <h2 class="mem-name">Provider</h2>
+        <h2 class="mem-name" translate="no">Provider</h2>
         <p class="mem-price"><span class="mem-amt">$49</span> / month</p>
         <ul class="mem-list">
           <li>Every LoupeUp guide and playbook as a PDF download: Growing Your Dental Practice, Starting a Dental Practice, and the NBDHE and DAT study guides</li>

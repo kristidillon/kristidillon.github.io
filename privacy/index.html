@@ -33,6 +33,7 @@
 <meta name="apple-mobile-web-app-title" content="LoupeUp">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
+<script src="/js/i18n.js"></script>
 <script src="/js/app.js" defer></script>
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,6 +73,11 @@
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-no-i18n data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-no-i18n data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav-links" aria-label="Primary">
         <a href="/#services">Services</a>
@@ -94,6 +100,7 @@
   <div class="wrap prose">
     <p class="eyebrow">Privacy Policy</p>
     <h1>Privacy Policy</h1>
+    <p class="es-only" lang="es" data-no-i18n>Traducción de cortesía. Si hay alguna diferencia, prevalece la versión en inglés.</p>
     <p>Effective December 3, 2026. LoupeUp (loupeup.com) is a dental education and consulting practice owned by Kristi Dillon and operated by Vinci Loyola LLC. This policy says what this website actually does. It is not a document prepared by counsel, and it is not a certification of any kind.</p>
     <p>LoupeUp educational content is general information, not legal, medical, or clinical advice. This site is not intended for collecting patient information. Do not submit patient names, charts, radiographs, or other patient information.</p>
     <h2>What we collect</h2>

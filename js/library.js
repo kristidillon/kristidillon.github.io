@@ -193,7 +193,7 @@
     if (m.plan) {
       var cur = (m.plans || [])[0] || {};
       box.appendChild(h("p", { class: "lib-kicker", text: "Your plan" }));
-      box.appendChild(h("h2", { id: "plan-title", text: PLAN_NAME[m.plan] || m.planName || "Member" }));
+      box.appendChild(h("h2", { id: "plan-title", translate: "no", text: PLAN_NAME[m.plan] || m.planName || "Member" }));
       var line = cur.status === "past_due" ? "Your last payment didn't go through. Update your card in Manage billing to keep access."
         : cur.cancelAtPeriodEnd && cur.periodEnd ? "Canceled. You keep access until " + fmtDate(cur.periodEnd) + "."
         : cur.periodEnd ? "Renews " + fmtDate(cur.periodEnd) + ". Month to month." : "Active. Month to month.";
@@ -215,7 +215,7 @@
     PLAN_META.forEach(function (p) {
       var url = m.checkout ? safeStripe(m.checkout[p.id], "buy.stripe.com") : "";
       var li = h("li", { class: p.id === choice ? "is-picked" : "" }, [
-        h("span", { class: "lib-title", text: p.name }),
+        h("span", { class: "lib-title", translate: "no", text: p.name }),
         h("strong", { text: p.price }),
         h("span", { class: "lib-meta", text: p.note })
       ]);
@@ -358,7 +358,7 @@
       var sel = $("viewer-group"); clear(sel);
       sel.appendChild(h("option", { value: "", text: "All topics" }));
       var seen = {};
-      res.data.cards.forEach(function (c) { if (c.group && !seen[c.group]) { seen[c.group] = 1; sel.appendChild(h("option", { value: c.group, text: c.group })); } });
+      res.data.cards.forEach(function (c) { if (c.group && !seen[c.group]) { seen[c.group] = 1; sel.appendChild(h("option", { value: c.group, lang: "en", text: c.group })); } });
       $("viewer-learn").checked = false; $("viewer-shuffle").checked = false;
       show("lib-viewer");
       rebuild();
@@ -388,7 +388,10 @@
       $("card-section").textContent = card.section || "";
       var text = $("card-text"); clear(text);
       (V.flipped ? card.back : card.front).split(" | ").forEach(function (line) { text.appendChild(h("span", { class: "lib-line", text: line })); });
-      $("card-hint").textContent = V.flipped ? (store.known[card.id] ? "Marked as known" : "") : (card.hint || "Tap to flip");
+      var hintText = V.flipped ? (store.known[card.id] ? "Marked as known" : "") : (card.hint || "Tap to flip");
+      /* The card hint is part of the English deck content; "Marked as known" and "Tap to flip" are interface text. */
+      if (hintText && hintText === card.hint) $("card-hint").setAttribute("lang", "en"); else $("card-hint").removeAttribute("lang");
+      $("card-hint").textContent = hintText;
       $("viewer-count").textContent = "Card " + (V.pos + 1) + " of " + V.order.length;
       btn.classList.toggle("is-back", V.flipped);
       btn.setAttribute("aria-label", (V.flipped ? "Answer. " : "Question. ") + "Press to flip.");

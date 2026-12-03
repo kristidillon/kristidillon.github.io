@@ -24,6 +24,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/cdt-by-state.css">
+<script src="/js/i18n.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -364,6 +365,11 @@
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-no-i18n data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-no-i18n data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav-links" aria-label="Primary">
         <a href="/#services">Services</a>
@@ -386,6 +392,7 @@
     <p class="eyebrow">Free resource</p>
     <h1>CDT and Medicaid dental billing links, state by state</h1>
     <p class="lede">One page, every state. Find your state's official Medicaid dental fee schedule or provider manual, and the ADA's CDT code page. Free to use. No account, no email, no sign-up.</p>
+    <p class="es-only" lang="es" data-no-i18n>Las páginas oficiales de cada estado y de la ADA están en inglés. Los nombres de las agencias se mantienen tal como los publican.</p>
 
     <div class="cdt-official">
       <h2>CDT codes: the ADA's official page</h2>
@@ -459,7 +466,7 @@
     </nav>
 
     <p class="cdt-empty" data-cdt-empty hidden>No state matches that. Check the spelling, or clear the box to see all 50 states and DC.</p>
-    <div class="cdt-groups" data-cdt-groups>
+    <div class="cdt-groups" data-cdt-groups lang="en">
       <section class="cdt-group" id="letter-a" data-letter="A" aria-labelledby="letter-a-h">
         <h3 class="cdt-letter" id="letter-a-h">A</h3>
         <ul class="cdt-list">

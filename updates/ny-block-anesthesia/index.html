@@ -33,6 +33,7 @@
 <meta name="apple-mobile-web-app-title" content="LoupeUp">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/js/boot.js"></script>
+<script src="/js/i18n.js"></script>
 <script src="/js/app.js" defer></script>
 <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,6 +73,11 @@
 <header class="site-header">
   <div class="wrap nav-bar">
     <a class="logo" href="/"><img src="/assets/logo-on-dark.svg" alt="LoupeUp" width="234" height="64"></a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-no-i18n data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <button type="button" class="lang-btn" data-no-i18n data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+    </div>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav-links" aria-label="Primary">
         <a href="/#services">Services</a>
@@ -94,6 +100,7 @@
   <div class="wrap prose">
     <p class="eyebrow">Update</p>
     <h1>What NY's new block anesthesia law means for hygienists and dentists</h1>
+    <p class="es-only" lang="es" data-no-i18n>Traducción de cortesía. Las fuentes oficiales vinculadas están en inglés.</p>
     <p>Governor Hochul signed A.98 / S.5727 as Chapter 376 of the Laws of 2026 on November 20, 2026. The law takes effect on November 20, 2027.</p>
     <p>Certified dental hygienists may administer and monitor block anesthesia only with a new Dental Hygiene Block Anesthesia Certificate and additional training.</p>
     <p>The supervising dentist must remain in the office, personally authorize the block, and examine the patient before dismissal.</p>
@@ -101,9 +108,9 @@
     <p>New York was one of only four states that allowed nitrous oxide and local infiltration but not block anesthesia.</p>
     <h2>Sources</h2>
     <ul class="stack">
-      <li><a href="https://www.nysdental.org/news-publications/news/2026/11/21/governor-hochul-signs-nysda-dental-hygiene-block-anesthesia-bill-into-law" target="_blank" rel="noopener noreferrer">New York State Dental Association: Governor Hochul signs the dental hygiene block anesthesia bill</a></li>
-      <li><a href="https://www.nysenate.gov/legislation/bills/2025/S5727" target="_blank" rel="noopener noreferrer">New York State Senate: S.5727</a></li>
-      <li><a href="https://www.nysenate.gov/newsroom/press-releases/2026/pete-harckham/harckham-paulin-bill-expanding-access-dental-care-signed" target="_blank" rel="noopener noreferrer">Senator Harckham: bill expanding access to dental care signed</a></li>
+      <li><a href="https://www.nysdental.org/news-publications/news/2026/11/21/governor-hochul-signs-nysda-dental-hygiene-block-anesthesia-bill-into-law" lang="en" target="_blank" rel="noopener noreferrer">New York State Dental Association: Governor Hochul signs the dental hygiene block anesthesia bill</a></li>
+      <li><a href="https://www.nysenate.gov/legislation/bills/2025/S5727" lang="en" target="_blank" rel="noopener noreferrer">New York State Senate: S.5727</a></li>
+      <li><a href="https://www.nysenate.gov/newsroom/press-releases/2026/pete-harckham/harckham-paulin-bill-expanding-access-dental-care-signed" lang="en" target="_blank" rel="noopener noreferrer">Senator Harckham: bill expanding access to dental care signed</a></li>
     </ul>
     <h2>Talk with LoupeUp</h2>
     <p>Book a free consult to talk through how your team can prepare. That conversation is not a promise of a specific training course.</p>
