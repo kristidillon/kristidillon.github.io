@@ -89,7 +89,7 @@
     try {
       var url = new URL(raw, window.location.origin);
       if (url.origin !== window.location.origin) return fallback;
-      var allowed = { "/": true, "/guides/": true, "/board-review/": true, "/account/": true, "/library/": true, "/study/": true, "/membership/": true };
+      var allowed = { "/": true, "/guides/": true, "/board-review/": true, "/account/": true, "/library/": true, "/library/nbdhe-flashcards/": true, "/library/inbde-flashcards/": true, "/study/": true, "/membership/": true };
       if (allowed[url.pathname]) return url.pathname;
     } catch (err) { return fallback; }
     return fallback;

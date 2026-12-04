@@ -1,0 +1,97 @@
+{
+ "id": "inbde-cards-sample",
+ "title": "INBDE Dental Board Review Study Deck: free sample",
+ "subtitle": "Foundation knowledge and clinical content: diagnosis and treatment planning, oral health management, practice and profession",
+ "total": 329,
+ "disclaimer": "Independent study aid, not affiliated with or endorsed by the JCNDE or ADA. Not actual exam questions. Verify every clinical value against the current JCNDE guide and your primary references before testing or teaching. For exam preparation only; not clinical advice.",
+ "notice": "Blueprint reflects the 2026 JCNDE INBDE Candidate Guide (500 items; 36% / 42% / 22%).",
+ "cards": [
+  {
+   "id": "ib-004",
+   "n": 4,
+   "group": "Exam Blueprint",
+   "front": "Clinical content weighting",
+   "back": "Diagnosis and Treatment Planning 36.2%, Oral Health Management 42.0%, Practice and Profession 21.8% (about 36%, 42%, 22%).",
+   "core": true,
+   "src": "JCNDE INBDE Technical Report, Appendix C (test specifications)"
+  },
+  {
+   "id": "ib-009",
+   "n": 9,
+   "group": "Dental Anatomy and Occlusion",
+   "front": "Permanent eruption sequence",
+   "back": "Maxilla: 6-1-2-4-5-3-7-8. Mandible: 6-1-2-3-4-5-7-8.",
+   "core": true,
+   "note": "The maxillary canine erupts after the premolars, which is why it gets blocked out."
+  },
+  {
+   "id": "ib-028",
+   "n": 28,
+   "group": "Biomedical Sciences",
+   "front": "First pharyngeal arch",
+   "back": "Trigeminal nerve (V2 and V3, the maxillary and mandibular divisions). Muscles of mastication, mylohyoid, anterior belly of digastric, tensor tympani, tensor veli palatini. Meckel cartilage, malleus, incus.",
+   "core": true,
+   "src": "Langman Medical Embryology; Fehrenbach and Herring, Illustrated Anatomy of the Head and Neck"
+  },
+  {
+   "id": "ib-079",
+   "n": 79,
+   "group": "Oral Pathology",
+   "front": "Sjogren syndrome",
+   "back": "Autoimmune destruction of salivary and lacrimal glands: xerostomia and dry eyes. Anti-SSA and anti-SSB; raised lymphoma risk.",
+   "core": true
+  },
+  {
+   "id": "ib-090",
+   "n": 90,
+   "group": "Pharmacology",
+   "front": "Local anesthetic mechanism",
+   "back": "Blocks voltage-gated sodium channels from inside the nerve. The uncharged base crosses the membrane; the charged form binds.",
+   "core": true,
+   "note": "Infected tissue is acidic, so less base is available and anesthesia fails."
+  },
+  {
+   "id": "ib-147",
+   "n": 147,
+   "group": "Endodontics",
+   "front": "Reversible pulpitis",
+   "back": "Short, sharp, non-lingering pain to a stimulus. No spontaneous pain. Remove the cause and the pulp recovers.",
+   "core": true
+  },
+  {
+   "id": "ib-167",
+   "n": 167,
+   "group": "Periodontics",
+   "front": "Periodontitis staging (2017)",
+   "back": "Based on the site of greatest interdental CAL. Stage I: 1 to 2 mm (bone loss under 15%). II: 3 to 4 mm (15 to 33%). III: 5 mm or more, bone loss reaching the middle third of the root or beyond, up to 4 teeth lost to periodontitis. IV: 5 mm or more, 5 or more teeth lost to periodontitis, needs complex rehabilitation.",
+   "core": true,
+   "src": "AAP/EFP 2017 World Workshop classification (Tonetti, Greenwell, Kornman, J Periodontol 2018)"
+  },
+  {
+   "id": "ib-205",
+   "n": 205,
+   "group": "Oral Surgery and Pain Control",
+   "front": "Mandibular third molar impaction difficulty",
+   "back": "Mesioangular is most common and generally least difficult. Distoangular is the most difficult.",
+   "core": true,
+   "note": "Pell and Gregory classify by ramus relationship (1 to 3) and depth (A to C)."
+  },
+  {
+   "id": "ib-261",
+   "n": 261,
+   "group": "Oral Radiology",
+   "front": "Deterministic vs stochastic effects",
+   "back": "Deterministic: threshold dose, severity rises with dose (cataract, xerostomia). Stochastic: no threshold, probability rises with dose (cancer).",
+   "core": true
+  },
+  {
+   "id": "ib-305",
+   "n": 305,
+   "group": "Research and Biostatistics",
+   "front": "Sensitivity",
+   "back": "True positives divided by all who have the disease: TP / (TP + FN).",
+   "core": true,
+   "note": "High sensitivity rules disease out when the test is negative."
+  }
+ ]
+}

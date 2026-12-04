@@ -1,0 +1,99 @@
+{
+ "id": "nbdhe-cards-sample",
+ "title": "NBDHE Board Review Study Deck: free sample",
+ "total": 224,
+ "disclaimer": "Independent study aid, not affiliated with or endorsed by the JCNDE or ADA. Not actual exam questions. Verify every clinical value against the current JCNDE guide and your primary references before testing or teaching. For exam preparation only; not clinical advice.",
+ "notice": "Blueprint counts reflect the JCNDE NBDHE specifications in effect since November 1, 2026 (56 / 124 / 20).",
+ "cards": [
+  {
+   "id": "nb-009",
+   "n": 9,
+   "group": "Anatomic Sciences",
+   "front": "Trigeminal nerve (CN V)",
+   "back": "Sensory to the face and teeth; motor to the muscles of mastication. Divisions: V1 ophthalmic, V2 maxillary, V3 mandibular.",
+   "core": true,
+   "note": "V3 is the division that carries the motor fibers.",
+   "src": "Standard anatomy texts (Gray; Fehrenbach and Herring)"
+  },
+  {
+   "id": "nb-032",
+   "n": 32,
+   "group": "Physiology",
+   "front": "Vitamin K dependent clotting factors",
+   "back": "Factors II, VII, IX, and X.",
+   "core": true,
+   "note": "Warfarin blocks these. That is why INR matters before invasive care."
+  },
+  {
+   "id": "nb-054",
+   "n": 54,
+   "group": "Microbiology and Immunology",
+   "front": "Immunoglobulins",
+   "back": "IgG most abundant and crosses the placenta; IgA is secretory (saliva); IgM responds first; IgE drives allergy.",
+   "core": true
+  },
+  {
+   "id": "nb-057",
+   "n": 57,
+   "group": "Pathology",
+   "front": "Leukoplakia vs erythroplakia",
+   "back": "Leukoplakia is a white patch that will not wipe off and has no other diagnosis. Erythroplakia is red and carries higher malignant potential.",
+   "core": true,
+   "note": "Both are clinical terms. Diagnosis needs biopsy."
+  },
+  {
+   "id": "nb-072",
+   "n": 72,
+   "group": "Pharmacology",
+   "front": "Amides vs esters",
+   "back": "Amides are metabolized in the liver; esters by plasma pseudocholinesterase. Ester allergy (PABA) is more common.",
+   "core": true,
+   "note": "Amide names have an i before -caine: lidocaine, articaine, prilocaine."
+  },
+  {
+   "id": "nb-087",
+   "n": 87,
+   "group": "Patient Assessment",
+   "front": "Blood pressure categories",
+   "back": "Normal: systolic under 120 and diastolic under 80. Elevated: 120 to 129 and under 80. Stage 1: 130 to 139 or 80 to 89. Stage 2: 140 or higher, or 90 or higher. If the two numbers fall in different categories, use the higher one.",
+   "core": true,
+   "src": "2017 ACC/AHA guideline; categories unchanged in the 2025 AHA/ACC guideline"
+  },
+  {
+   "id": "nb-109",
+   "n": 109,
+   "group": "Dental Radiography",
+   "front": "SLOB rule",
+   "back": "Same Lingual, Opposite Buccal. An object that moves with the tubehead is lingual; against it is buccal.",
+   "core": true
+  },
+  {
+   "id": "nb-122",
+   "n": 122,
+   "group": "Care Planning",
+   "front": "Syncope",
+   "back": "Most common dental emergency. Position supine with feet elevated, maintain airway, give oxygen.",
+   "core": true
+  },
+  {
+   "id": "nb-142",
+   "n": 142,
+   "group": "Periodontics",
+   "front": "Gracey curet",
+   "back": "Area-specific. Face offset about 60 to 70 degrees to the lower shank; one working (lower) cutting edge.",
+   "core": true,
+   "note": "1/2 and 3/4: anteriors. 5/6: anteriors and premolars. 7/8 and 9/10: posterior facial and lingual. 11/12: posterior mesial. 13/14: posterior distal.",
+   "src": "Wilkins, Clinical Practice of the Dental Hygienist; Darby and Walsh, Dental Hygiene Theory and Practice"
+  },
+  {
+   "id": "nb-159",
+   "n": 159,
+   "group": "Preventive Agents",
+   "front": "APF 1.23%",
+   "back": "Acidulated phosphate fluoride, 12,300 ppm, pH about 3.5. Tray application for 4 minutes.",
+   "core": true,
+   "note": "Etches porcelain, composite, and sealants. Use neutral sodium fluoride instead.",
+   "src": "ADA topical fluoride guidance; standard preventive dentistry texts"
+  }
+ ]
+}

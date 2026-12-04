@@ -12,7 +12,9 @@
   ];
   var DECK_META = [
     { id: "dat", title: "DAT Quick Deck", needs: "dat", buy: "dat-study-guide", note: "Flashcards from the DAT Study Guide" },
-    { id: "nbdhe", title: "NBDHE Quick Deck", needs: "nbdhe", buy: "nbdhe-study-guide", note: "Flashcards from the NBDHE Study Guide" }
+    { id: "nbdhe", title: "NBDHE Quick Deck", needs: "nbdhe", buy: "nbdhe-study-guide", note: "Flashcards from the NBDHE Study Guide" },
+    { id: "nbdhe-cards", title: "NBDHE Board Review Study Deck", needs: "nbdhe", buy: "nbdhe-study-guide", note: "Flashcards and a scored quiz in 16 categories", page: "/library/nbdhe-flashcards/" },
+    { id: "inbde-cards", title: "INBDE Dental Board Review Study Deck", needs: "inbde", note: "Flashcards and a scored quiz in 20 categories", page: "/library/inbde-flashcards/" }
   ];
   var PLAN_META = [
     { id: "student_practice", name: "Student Practice", price: "$10 / month", note: "Quick decks and guided practice, view only. No downloads." },
@@ -111,7 +113,8 @@
       li.appendChild(h("span", { class: "lib-meta", text: d ? (d.count + " cards") : m.note }));
       if (d) {
         var b = h("button", { class: "btn btn-primary", type: "button", text: "Open deck" });
-        b.addEventListener("click", function () { openDeck(m.id, b); });
+        if (m.page) b.addEventListener("click", function () { window.location.href = m.page; });
+        else b.addEventListener("click", function () { openDeck(m.id, b); });
         li.appendChild(b);
       } else {
         li.appendChild(h("a", { class: "btn btn-ghost", href: "#lib-plan", text: "Unlock with any plan" }));

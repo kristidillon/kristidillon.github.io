@@ -109,3 +109,8 @@
 .lib-plan-grid li.is-picked { border-color: var(--red); box-shadow: 5px 5px 0 var(--red); }
 .lib-plan-grid .btn { margin-top: auto; align-self: flex-start; }
 .lib-credits { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; margin: 0.2rem 0 0.6rem; }
+
+/* Study page: pointer to the NBDHE Board Review Study Deck */
+.study-feature { margin-top: 2.5rem; border: 3px solid var(--black); padding: clamp(1.1rem, 3vw, 1.8rem); max-width: 46rem; background: var(--paper); box-shadow: 6px 6px 0 var(--red); }
+.study-feature h2 { margin-top: 0; }
+.study-feature .btn { margin: 0.3rem 0.6rem 0.3rem 0; }
