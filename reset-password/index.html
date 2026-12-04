@@ -75,32 +75,32 @@
 <div class="page">
   <div class="wrap prose">
     <p class="eyebrow">Members</p>
-    <h1 id="page-title">Member login is not active yet</h1>
-    <div data-auth-soon>
-      <p>Password reset is not active yet.</p>
+    <h1 id="page-title">Choose a new password</h1>
+    <div data-auth-soon hidden>
+      <p>Password reset is not available right now. Please try again soon.</p>
       <p><a href="/">Back to LoupeUp</a></p>
     </div>
     <p data-auth-alert role="alert"></p>
     <p id="request-reset" hidden><a href="/forgot-password/">Request a new reset link</a></p>
-    <form id="reset-form" class="form" action="/reset-password/" method="post" hidden>
+    <form id="reset-form" class="form" action="/reset-password/" method="post" novalidate hidden>
       <p class="notice">Do not enter patient information.</p>
       <div class="field">
         <label for="password">New password</label>
         <div class="password-row">
-          <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200" aria-describedby="password-hint">
-          <button type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+          <input id="password" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required minlength="12" maxlength="200" aria-describedby="password-hint">
+          <button type="button" data-toggle-password="password" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
         </div>
         <p id="password-hint" class="hint">Use at least 12 characters.</p>
       </div>
       <div class="field">
         <label for="confirm">Confirm password</label>
         <div class="password-row">
-          <input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="200">
-          <button type="button" data-toggle-password="confirm" aria-pressed="false">Show</button>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required minlength="12" maxlength="200">
+          <button type="button" data-toggle-password="confirm" aria-controls="confirm" aria-label="Show confirm password" aria-pressed="false">Show</button>
         </div>
       </div>
       <button class="btn btn-primary" type="submit">Update password</button>
-      <p class="form-status" data-form-status role="status"></p>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>
 </div>

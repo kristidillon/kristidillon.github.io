@@ -75,26 +75,26 @@
 <div class="page">
   <div class="wrap prose">
     <p class="eyebrow">Members</p>
-    <h1 id="page-title">Member login is not active yet</h1>
-    <div data-auth-soon>
-      <p>Accounts are not turned on yet, so this page is not trying to sign you in.</p>
+    <h1 id="page-title">Log in</h1>
+    <div data-auth-soon hidden>
+      <p>Log in is not available right now. Please try again soon.</p>
       <p><a href="/">Back to LoupeUp</a></p>
     </div>
     <p data-auth-alert role="alert"></p>
-    <form id="login-form" class="form" action="/login/" method="post" hidden>
+    <form id="login-form" class="form" action="/login/" method="post" novalidate hidden>
       <p class="notice">Do not enter patient information.</p>
       <label>Email
-        <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required maxlength="254">
       </label>
       <div class="field">
         <label for="password">Password</label>
         <div class="password-row">
-          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="200">
-          <button type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+          <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required minlength="12" maxlength="200">
+          <button type="button" data-toggle-password="password" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
         </div>
       </div>
       <button class="btn btn-primary" type="submit">Log in</button>
-      <p class="form-status" data-form-status role="status"></p>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       <p class="hint"><a href="/signup/">Create an account</a> · <a href="/forgot-password/">Forgot password</a></p>
     </form>
     <div id="already-in" hidden>

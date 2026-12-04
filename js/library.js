@@ -263,8 +263,10 @@
       renderTutoring();
       var st2 = $("lib-tutoring").querySelector("[role=status]");
       if (b.kind === "calendly" && safeStripe(b.url, "calendly.com")) {
-        st2.textContent = "Request " + id + " saved. Pick a time on the booking page that just opened.";
-        window.open(b.url, "_blank", "noopener");
+        /* No new window after an async call: iPhone Safari blocks that. Offer a link the member taps. */
+        st2.textContent = "Request " + id + " saved. Tap the button below to pick a time.";
+        var pick = h("a", { class: "btn btn-primary", href: b.url, rel: "noopener noreferrer", text: "Pick a time" });
+        st2.insertAdjacentElement("afterend", pick);
       } else if (/^mailto:hello@loupeup\.com\?/.test(b.url || "")) {
         st2.textContent = "Request " + id + " saved. Your email app should open. If it didn't, email hello@loupeup.com and include " + id + ".";
         window.location.href = b.url;

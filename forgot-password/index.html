@@ -75,19 +75,19 @@
 <div class="page">
   <div class="wrap prose">
     <p class="eyebrow">Members</p>
-    <h1 id="page-title">Member login is not active yet</h1>
-    <div data-auth-soon>
-      <p>Password reset is not active yet.</p>
+    <h1 id="page-title">Reset your password</h1>
+    <div data-auth-soon hidden>
+      <p>Password reset is not available right now. Please try again soon.</p>
       <p><a href="/">Back to LoupeUp</a></p>
     </div>
     <p data-auth-alert role="alert"></p>
-    <form id="forgot-form" class="form" action="/forgot-password/" method="post" hidden>
+    <form id="forgot-form" class="form" action="/forgot-password/" method="post" novalidate hidden>
       <p class="notice">Do not enter patient information.</p>
       <label>Email
-        <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required maxlength="254">
       </label>
       <button class="btn btn-primary" type="submit">Send a reset link</button>
-      <p class="form-status" data-form-status role="status"></p>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       <p class="hint"><a href="/login/">Back to log in</a></p>
     </form>
   </div>

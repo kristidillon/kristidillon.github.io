@@ -77,9 +77,9 @@
     <p class="lock-hold" role="status">Checking your session…</p>
     <div class="member-body prose">
       <p class="eyebrow">Members</p>
-      <h1 id="page-title">Member login is not active yet</h1>
-      <div class="banner" data-auth-soon>
-        <p>Accounts are not turned on yet.</p>
+      <h1 id="page-title">Your account</h1>
+      <div class="banner" data-auth-soon hidden>
+        <p>Accounts are not available right now. Please try again soon.</p>
         <p><a href="/">Back to LoupeUp</a></p>
       </div>
       <p data-auth-alert role="alert"></p>
@@ -90,36 +90,36 @@
           <div><dt>Role</dt><dd data-account-role></dd></div>
           <div><dt>Member since</dt><dd data-account-since></dd></div>
         </dl>
-        <form id="office-form" class="form" action="/account/" method="post">
+        <form id="office-form" class="form" action="/account/" method="post" novalidate>
           <label for="account-office">Office or school name
             <input id="account-office" name="office" type="text" autocomplete="organization" maxlength="200">
           </label>
           <p class="hint" data-office-hint></p>
           <button class="btn btn-primary" type="submit">Save</button>
-          <p class="form-status" data-form-status role="status"></p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </form>
-        <form id="account-password" class="form" action="/account/" method="post">
+        <form id="account-password" class="form" action="/account/" method="post" novalidate>
           <div class="field">
             <label for="current">Current password</label>
-            <input id="current" name="current" type="password" autocomplete="current-password" required maxlength="200">
+            <input id="current" name="current" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required maxlength="200">
           </div>
           <div class="field">
             <label for="password">New password</label>
             <div class="password-row">
-              <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200" aria-describedby="password-hint">
-              <button type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+              <input id="password" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required minlength="12" maxlength="200" aria-describedby="password-hint">
+              <button type="button" data-toggle-password="password" aria-controls="password" aria-label="Show new password" aria-pressed="false">Show</button>
             </div>
             <p id="password-hint" class="hint">Use at least 12 characters.</p>
           </div>
           <div class="field">
             <label for="confirm">Confirm password</label>
             <div class="password-row">
-              <input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="200">
-              <button type="button" data-toggle-password="confirm" aria-pressed="false">Show</button>
+              <input id="confirm" name="confirm" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" required minlength="12" maxlength="200">
+              <button type="button" data-toggle-password="confirm" aria-controls="confirm" aria-label="Show confirm password" aria-pressed="false">Show</button>
             </div>
           </div>
           <button class="btn btn-ghost" type="submit">Update password</button>
-          <p class="form-status" data-form-status role="status"></p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </form>
         <p><button class="btn btn-ghost" type="button" data-logout>Log out</button></p>
         <p class="hint"><a href="/library/">Your library</a> · <a href="/guides/">Guides</a> · <a href="/board-review/">Dental hygiene board review</a> · <a href="/forgot-password/">Email a reset link</a></p>

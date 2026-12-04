@@ -343,6 +343,9 @@ a.path:hover { color: inherit; }
 .field-error, [role="alert"] { color: var(--alert-on-dark); }
 .page .field-error, .page [role="alert"], .contact-form-wrap [role="alert"] { color: var(--danger); }
 .form-status { min-height: 1.4em; }
+.form [aria-invalid="true"] { border-bottom-color: var(--danger); }
+.form[aria-busy="true"] { cursor: progress; }
+.form input, .form select, .form textarea { min-height: 2.75rem; }
 .form .btn-primary { justify-self: start; }
 
 /* Guides library */

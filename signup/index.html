@@ -75,17 +75,17 @@
 <div class="page">
   <div class="wrap prose">
     <p class="eyebrow">Members</p>
-    <h1 id="page-title">Member login is not active yet</h1>
-    <div data-auth-soon>
-      <p>Accounts are not turned on yet. The sign-up form stays off so it cannot fail against an empty project.</p>
+    <h1 id="page-title">Create an account</h1>
+    <div data-auth-soon hidden>
+      <p>Accounts are not available right now. Please try again soon.</p>
       <p><a href="/">Back to LoupeUp</a></p>
     </div>
     <p data-auth-alert role="alert"></p>
-    <form id="signup-form" class="form" action="/signup/" method="post" hidden>
+    <form id="signup-form" class="form" action="/signup/" method="post" novalidate hidden>
       <p class="notice">Do not enter patient information.</p>
       <p class="notice trial-note">Students: free <span data-trial-days>7</span>-day trial with your college email (Student Practice, no card needed). <a href="/membership/">See all plans</a></p>
       <label>Role
-        <select id="role" name="role" required>
+        <select id="role" name="role" autocomplete="off" required>
           <option value="">Choose one</option>
           <option value="student">Student</option>
           <option value="provider">Dental provider</option>
@@ -98,25 +98,25 @@
         <p id="office-hint" class="hint">Choose a role first.</p>
       </div>
       <label>Email
-        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required maxlength="254">
       </label>
       <div class="field">
         <label for="password">Password</label>
         <div class="password-row">
-          <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="200" aria-describedby="password-hint">
-          <button type="button" data-toggle-password="password" aria-pressed="false">Show</button>
+          <input id="password" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required minlength="12" maxlength="200" aria-describedby="password-hint">
+          <button type="button" data-toggle-password="password" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button>
         </div>
         <p id="password-hint" class="hint">Use at least 12 characters. A longer passphrase is easier to remember and harder to guess.</p>
       </div>
       <div class="field">
         <label for="confirm">Confirm password</label>
         <div class="password-row">
-          <input id="confirm" name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="200">
-          <button type="button" data-toggle-password="confirm" aria-pressed="false">Show</button>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required minlength="12" maxlength="200">
+          <button type="button" data-toggle-password="confirm" aria-controls="confirm" aria-label="Show confirm password" aria-pressed="false">Show</button>
         </div>
       </div>
       <button class="btn btn-primary" type="submit">Create account</button>
-      <p class="form-status" data-form-status role="status"></p>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       <p class="hint">Email confirmation is required. <a href="/login/">Already have an account?</a> · <a href="/privacy/">Privacy Policy</a></p>
     </form>
     <div id="already-in" hidden>

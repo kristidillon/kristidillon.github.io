@@ -12,3 +12,15 @@
     if (standalone) root.classList.add("is-app");
   } catch (err) {}
 })();
+/* Anti-framing. GitHub Pages cannot send X-Frame-Options or frame-ancestors, so a page that finds itself inside
+   another site's frame hides itself and tries to break out. This protects the sign-in and account forms from click-jacking. */
+(function () {
+  try {
+    if (window.top !== window.self) {
+      document.documentElement.style.display = "none";
+      window.top.location.href = window.self.location.href;
+    }
+  } catch (err) {
+    document.documentElement.style.display = "none";
+  }
+})();
