@@ -196,7 +196,7 @@ LoupeI18n.register("es", [
   ["Install app", "Instalar la app"],
   ["Back to top", "Volver arriba"],
   ["Know a colleague who would find a guide useful? Share code", "¿Conoces a un colega al que le serviría una guía? Comparte el código"],
-  ["Copy code COLLEAGUE10", "Copiar el código COLLEAGUE10"],
+  ["COLLEAGUE10 Copy code", "COLLEAGUE10 Copiar el código"],
   ["COLLEAGUE10", "COLLEAGUE10"],
   ["Copy", "Copiar"],
   ["for 10% off.", "para un 10 % de descuento."],
