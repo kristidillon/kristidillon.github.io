@@ -74,7 +74,7 @@
     if (res.status === 429 || e === "rate_limited") return "Too many attempts. Wait a few minutes and try again.";
     if (e === "email_not_confirmed") return "Confirm your email before logging in. Check your inbox for the message.";
     if (e === "invalid_credentials") return "That email and password didn't work, or the address isn't confirmed yet.";
-    if (e === "mail_unavailable" || e === "not_configured") return "Email delivery is being switched on. Please try again soon.";
+    if (e === "mail_unavailable" || e === "not_configured") return "We couldn't send the email just now. Try again in a few minutes, or write to hello@loupeup.com.";
     if (e === "invalid_or_expired") return "That link is missing, already used, or has expired.";
     if (e === "wrong_password") return "That current password didn't match.";
     if (e === "invalid" && res.data.message) return res.data.message;
