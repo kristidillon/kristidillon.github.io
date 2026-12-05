@@ -93,3 +93,8 @@
 .fc-note { font-size: 0.98rem; line-height: 1.45; opacity: 0.92; padding-top: 0.5rem; border-top: 2px solid currentColor; }
 .fc-note[hidden], .fc-q-note[hidden] { display: none; }
 .fc-q-note { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border-left: 4px solid var(--red); background: var(--grey); font-size: 0.98rem; line-height: 1.45; }
+
+/* Reserve the deck's height while it loads so the footer does not jump. Released when a gate message shows instead. */
+#fc-app { min-height: 1680px; }
+@media (min-width: 700px) { #fc-app { min-height: 1250px; } }
+#fc-app:has(#fc-gate:not([hidden])), #fc-app:has(#fc-locked:not([hidden])) { min-height: 0; }

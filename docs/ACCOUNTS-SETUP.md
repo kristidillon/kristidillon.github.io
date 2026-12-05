@@ -18,12 +18,15 @@ Nothing paid is in this repository, and no secret belongs here.
 | --- | --- |
 | `STRIPE_RESTRICTED_KEY` | Read-only key: Checkout Sessions: Read |
 | `AUTH_PEPPER` | Random secret mixed into password hashes and download signatures |
-| `RESEND_API_KEY` or an `EMAIL` binding | Sends the confirmation and reset emails |
-| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | Sender (default `accounts@loupeup.com`) |
+| `RESEND_API_KEY` | Sends the confirmation and reset emails through Resend (live since Dec 4, 2026) |
+| `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | Sender, optional (default `LoupeUp <accounts@loupeup.com>`) |
 | `TRIAL_DAYS` | Optional, default 7 |
 
-Sign-up, resend and forgot-password answer "email delivery is being switched on" until a mail provider is set.
+Email is live. Resend sends from `accounts@loupeup.com` (the loupeup.com domain is verified there). If the key is ever missing, sign-up, resend and forgot-password return a "mail unavailable" error instead of silently failing, and `/health` on the Worker shows `mail` as `resend` when it is set.
 
 ## Pages
 `/signup/`, `/login/`, `/forgot-password/`, `/reset-password/`, `/account/`, `/board-review/` (members only) and `/library/`.
+
+## Analytics
+Public pages load Cloudflare Web Analytics (cookie-free). The beacon is left off the sign-in, password, account and library pages because confirmation and reset links carry a token in the address. The beacon needs `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src` of each page's CSP meta tag.
 Allowed browser origins are `https://loupeup.com` and `https://www.loupeup.com` only.
