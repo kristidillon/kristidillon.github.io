@@ -24,3 +24,13 @@
     document.documentElement.style.display = "none";
   }
 })();
+
+/* Old About anchors on the home page now live at /founder/. */
+(function () {
+  try {
+    var path = location.pathname;
+    if ((path === "/" || path === "/index.html") && /^#about\/?$/i.test(location.hash)) {
+      location.replace("/founder/" + location.search);
+    }
+  } catch (err) {}
+})();

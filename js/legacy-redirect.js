@@ -2,6 +2,6 @@
 (function () {
   var p = (location.pathname || "").toLowerCase();
   if (/(^|\/)kristi-dillon-resume(-master)?\.pdf$/.test(p) || p === "/resume/resume.html" || p === "/resume/export-pdf.js") {
-    location.replace("/#about");
+    location.replace("/founder/");
   }
 })();
