@@ -2,7 +2,7 @@
 
 Static site for [LoupeUp](https://loupeup.com/), dental business education and consulting. GitHub Pages serves these files as they are. There is no build step. Board review on the site is dental hygiene board exam prep for hygiene students and new graduates, taught by Kristi Dillon, RDH. The page stays at `/board-review/`.
 
-Kristi Dillon’s résumé stays at [/resume/](resume/index.html). The PDFs are `Kristi-Dillon-Resume.pdf` and `Kristi-Dillon-Resume-Master.pdf` (the same file under both names). The printable source is `resume/resume.html`.
+The old résumé files are gone. `/resume/` and the old PDF and HTML addresses send visitors to the About section on the home page. `/chair-time-cost/` sends visitors to chairtimecost.com.
 
 Owner setup for the contact address, Stripe Payment Links, and member accounts (a Cloudflare Worker with D1) is in [docs/ACCOUNTS-SETUP.md](docs/ACCOUNTS-SETUP.md). Secrets do not belong in this repo. `js/config.js` holds placeholders only.
 

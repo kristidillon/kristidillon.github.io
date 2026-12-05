@@ -77,10 +77,12 @@
         el.removeAttribute("target");
         el.removeAttribute("rel");
         el.textContent = "Book a consult";
-        if (note) {
+        if (note && el.closest(".is-index")) {
+          note.remove();
+        } else if (note) {
           note.textContent = calendlyUrl()
-            ? "A payment link is not connected yet. This opens a free 30-minute phone consult."
-            : "A payment link is not connected yet. This button opens a consult email instead.";
+            ? "A 30-minute call. Please leave out patient information."
+            : "This opens an email draft. Please leave out patient information.";
         }
       }
     });

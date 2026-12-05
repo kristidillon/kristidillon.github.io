@@ -815,3 +815,10 @@ html[lang="es"] .update-banner p::before { content: "Novedad"; }
 /* Notes that only show in Spanish (for example, "study material is in English") */
 .es-only{display:none}
 html[lang="es"] .es-only{display:block;margin:.6rem 0 0;font-size:.95rem;color:var(--muted,#555)}
+
+/* Tap targets and small fixes (Dec 5 quick-fix pass) */
+.lang-btn { min-height: 2.75rem; min-width: 2.75rem; }
+.copy-code { min-height: 2.75rem; }
+.footer-standard a { display: inline-block; padding: 0.7rem 0.1rem; }
+.about-contact { margin-top: 0.25rem; }
+.about-contact a, .contact-grid a[href^="tel:"] { display: inline-block; padding: 0.55rem 0.1rem; }
