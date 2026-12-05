@@ -79,8 +79,8 @@
         el.textContent = "Book a consult";
         if (note) {
           note.textContent = calendlyUrl()
-            ? "A payment link is not connected yet. This opens a free 30-minute phone consult."
-            : "A payment link is not connected yet. This button opens a consult email instead.";
+            ? "Free 30-minute phone call. The fee is quoted after the call."
+            : "Opens an email to set up a free 30-minute call.";
         }
       }
     });
