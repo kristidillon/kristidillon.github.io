@@ -232,7 +232,7 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "copy-code";
-          btn.setAttribute("aria-label", "Copy code " + CODE);
+          btn.setAttribute("aria-label", CODE + " Copy code");
           var label = document.createElement("span");
           label.textContent = CODE;
           var state = document.createElement("span");

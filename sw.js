@@ -2,7 +2,7 @@
    - Caches the public pages, styles, scripts, fonts, icons and study decks so they open offline.
    - Never touches non-GET requests, other origins (Stripe, Calendly, the accounts API), or the sign-in and member pages.
    Bump VERSION when the precache list changes. */
-var VERSION = "v9";
+var VERSION = "v11";
 var CACHE = "loupeup-" + VERSION;
 var PRECACHE = [
   "/", "/guides/", "/study/", "/offline/", "/membership/", "/cdt-by-state/",
