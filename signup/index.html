@@ -81,7 +81,7 @@
       <p><a href="/">Back to LoupeUp</a></p>
     </div>
     <p data-auth-alert role="alert"></p>
-    <form id="signup-form" class="form" action="/signup/" method="post" novalidate hidden>
+    <form id="signup-form" class="form" action="/signup/" method="post" novalidate>
       <p class="notice">Do not enter patient information.</p>
       <p class="notice trial-note">Students: free <span data-trial-days>7</span>-day trial with your college email (Student Practice, no card needed). <a href="/membership/">See all plans</a></p>
       <label>Role
@@ -94,7 +94,7 @@
       </label>
       <div class="field">
         <label id="office-label" for="office">Office or school name</label>
-        <input id="office" name="office" type="text" autocomplete="organization" maxlength="200">
+        <input id="office" name="office" type="text" autocomplete="organization" autocapitalize="words" maxlength="200">
         <p id="office-hint" class="hint">Choose a role first.</p>
       </div>
       <label>Email
@@ -119,6 +119,17 @@
       <p class="form-status" data-form-status role="status" aria-live="polite"></p>
       <p class="hint">Email confirmation is required. <a href="/login/">Already have an account?</a> · <a href="/privacy/">Privacy Policy</a></p>
     </form>
+    <div id="signup-done" hidden>
+      <p class="notice" data-signup-done-msg>Check your email to confirm your account before you log in. The message comes from LoupeUp. If it doesn't arrive in a few minutes, check spam.</p>
+      <p data-signup-sent></p>
+      <p>
+        <button type="button" class="btn btn-primary" data-signup-resend>Send the confirmation email again</button>
+      </p>
+      <p>
+        <button type="button" class="btn btn-ghost" data-signup-again>Use a different email</button>
+      </p>
+      <p class="hint"><a href="/login/">Already have an account?</a> · <a href="/privacy/">Privacy Policy</a></p>
+    </div>
     <div id="already-in" hidden>
       <p>You're already signed in.</p>
       <p><a href="/account/">Account</a> · <a href="/guides/">Guides</a></p>

@@ -335,7 +335,7 @@ a.path:hover { color: inherit; }
 .form label, .field { display: grid; gap: 0.4rem; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
 .form input, .form select, .form textarea {
   width: 100%; background: var(--paper); color: var(--ink); border: 0; border-bottom: 3px solid var(--black); border-radius: 0;
-  padding: 0.8rem 0.2rem 0.6rem; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; text-transform: none; background-color: transparent;
+  padding: 0.8rem 0.2rem 0.6rem; font-weight: 400; font-size: 1.05rem; letter-spacing: 0; text-transform: none;
 }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 0; border-bottom-color: var(--red-text); box-shadow: 0 4px 0 -1px var(--red); }
 .form textarea { min-height: 8rem; resize: vertical; border: 3px solid var(--black); padding: 0.7rem; }
@@ -793,6 +793,15 @@ html.is-app .footer-install, html.is-app [data-install-row] { display: none; }
 html.is-app .lang-switch { margin-left: 0; order: 0; }
 /* Spanish is on: hide the page until the text is swapped, so English never flashes first. */
 html.i18n-pending body { visibility: hidden; }
+html[data-page="signup"] .to-top,
+html[data-page="login"] .to-top,
+html[data-page="forgot"] .to-top,
+html[data-page="reset"] .to-top { display: none; }
+#signup-done { max-width: 38rem; margin-top: 1.2rem; display: grid; gap: 1rem; }
+#signup-done[hidden] { display: none; }
+#signup-done .notice { font-size: 1.05rem; font-weight: 500; }
+#signup-done [data-signup-sent] { font-size: 1.05rem; }
+
 @media print { html.i18n-pending body { visibility: visible; } }
 html[lang="es"] .update-banner p::before { content: "Novedad"; }
 @media (min-width: 1400px) {

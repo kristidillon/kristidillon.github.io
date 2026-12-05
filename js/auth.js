@@ -66,7 +66,7 @@
   function invalid(form, id, status, message) {
     status.textContent = message;
     var n = id && document.getElementById(id);
-    if (n) { n.setAttribute("aria-invalid", "true"); try { n.focus(); } catch (err) {} }
+    if (n) { n.setAttribute("aria-invalid", "true"); try { n.focus(); n.scrollIntoView({ block: "center", inline: "nearest" }); } catch (err) {} }
   }
   var NET = "We couldn't reach the account service. Try again in a moment.";
   function friendly(res) {
@@ -111,7 +111,38 @@
     if (!input || !hint) return;
     function update() { hint.textContent = LoupeValidate.passwordHint(input.value); }
     input.addEventListener("input", update);
+    input.addEventListener("change", update);
+    if (input.form) input.form.addEventListener("reset", function () { setTimeout(update, 0); });
     update();
+  }
+  function dismissKeyboard() {
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (err) {}
+  }
+  function takeToken(name) {
+    var token = "";
+    var hash = new RegExp("(?:^#|&)" + name + "=([A-Za-z0-9_-]{20,80})").exec(window.location.hash || "");
+    if (hash) token = hash[1];
+    if (!token) {
+      try {
+        var q = new URLSearchParams(window.location.search).get(name);
+        if (q && /^[A-Za-z0-9_-]{20,80}$/.test(q)) token = q;
+      } catch (err) {}
+    }
+    if (!token) return "";
+    try {
+      var params = new URLSearchParams(window.location.search);
+      params.delete(name);
+      var qs = params.toString();
+      history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
+    } catch (err) {}
+    return token;
+  }
+  function hasToken(name) {
+    if (new RegExp("(?:^#|&)" + name + "=([A-Za-z0-9_-]{20,80})").test(window.location.hash || "")) return true;
+    try {
+      var q = new URLSearchParams(window.location.search).get(name);
+      return !!(q && /^[A-Za-z0-9_-]{20,80}$/.test(q));
+    } catch (err) { return false; }
   }
   function logout() {
     request("/auth/logout", { method: "POST" }).then(done, done);
@@ -167,6 +198,63 @@
   }
 
   /* ---------- forms ---------- */
+  function showSignupDone(email) {
+    var form = document.getElementById("signup-form");
+    var done = document.getElementById("signup-done");
+    if (form) form.hidden = true;
+    if (done) done.hidden = false;
+    var pw = document.getElementById("password");
+    var cf = document.getElementById("confirm");
+    if (pw) pw.value = "";
+    if (cf) cf.value = "";
+    var hint = document.getElementById("password-hint");
+    if (hint && window.LoupeValidate) hint.textContent = LoupeValidate.passwordHint("");
+    var sent = document.querySelector("[data-signup-sent]");
+    if (sent) {
+      sent.textContent = "";
+      sent.appendChild(document.createTextNode("We sent a message to "));
+      var strong = document.createElement("strong");
+      strong.setAttribute("data-no-i18n", "");
+      strong.textContent = email;
+      sent.appendChild(strong);
+      sent.appendChild(document.createTextNode("."));
+    }
+    dismissKeyboard();
+    setTitle("Check your email");
+    function reveal() {
+      try {
+        var root = document.documentElement;
+        var prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        if (document.body) document.body.style.scrollBehavior = "auto";
+        root.scrollTop = 0;
+        if (document.body) document.body.scrollTop = 0;
+        window.scrollTo(0, 0);
+        var title = document.getElementById("page-title");
+        if (title) title.scrollIntoView({ block: "start", inline: "nearest", behavior: "auto" });
+        else if (done) done.scrollIntoView({ block: "start", inline: "nearest", behavior: "auto" });
+        root.style.scrollBehavior = prev;
+        if (document.body) document.body.style.scrollBehavior = "";
+      } catch (err) {}
+    }
+    reveal();
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(reveal); });
+    setTimeout(reveal, 50);
+  }
+  function showSignupForm() {
+    var form = document.getElementById("signup-form");
+    var done = document.getElementById("signup-done");
+    if (done) done.hidden = true;
+    if (form) {
+      form.hidden = false;
+      form.reset();
+      syncOfficeLabel();
+      var status = form.querySelector("[data-form-status]");
+      if (status) status.textContent = "";
+      clearInvalid(form);
+    }
+    setTitle("Create an account");
+  }
   function bindSignup() {
     var form = document.getElementById("signup-form");
     if (!form) return;
@@ -174,8 +262,11 @@
     if (role) role.addEventListener("change", syncOfficeLabel);
     syncOfficeLabel();
     bindHint(document.getElementById("password"), document.getElementById("password-hint"));
+    var pending = false;
+    var lastEmail = "";
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (pending) return;
       var status = form.querySelector("[data-form-status]");
       var chosen = LoupeValidate.normalizeRole(role.value);
       var office = document.getElementById("office").value;
@@ -187,15 +278,34 @@
         ["password", LoupeValidate.passwordProblem(password)], ["confirm", LoupeValidate.confirmProblem(password, confirm)]];
       for (var i = 0; i < checks.length; i++) { if (checks[i][1]) { invalid(form, checks[i][0], status, checks[i][1]); return; } }
       status.textContent = "Creating the account…";
+      pending = true;
       busy(form, true);
-      request("/auth/signup", { method: "POST", auth: false, body: { email: email.trim(), password: password, role: chosen, office: office.trim() } }).then(function (res) {
+      lastEmail = email.trim();
+      request("/auth/signup", { method: "POST", auth: false, body: { email: lastEmail, password: password, role: chosen, office: office.trim() } }).then(function (res) {
+        pending = false;
         busy(form, false);
-        if (!res.ok) { status.textContent = friendly(res); return; }
-        status.textContent = "Check your email to confirm your account before you log in. The message comes from LoupeUp. If it doesn't arrive in a few minutes, check spam.";
-        form.reset();
-        syncOfficeLabel();
-      }, function () { busy(form, false); status.textContent = NET; });
+        if (!res.ok) { status.textContent = friendly(res); try { status.scrollIntoView({ block: "center", inline: "nearest" }); } catch (err) {} return; }
+        showSignupDone(lastEmail);
+      }, function () { pending = false; busy(form, false); status.textContent = NET; try { status.scrollIntoView({ block: "center", inline: "nearest" }); } catch (err) {} });
     });
+    var resend = document.querySelector("[data-signup-resend]");
+    if (resend) resend.addEventListener("click", function () {
+      var email = lastEmail || (document.getElementById("email") && document.getElementById("email").value.trim());
+      var sent = document.querySelector("[data-signup-sent]");
+      if (!email) { if (sent) sent.textContent = "Enter your email on the form to send the message again."; return; }
+      resend.disabled = true;
+      if (sent) sent.textContent = "Sending…";
+      request("/auth/resend", { method: "POST", auth: false, body: { email: email } }).then(function (res) {
+        resend.disabled = false;
+        if (!res.ok) { if (sent) sent.textContent = friendly(res); return; }
+        showSignupDone(email);
+        if (sent) {
+          sent.appendChild(document.createTextNode(" If it still does not arrive, check spam or try again in a few minutes."));
+        }
+      }, function () { resend.disabled = false; if (sent) sent.textContent = NET; });
+    });
+    var again = document.querySelector("[data-signup-again]");
+    if (again) again.addEventListener("click", showSignupForm);
   }
 
   function bindLogin() {
@@ -243,13 +353,14 @@
     });
     status.insertAdjacentElement("afterend", btn);
   }
-  /* The confirmation email links to /login/#confirm=TOKEN. The token stays in the fragment, so it is never sent to a server by the browser until this script posts it. */
-  function handleConfirmFragment() {
-    var m = /(?:^#|&)confirm=([A-Za-z0-9_-]{20,80})/.exec(window.location.hash);
-    if (!m) return;
-    history.replaceState(null, "", window.location.pathname + window.location.search);
+  /* Confirmation emails link to /login/?confirm=TOKEN (and still accept the older /login/#confirm=TOKEN form).
+     The token is stripped from the address bar immediately, then posted to the accounts API. Query links are
+     used because some iPhone mail apps drop the #fragment and would otherwise open a plain login page. */
+  function handleConfirmToken() {
+    var token = takeToken("confirm");
+    if (!token) return;
     showAlert("Confirming your email…");
-    request("/auth/confirm", { method: "POST", auth: false, body: { token: m[1] } }).then(function (res) {
+    request("/auth/confirm", { method: "POST", auth: false, body: { token: token } }).then(function (res) {
       showAlert(res.ok ? "Your email is confirmed. You can log in now." : friendly(res));
     }, function () { showAlert(NET); });
   }
@@ -278,8 +389,7 @@
   function bindReset() {
     var form = document.getElementById("reset-form");
     if (!form) return;
-    var m = /(?:^#|&)token=([A-Za-z0-9_-]{20,80})/.exec(window.location.hash);
-    if (m) { resetToken = m[1]; history.replaceState(null, "", window.location.pathname + window.location.search); }
+    resetToken = takeToken("token");
     bindHint(document.getElementById("password"), document.getElementById("password-hint"));
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -366,6 +476,8 @@
   function showSignedIn() {
     hideSoon();
     ["login-form", "signup-form"].forEach(function (id) { var n = document.getElementById(id); if (n) n.hidden = true; });
+    var done = document.getElementById("signup-done");
+    if (done) done.hidden = true;
     var panel = document.getElementById("already-in");
     if (panel) panel.hidden = false;
     setTitle("You're signed in");
@@ -374,6 +486,8 @@
     hideSoon();
     var titles = { login: "Log in", signup: "Create an account", forgot: "Reset your password", reset: "Choose a new password" };
     setTitle(titles[which] || "Account");
+    var done = document.getElementById("signup-done");
+    if (done) done.hidden = true;
     var form = document.getElementById(which + "-form");
     if (form) form.hidden = false;
   }
@@ -387,9 +501,9 @@
       return;
     }
     if (current === "login" || current === "signup") {
-      if (session && !/confirm=/.test(window.location.hash)) showSignedIn();
+      if (session && !(current === "login" && hasToken("confirm"))) showSignedIn();
       else showAuthForm(current);
-      if (current === "login") handleConfirmFragment();
+      if (current === "login") handleConfirmToken();
       return;
     }
     if (current === "forgot") { showAuthForm("forgot"); return; }
@@ -427,6 +541,9 @@
     bindLogin();
     bindForgot();
     bindReset();
+    window.addEventListener("hashchange", function () {
+      if (page() === "login") handleConfirmToken();
+    });
     document.querySelectorAll("[data-logout]").forEach(function (btn) { btn.addEventListener("click", logout); });
     var stored = readSession();
     var finish = function (user, offline) {
