@@ -17,9 +17,9 @@
     { id: "inbde-cards", title: "INBDE Dental Board Review Study Deck", needs: "inbde", note: "Flashcards and a scored quiz in 20 categories", page: "/library/inbde-flashcards/" }
   ];
   var PLAN_META = [
-    { id: "student_practice", name: "Student Practice", price: "$10 / month", note: "Quick decks and guided practice, view only. No downloads." },
+    { id: "student_practice", name: "Student Practice", price: "$10 / month", trial: true, note: "Quick decks and guided practice, view only. No downloads." },
     { id: "student_plus", name: "Study + Tutoring", price: "$199 / month", note: "Everything in Student Practice, NBDHE and DAT guide downloads, and 3 live tutoring sessions each billing month." },
-    { id: "provider", name: "Provider", price: "$49 / month", note: "Every guide and playbook as a download, plus the quick decks." }
+    { id: "provider", name: "Provider", price: "$49 / month", trial: true, note: "Every guide and playbook as a download, plus the quick decks." }
   ];
   var PLAN_NAME = { student_practice: "Student Practice", student_plus: "Study + Tutoring", provider: "Provider" };
   var INCLUDED_WITH = { nbdhe: "Included with Study + Tutoring and Provider", dat: "Included with Study + Tutoring and Provider", growing: "Included with Provider", starting: "Included with Provider" };
@@ -146,22 +146,9 @@
   function renderTrial() {
     var box = $("lib-trial"); clear(box);
     var t = lib.trial || {};
-    var days = t.trialDays || 7;
     var bits = null;
     if (lib.membership && lib.membership.plan) { box.hidden = true; return; }
-    if (t.status === "eligible") {
-      bits = [h("h2", { id: "trial-title", text: "Student free trial" }),
-        h("p", { text: "Your college email qualifies. Start a free " + days + "-day trial of Student Practice: the DAT and NBDHE quick decks with guided practice, view only. No card needed. Downloads and tutoring are not part of the trial." })];
-      var go = h("button", { class: "btn btn-primary", type: "button", text: "Start my free " + days + "-day trial" });
-      go.addEventListener("click", function () {
-        go.disabled = true;
-        api.request("/library/trial/start", { method: "POST", body: {} }).then(function (res) {
-          if (!res.ok) { go.disabled = false; alertMsg("The trial couldn't start. Try again."); return; }
-          boot();
-        }, function () { go.disabled = false; alertMsg(NET); });
-      });
-      bits.push(go);
-    } else if (t.status === "active") {
+    if (t.status === "active") {
       bits = [h("h2", { id: "trial-title", text: "Free trial: " + t.daysLeft + (t.daysLeft === 1 ? " day" : " days") + " left" }),
         h("p", { text: "Your Student Practice trial ends " + new Date(t.endsAt).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ". It includes the quick decks, view only. Keep going after the trial with any plan below." }),
         h("a", { class: "btn btn-ghost", href: "#lib-plan", text: "See the plans" })];
@@ -169,9 +156,6 @@
       bits = [h("h2", { id: "trial-title", text: "Your free trial has ended" }),
         h("p", { text: "Keep practicing with Student Practice for $10 a month, month to month. Or buy a single study guide, and its deck unlocks here with the download." }),
         h("a", { class: "btn btn-primary", href: "#lib-plan", text: "Choose a plan" })];
-    } else if (t.status === "not_eligible" && user && user.role === "student") {
-      bits = [h("h2", { id: "trial-title", text: "Student free trial" }),
-        h("p", { text: "Students get a free " + days + "-day trial with a college email address ending in .edu. Create an account with that address to use it." })];
     }
     box.hidden = !bits;
     (bits || []).forEach(function (n) { box.appendChild(n); });
@@ -198,6 +182,8 @@
       box.appendChild(h("p", { class: "lib-kicker", text: "Your plan" }));
       box.appendChild(h("h2", { id: "plan-title", translate: "no", text: PLAN_NAME[m.plan] || m.planName || "Member" }));
       var line = cur.status === "past_due" ? "Your last payment didn't go through. Update your card in Manage billing to keep access."
+        : cur.status === "trialing" && cur.cancelAtPeriodEnd && cur.periodEnd ? "Free trial, canceled. You keep access until " + fmtDate(cur.periodEnd) + ", and you won't be charged."
+        : cur.status === "trialing" && cur.periodEnd ? "Free trial. Your first charge is " + fmtDate(cur.periodEnd) + ". Cancel before then in Manage billing and you pay nothing."
         : cur.cancelAtPeriodEnd && cur.periodEnd ? "Canceled. You keep access until " + fmtDate(cur.periodEnd) + "."
         : cur.periodEnd ? "Renews " + fmtDate(cur.periodEnd) + ". Month to month." : "Active. Month to month.";
       box.appendChild(h("p", { text: line }));
@@ -213,7 +199,7 @@
     var choice = picked();
     box.appendChild(h("p", { class: "lib-kicker", text: "Membership" }));
     box.appendChild(h("h2", { id: "plan-title", text: "Choose a plan" }));
-    box.appendChild(h("p", { text: "Month to month, no contract. Cancel anytime. You pay on Stripe's secure checkout with " + lib.email + ", and this library unlocks when payment goes through." }));
+    box.appendChild(h("p", { text: "Month to month, no contract. Cancel anytime. Student Practice and Provider start with 14 days free: Stripe saves your card and charges the monthly price when the 14 days end. Checkout is on Stripe with " + lib.email + ", and this library unlocks as soon as it goes through." }));
     var ul = h("ul", { class: "lib-plan-grid" });
     PLAN_META.forEach(function (p) {
       var url = m.checkout ? safeStripe(m.checkout[p.id], "buy.stripe.com") : "";
@@ -222,7 +208,8 @@
         h("strong", { text: p.price }),
         h("span", { class: "lib-meta", text: p.note })
       ]);
-      if (url) li.appendChild(h("a", { class: "btn " + (p.id === choice ? "btn-primary" : "btn-ghost"), href: url, rel: "noopener noreferrer", "data-plan": p.id, text: "Continue to checkout" }));
+      if (p.trial) li.appendChild(h("span", { class: "lib-meta", text: "14 days free, then " + p.price.replace(" / ", " a ") + "." }));
+      if (url) li.appendChild(h("a", { class: "btn " + (p.id === choice ? "btn-primary" : "btn-ghost"), href: url, rel: "noopener noreferrer", "data-plan": p.id, text: p.trial ? "Start 14 days free" : "Continue to checkout" }));
       ul.appendChild(li);
     });
     box.appendChild(ul);
