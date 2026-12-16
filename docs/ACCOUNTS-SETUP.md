@@ -10,8 +10,12 @@ Nothing paid is in this repository, and no secret belongs here.
 - Passwords: PBKDF2-SHA256 with a per-user random salt and a server-side pepper (`AUTH_PEPPER`). Minimum 12 characters.
 - Library: purchases are matched by confirmed email using Stripe Checkout Sessions on the four Payment Links, or claimed by Checkout session id.
 - Downloads: signed links that expire after 120 seconds. The old `/download?session_id=cs_live_...` route is unchanged.
-- Student free trial: a verified `.edu` email, one per address, length set by `TRIAL_DAYS` (default 7), enforced on the server.
-  The trial unlocks the quick decks and a sample chapter, not the full guides.
+- Free trial (from Dec 2026): Student Practice and Provider start with 14 days free, then bill monthly. The trial lives on
+  those two Stripe Payment Links ("Include a free trial", 14 days), so Stripe saves the card and charges when the trial ends.
+  Study + Tutoring has no trial. The Worker must treat a subscription with status `trialing` as an active plan.
+  Recommended in Stripe: Settings > Billing > Subscriptions and emails > send a reminder before a free trial ends.
+- Old student trial (retired from the site): a verified `.edu` email, no card, length `TRIAL_DAYS` (default 7).
+  The site no longer offers the start button; members already in that trial still see their days left.
 
 ## Secrets and settings (Worker, not the repo)
 | Name | Purpose |

@@ -183,7 +183,7 @@
       label.textContent = "School name";
       input.required = false;
       input.placeholder = "Your school";
-      if (hint) hint.textContent = "Optional for students. Students: free trial with your college email (.edu).";
+      if (hint) hint.textContent = "Optional for students.";
     } else if (role.value === "provider" || role.value === "dental_staff") {
       label.textContent = "Office name";
       input.required = true;
